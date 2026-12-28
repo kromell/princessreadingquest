@@ -1767,7 +1767,8 @@
       }
 
       .shop-btn .shop-label,
-      .kitchen-btn .shop-label {
+      .kitchen-btn .shop-label,
+      .potions-btn .shop-label {
         display: none;
       }
 
@@ -2335,6 +2336,367 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
+
+    /* ======================================================================
+       ROYAL POTION LAB (4x3 SIGHT WORD MEMORY MATCHING GAME)
+       ====================================================================== */
+    .potions-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #b580ff, #7c42eb);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 24px rgba(124, 66, 235, 0.32);
+      position: relative;
+    }
+
+    .modal-card.potions-card {
+      max-width: 980px;
+    }
+
+    .potions-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .potions-stage-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 14px 12px;
+      border-radius: 28px;
+      background: linear-gradient(175deg, #f6efff 0%, #ffeef9 55%, #e7f6ff 100%);
+      border: 2.5px solid #fff;
+      box-shadow: inset 0 0 22px rgba(255, 255, 255, 0.78), 0 8px 22px rgba(108, 63, 163, 0.12);
+      overflow: hidden;
+    }
+
+    .potion-mission-card {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #fff;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(96, 56, 148, 0.08);
+    }
+
+    .potion-mission-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+    }
+
+    .potion-mission-desc {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .potion-scene {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0;
+      padding-bottom: 10px;
+    }
+
+    .potion-princess-host {
+      width: 132px;
+      height: 162px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform-origin: 50% 90%;
+      animation: princessBreathe 3.8s ease-in-out infinite;
+      margin-right: -12px;
+      z-index: 2;
+    }
+
+    .potion-princess-host svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .potion-princess-host.celebrating {
+      animation: princessCelebrate 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+    }
+
+    .potion-cauldron-wrap {
+      width: 132px;
+      height: 146px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .potion-cauldron-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .potion-cauldron-wrap.brew-pop {
+      animation: bowlPlop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cauldron-bubble-rise {
+      animation: cauldronBubble 1.9s ease-in-out infinite;
+    }
+    .cauldron-bubble-rise.b2 { animation-delay: 0.65s; }
+    .cauldron-bubble-rise.b3 { animation-delay: 1.25s; }
+
+    @keyframes cauldronBubble {
+      0% { opacity: 0; transform: translateY(6px) scale(0.6); }
+      35% { opacity: 0.95; }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.15); }
+    }
+
+    .potion-kingdom-fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 4px;
+    }
+
+    .potion-progress-pill {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #6b38b5;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #e2d0ff;
+      text-align: center;
+    }
+
+    /* 4x3 Sight Word Memory Grid */
+    .potions-work-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .potion-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      perspective: 900px;
+    }
+
+    .spell-card {
+      position: relative;
+      height: 88px;
+      min-width: 0;
+      min-height: 72px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      perspective: 900px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .spell-card:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .spell-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.44s cubic-bezier(0.34, 1.45, 0.64, 1);
+      border-radius: 20px;
+    }
+
+    .spell-card.flipped .spell-card-inner,
+    .spell-card.pending-read .spell-card-inner,
+    .spell-card.matched .spell-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .spell-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      text-align: center;
+      border: 2.5px solid #ffffff;
+    }
+
+    /* Ornate Starry Back (Face-Down) */
+    .spell-face-back {
+      background: linear-gradient(145deg, #a87cff 0%, #7c42eb 58%, #5b28b8 100%);
+      box-shadow: 0 7px 16px rgba(96, 56, 148, 0.22), inset 0 0 0 3px rgba(255, 240, 185, 0.35);
+      color: #fff6c2;
+      font-size: 1.55rem;
+    }
+
+    .spell-face-back::before {
+      content: '✦';
+      font-size: 1.8rem;
+      text-shadow: 0 2px 10px rgba(255, 230, 128, 0.75);
+    }
+
+    /* Crisp Pure Sight-Word Front (No Pictures!) */
+    .spell-face-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(165deg, #ffffff 0%, #fff9ff 100%);
+      box-shadow: 0 8px 18px rgba(96, 56, 148, 0.14);
+      font-family: var(--font-reading);
+      font-weight: 700;
+      font-size: clamp(1.02rem, 2.05vw, 1.46rem);
+      color: var(--ink-deep);
+      word-break: break-word;
+      line-height: 1.1;
+    }
+
+    .spell-card.mismatch .spell-face-front {
+      background: linear-gradient(145deg, #fff5dc, #ffe0a3);
+      border-color: #f7a62d;
+      color: #8f4d00;
+    }
+
+    .spell-card.pending-read .spell-face-front {
+      background: linear-gradient(145deg, #f6eeff, #e7d4ff);
+      border-color: #9b6ef3;
+      color: #4b1f96;
+      box-shadow: 0 0 0 4px rgba(155, 110, 243, 0.28), 0 10px 22px rgba(124, 58, 237, 0.25);
+    }
+
+    .spell-card.matched .spell-face-front {
+      background: linear-gradient(145deg, #dcffec, #b4f5d2);
+      border-color: #36c97a;
+      color: #0e6b3a;
+      box-shadow: 0 6px 16px rgba(31, 168, 101, 0.22);
+    }
+
+    .spell-card.matched .spell-face-front::after {
+      content: '✓';
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #137846;
+      opacity: 0.85;
+    }
+
+    /* Cast-the-Spell Read-Aloud Dock */
+    .potion-spell-dock {
+      padding: 12px 14px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(96, 56, 148, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      text-align: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .potion-spell-dock.spell-active {
+      background: linear-gradient(155deg, #fbf7ff, #f2e8ff);
+      border-color: #b785ff;
+      box-shadow: 0 10px 26px rgba(124, 58, 237, 0.18);
+    }
+
+    .potion-spell-dock.spell-missed {
+      background: linear-gradient(155deg, #fff8e6, #ffe7b3);
+      border-color: #f7a62d;
+      animation: wordNudge 0.42s ease;
+    }
+
+    .potion-spell-dock.potion-complete {
+      background: linear-gradient(155deg, #ebfff5, #d2fbe5);
+      border-color: #4ad88d;
+    }
+
+    .potion-spell-word-pill {
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2px solid #c9a6ff;
+      font-family: var(--font-reading);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #4b1f96;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .shop-btn, .kitchen-btn, .potions-btn {
+        padding: 8px 12px;
+        font-size: 0.88rem;
+      }
+    }
+
+    @media (orientation: portrait), (max-width: 860px) {
+      .potions-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .potion-scene {
+        height: 155px;
+      }
+
+      .potion-princess-host {
+        width: 102px;
+        height: 126px;
+      }
+
+      .potion-cauldron-wrap {
+        width: 108px;
+        height: 118px;
+      }
+
+      .spell-card {
+        height: 78px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .potion-board {
+        gap: 7px;
+      }
+
+      .spell-card {
+        height: 70px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2809,6 +3171,11 @@
           </svg>
           <span id="coin-count">0</span>
         </div>
+
+        <button id="btn-open-potions" class="potions-btn" type="button" aria-label="Open Royal Potion Lab">
+          <span aria-hidden="true">🧪</span>
+          <span class="shop-label">Potions</span>
+        </button>
 
         <button id="btn-open-kitchen" class="kitchen-btn" type="button" aria-label="Open Royal Pet Kitchen">
           <span aria-hidden="true">🧁</span>
@@ -4244,6 +4611,103 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       MODAL 6: ROYAL POTION LAB (4x3 SIGHT WORD MEMORY MATCHING GAME)
+       ====================================================================== -->
+  <div id="modal-potions" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="potions-modal-title">
+    <div class="modal-card potions-card">
+      <div class="modal-header">
+        <h2 id="potions-modal-title" class="modal-title">🧪 Royal Potion Lab</h2>
+        <div class="kitchen-header-stats">
+          <span class="kitchen-stat-pill" id="potion-words-stat">⭐ 0/280 Words</span>
+          <span class="kitchen-stat-pill" id="potion-brewed-stat">🧪 0 Potions</span>
+          <button id="btn-close-potions" class="modal-close-btn" type="button" aria-label="Close Royal Potion Lab">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="kitchen-deck-bar">
+          <span style="font-size:0.86rem; font-weight:700; color:var(--ink-soft);">📚 Sight Word Deck:</span>
+          <div class="kitchen-deck-pills" role="group" aria-label="Potion sight word grade deck">
+            <button class="kitchen-deck-btn potion-deck-btn" type="button" data-deck="kindergarten">🌸 Kindergarten (130)</button>
+            <button class="kitchen-deck-btn potion-deck-btn" type="button" data-deck="firstGrade">🦋 1st Grade (150)</button>
+            <button class="kitchen-deck-btn potion-deck-btn active" type="button" data-deck="mix">🌈 All Mix (280)</button>
+          </div>
+        </div>
+
+        <div class="potions-layout">
+          <!-- LEFT: Kingdom Quest, Princess & Glowing Crystal Cauldron -->
+          <div class="potions-stage-panel">
+            <div class="potion-mission-card">
+              <div id="potion-mission-title" class="potion-mission-title">🌈 Rainbow Bridge Potion</div>
+              <div id="potion-mission-desc" class="potion-mission-desc">Match &amp; read 6 sight word pairs to restore the royal bridge!</div>
+            </div>
+
+            <div id="potion-bubble" class="kitchen-bubble" role="status" aria-live="polite">
+              Flip two spell cards to find matching sight words! ✨
+            </div>
+
+            <div class="potion-scene">
+              <div id="potion-kingdom-fx" class="potion-kingdom-fx" aria-hidden="true"></div>
+              <div id="potion-princess-host" class="potion-princess-host"></div>
+              <div id="potion-cauldron-wrap" class="potion-cauldron-wrap"></div>
+            </div>
+
+            <div id="potion-progress-pill" class="potion-progress-pill">✨ 0 of 6 Spell Pairs Brewed</div>
+          </div>
+
+          <!-- RIGHT: 4x3 Pure Sight-Word Memory Board + Read-Aloud Spell Dock -->
+          <div class="potions-work-panel">
+            <div id="potion-board" class="potion-board" role="grid" aria-label="4 by 3 sight word memory matching board"></div>
+
+            <div id="potion-spell-dock" class="potion-spell-dock">
+              <!-- Idle prompt -->
+              <div id="potion-dock-idle" style="display:flex; align-items:center; justify-content:space-between; width:100%; gap:10px; flex-wrap:wrap;">
+                <span style="font-size:0.92rem; font-weight:600; color:var(--ink-soft);">
+                  👆 Tap two spell cards to match a sight word pair!
+                </span>
+                <button id="btn-potion-new-board" class="dock-side-btn" type="button" style="min-height:44px; padding:6px 14px;">
+                  🔀 New Board
+                </button>
+              </div>
+
+              <!-- Active Match Read-Aloud Prompt -->
+              <div id="potion-dock-read" style="display:none; flex-direction:column; align-items:center; gap:9px; width:100%;">
+                <div style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; font-size:0.95rem; font-weight:700; color:#5b2896;">
+                  <span>✨ Match! Read aloud to lock it in:</span>
+                  <span id="potion-spell-word" class="potion-spell-word-pill" role="button" tabindex="0" title="Tap to hear word">play</span>
+                </div>
+                <div id="potion-transcript" class="transcript-heard" style="display:none;"></div>
+                <div class="kitchen-controls-row">
+                  <button id="btn-potion-hear" class="listen-btn" type="button">🔊 Hear Word</button>
+                  <button id="btn-potion-mic" class="mic-btn" type="button" style="min-width:200px; min-height:56px;">
+                    <span id="potion-mic-icon" aria-hidden="true">🎤</span>
+                    <span id="potion-mic-label">Tap to Read</span>
+                    <span class="mic-waves" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </span>
+                  </button>
+                  <button id="btn-potion-pass" class="parent-pass-btn" type="button">✅ Pass Word</button>
+                  <button id="btn-potion-flip-back" class="dock-side-btn" type="button" style="min-height:48px; padding:8px 14px;" title="Flip cards back down to try later">↩ Flip Back</button>
+                </div>
+              </div>
+
+              <!-- Kingdom Saved Finale -->
+              <div id="potion-dock-done" style="display:none; flex-direction:column; align-items:center; gap:10px; width:100%;">
+                <div id="potion-done-title" style="font-size:1.12rem; font-weight:700; color:#137846;">
+                  🌈 Potion Complete! You helped the kingdom! +20 Gold Coins!
+                </div>
+                <button id="btn-potion-next" class="next-btn visible" type="button" style="min-height:56px; min-width:225px;">
+                  🧪 Brew Next Potion!
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="./sentences.js"></script>
   <script src="./sightwords.js"></script>
   <script>
@@ -5410,6 +5874,26 @@
           playTone(base, 0, 0.09, 'triangle', 0.15, base * 1.45);
           playTone(base * 1.6, 0.09, 0.1, 'sine', 0.12, base * 0.9);
           playTone(base * 2.2, 0.16, 0.11, 'triangle', 0.08, base * 2.6);
+        },
+
+        // Soft magical card flip flutter
+        cardFlip() {
+          playTone(587.33, 0, 0.09, 'sine', 0.09, 880);
+          playTone(880, 0.03, 0.08, 'triangle', 0.05);
+        },
+
+        // Two-note twinkle when a matching pair is found (ready to read aloud)
+        matchSparkle() {
+          playTone(783.99, 0, 0.18, 'sine', 0.12);
+          playTone(1046.5, 0.08, 0.24, 'triangle', 0.11);
+        },
+
+        // Bubbly cauldron spell glissando when a matched word is read & brewed!
+        potionBrew(step) {
+          const base = 440 + (step % 6) * 55;
+          [base, base * 1.25, base * 1.5, base * 2].forEach((n, i) => {
+            playTone(n, i * 0.055, 0.24, 'sine', 0.11, n * 1.06);
+          });
         }
       };
     })();
@@ -5748,6 +6232,10 @@
           level3: createFreshLevelState('level3')
         },
         kitchen: createFreshKitchenState('mix'),
+        potions: {
+          brewed: 0,
+          questIndex: 0
+        },
         soundEnabled: true,
         parentMode: false,
         streak: 0
@@ -5793,6 +6281,14 @@
           level: normalizeLevelKey(parsed.level),
           levels: {},
           kitchen: kitchenState,
+          potions: {
+            brewed: parsed.potions && typeof parsed.potions.brewed === 'number' && parsed.potions.brewed >= 0
+              ? Math.floor(parsed.potions.brewed)
+              : 0,
+            questIndex: parsed.potions && typeof parsed.potions.questIndex === 'number' && parsed.potions.questIndex >= 0
+              ? Math.floor(parsed.potions.questIndex)
+              : 0
+          },
           soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
           parentMode: typeof parsed.parentMode === 'boolean' ? parsed.parentMode : false,
           streak: typeof parsed.streak === 'number' && parsed.streak >= 0 ? parsed.streak : 0
@@ -6014,6 +6510,7 @@
       coinCount: document.getElementById('coin-count'),
       shopCoinCount: document.getElementById('shop-coin-count'),
       btnLevelPicker: document.getElementById('btn-level-picker'),
+      btnOpenPotions: document.getElementById('btn-open-potions'),
       btnOpenKitchen: document.getElementById('btn-open-kitchen'),
       btnOpenShop: document.getElementById('btn-open-shop'),
       btnParentToggle: document.getElementById('btn-parent-toggle'),
@@ -6100,6 +6597,34 @@
       kitchenServeDesc: document.getElementById('kitchen-serve-desc'),
       btnKitchenServe: document.getElementById('btn-kitchen-serve'),
       btnKitchenAgain: document.getElementById('btn-kitchen-again'),
+
+      modalPotions: document.getElementById('modal-potions'),
+      btnClosePotions: document.getElementById('btn-close-potions'),
+      potionWordsStat: document.getElementById('potion-words-stat'),
+      potionBrewedStat: document.getElementById('potion-brewed-stat'),
+      potionMissionTitle: document.getElementById('potion-mission-title'),
+      potionMissionDesc: document.getElementById('potion-mission-desc'),
+      potionBubble: document.getElementById('potion-bubble'),
+      potionKingdomFx: document.getElementById('potion-kingdom-fx'),
+      potionPrincessHost: document.getElementById('potion-princess-host'),
+      potionCauldronWrap: document.getElementById('potion-cauldron-wrap'),
+      potionProgressPill: document.getElementById('potion-progress-pill'),
+      potionBoard: document.getElementById('potion-board'),
+      potionSpellDock: document.getElementById('potion-spell-dock'),
+      potionDockIdle: document.getElementById('potion-dock-idle'),
+      btnPotionNewBoard: document.getElementById('btn-potion-new-board'),
+      potionDockRead: document.getElementById('potion-dock-read'),
+      potionSpellWord: document.getElementById('potion-spell-word'),
+      potionTranscript: document.getElementById('potion-transcript'),
+      btnPotionHear: document.getElementById('btn-potion-hear'),
+      btnPotionMic: document.getElementById('btn-potion-mic'),
+      potionMicIcon: document.getElementById('potion-mic-icon'),
+      potionMicLabel: document.getElementById('potion-mic-label'),
+      btnPotionPass: document.getElementById('btn-potion-pass'),
+      btnPotionFlipBack: document.getElementById('btn-potion-flip-back'),
+      potionDockDone: document.getElementById('potion-dock-done'),
+      potionDoneTitle: document.getElementById('potion-done-title'),
+      btnPotionNext: document.getElementById('btn-potion-next'),
 
       toast: document.getElementById('sparkle-toast')
     };
@@ -6288,6 +6813,9 @@
       dom.soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
       if (dom.btnKitchenPass) {
         dom.btnKitchenPass.classList.toggle('visible', state.parentMode);
+      }
+      if (dom.btnPotionPass) {
+        dom.btnPotionPass.classList.toggle('visible', state.parentMode);
       }
       if (dom.kitchenFlashcardHint) {
         dom.kitchenFlashcardHint.textContent = state.parentMode
@@ -7069,6 +7597,7 @@
     function openModal(modalEl) {
       if (isListening) stopListening(false);
       if (typeof stopKitchenListening === 'function') stopKitchenListening(false);
+      if (typeof stopPotionListening === 'function') stopPotionListening(false);
       TTS.stop();
       modalEl.classList.add('open');
     }
@@ -7076,6 +7605,9 @@
     function closeModal(modalEl) {
       if (modalEl === dom.modalKitchen && typeof cleanupKitchenTimersAndMic === 'function') {
         cleanupKitchenTimersAndMic();
+      }
+      if (modalEl === dom.modalPotions && typeof cleanupPotionTimersAndMic === 'function') {
+        cleanupPotionTimersAndMic();
       }
       modalEl.classList.remove('open');
     }
@@ -7730,6 +8262,536 @@
       resetKitchenSession();
     }
 
+    /* ========================================================================
+       14C. ROYAL POTION LAB (4x3 SIGHT WORD MEMORY MATCHING GAME)
+       ======================================================================== */
+    const POTION_QUESTS = [
+      {
+        id: 'rainbow-bridge',
+        emoji: '🌈',
+        title: '🌈 Rainbow Bridge Potion',
+        desc: 'Match & read 6 sight word pairs to restore the royal bridge!',
+        doneLine: '🌈 The Rainbow Bridge is glowing bright again!',
+        color1: '#ff7eb8',
+        color2: '#7ccdff',
+        fxSvg: `<svg viewBox="0 0 220 90" width="210" height="86"><path d="M18 82 A92 78 0 0 1 202 82" fill="none" stroke="#ff7eb8" stroke-width="11" stroke-linecap="round"/><path d="M29 82 A81 67 0 0 1 191 82" fill="none" stroke="#ffe066" stroke-width="10" stroke-linecap="round"/><path d="M40 82 A70 56 0 0 1 180 82" fill="none" stroke="#7ef0b5" stroke-width="10" stroke-linecap="round"/><path d="M51 82 A59 45 0 0 1 169 82" fill="none" stroke="#7ccdff" stroke-width="9" stroke-linecap="round"/><text x="110" y="34" font-size="20" text-anchor="middle">✨🌈✨</text></svg>`
+      },
+      {
+        id: 'blooming-garden',
+        emoji: '🌸',
+        title: '🌸 Blooming Garden Elixir',
+        desc: 'Brew a Blossom Elixir so the sleepy castle roses bloom!',
+        doneLine: '🌸 Hundreds of royal roses just bloomed across the garden!',
+        color1: '#ff6eb4',
+        color2: '#7ef0b5',
+        fxSvg: `<svg viewBox="0 0 220 90" width="210" height="86"><text x="52" y="54" font-size="28" text-anchor="middle">🌸</text><text x="110" y="36" font-size="32" text-anchor="middle">🌺</text><text x="168" y="54" font-size="28" text-anchor="middle">🌷</text><text x="110" y="72" font-size="18" text-anchor="middle">✨🌿✨</text></svg>`
+      },
+      {
+        id: 'starlight-lantern',
+        emoji: '⭐',
+        title: '⭐ Starlight Lantern Brew',
+        desc: 'Help the castle fireflies glow bright across the night sky!',
+        doneLine: '⭐ Golden starlight fireflies are dancing over the castle!',
+        color1: '#ffd447',
+        color2: '#a87cff',
+        fxSvg: `<svg viewBox="0 0 220 90" width="210" height="86"><text x="48" y="48" font-size="24" text-anchor="middle">🌟</text><text x="110" y="34" font-size="32" text-anchor="middle">⭐</text><text x="172" y="48" font-size="24" text-anchor="middle">🌟</text><text x="80" y="68" font-size="18" text-anchor="middle">✨</text><text x="140" y="68" font-size="18" text-anchor="middle">✨</text></svg>`
+      },
+      {
+        id: 'snowflake-tonic',
+        emoji: '❄️',
+        title: '❄️ Snowflake Sparkle Tonic',
+        desc: 'Make the frozen winter palace fountain shimmer with magic!',
+        doneLine: '❄️ The crystal palace fountain is sparkling like diamonds!',
+        color1: '#7ccdff',
+        color2: '#c9a6ff',
+        fxSvg: `<svg viewBox="0 0 220 90" width="210" height="86"><text x="54" y="50" font-size="26" text-anchor="middle">❄️</text><text x="110" y="36" font-size="30" text-anchor="middle">💎</text><text x="166" y="50" font-size="26" text-anchor="middle">❄️</text><text x="110" y="70" font-size="18" text-anchor="middle">✨💧✨</text></svg>`
+      },
+      {
+        id: 'butterfly-mist',
+        emoji: '🦋',
+        title: '🦋 Butterfly Meadow Mist',
+        desc: 'Fill the royal meadow with sunshine so butterflies flutter!',
+        doneLine: '🦋 Sparkling butterflies are soaring across the meadow!',
+        color1: '#7ef0b5',
+        color2: '#ffd966',
+        fxSvg: `<svg viewBox="0 0 220 90" width="210" height="86"><text x="52" y="52" font-size="28" text-anchor="middle">🦋</text><text x="110" y="34" font-size="30" text-anchor="middle">☀️</text><text x="168" y="52" font-size="28" text-anchor="middle">🦋</text><text x="110" y="70" font-size="18" text-anchor="middle">✨🌼✨</text></svg>`
+      },
+      {
+        id: 'friendship-heart',
+        emoji: '💖',
+        title: '💖 Friendship Heart Potion',
+        desc: 'Brew a Joy Potion to fill the royal tea party with giggles!',
+        doneLine: '💖 Everyone in the kingdom is cheering and smiling!',
+        color1: '#ff5fa2',
+        color2: '#ffb8dc',
+        fxSvg: `<svg viewBox="0 0 220 90" width="210" height="86"><text x="54" y="52" font-size="26" text-anchor="middle">💕</text><text x="110" y="36" font-size="32" text-anchor="middle">💖</text><text x="166" y="52" font-size="26" text-anchor="middle">💕</text><text x="110" y="72" font-size="18" text-anchor="middle">✨👑✨</text></svg>`
+      }
+    ];
+
+    const POTION_PAIRS_COUNT = 6; // 6 pairs = 12 cards (4x3 grid)
+    const POTION_REWARD_COINS = 20;
+
+    let potionCards = [];           // 12 objects: { id, word, norm, matched }
+    let potionFlippedIndices = [];  // 0..2 currently flipped (unmatched) card indices
+    let potionPendingPair = null;   // { indices: [i1, i2], word, norm } when awaiting read-aloud
+    let potionMismatchBusy = false;
+    let potionMatchedPairs = 0;
+    let potionRec = null;
+    let potionListening = false;
+    let potionHeardSpeech = false;
+    let potionManualStop = false;
+    let potionTimers = [];
+
+    function clearPotionTimers() {
+      potionTimers.forEach((id) => clearTimeout(id));
+      potionTimers = [];
+    }
+
+    function setPotionListeningUI(active) {
+      dom.btnPotionMic.classList.toggle('listening', active);
+      dom.potionMicIcon.textContent = active ? '⏹️' : '🎤';
+      dom.potionMicLabel.textContent = active ? 'Listening... Tap to Stop' : 'Tap to Read';
+    }
+
+    function stopPotionListening(userInitiated) {
+      potionManualStop = Boolean(userInitiated);
+      if (potionRec) {
+        try {
+          if (userInitiated) {
+            potionRec.stop();
+          } else {
+            potionListening = false;
+            setPotionListeningUI(false);
+            potionRec.abort();
+          }
+        } catch (_) {
+          potionListening = false;
+          setPotionListeningUI(false);
+        }
+      } else {
+        potionListening = false;
+        setPotionListeningUI(false);
+      }
+    }
+
+    function cleanupPotionTimersAndMic() {
+      stopPotionListening(false);
+      clearPotionTimers();
+      TTS.stop();
+    }
+
+    function getCurrentPotionQuest() {
+      return POTION_QUESTS[(state.potions.questIndex || 0) % POTION_QUESTS.length];
+    }
+
+    function updatePotionStatsUI() {
+      const totalWords = getSightWordsForDeck('mix').length;
+      dom.potionWordsStat.textContent = `⭐ ${state.kitchen.mastered.length}/${totalWords} Words`;
+      dom.potionBrewedStat.textContent = `🧪 ${state.potions.brewed} Potions`;
+      dom.potionProgressPill.textContent = `✨ ${potionMatchedPairs} of ${POTION_PAIRS_COUNT} Spell Pairs Brewed`;
+      document.querySelectorAll('.potion-deck-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.deck === state.kitchen.deck);
+      });
+    }
+
+    function setPotionBubble(html, mood) {
+      dom.potionBubble.className = 'kitchen-bubble' + (mood ? ' mood-' + mood : '');
+      dom.potionBubble.innerHTML = html;
+    }
+
+    function renderPotionPrincess() {
+      dom.potionPrincessHost.innerHTML = '';
+      const pClone = dom.princessSvg.cloneNode(true);
+      pClone.removeAttribute('id');
+      const defs = pClone.querySelector('defs');
+      if (defs) defs.remove();
+      pClone.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+      dom.potionPrincessHost.appendChild(pClone);
+    }
+
+    function renderPotionCauldron(level) {
+      const quest = getCurrentPotionQuest();
+      const pct = Math.min(1, level / POTION_PAIRS_COUNT);
+      const liquidY = 92 - pct * 34; // rises cleanly as pairs are brewed (0/6 -> 6/6)
+      const bubblesMarkup = level > 0 ? `
+        <circle class="cauldron-bubble-rise" cx="50" cy="${liquidY - 4}" r="${4 + pct * 3}" fill="${quest.color2}" opacity="0.9" />
+        <circle class="cauldron-bubble-rise b2" cx="72" cy="${liquidY - 6}" r="${3.5 + pct * 2.5}" fill="#fff7cc" opacity="0.92" />
+        <circle class="cauldron-bubble-rise b3" cx="61" cy="${liquidY - 10}" r="${3 + pct * 3}" fill="${quest.color1}" opacity="0.88" />
+      ` : '';
+
+      dom.potionCauldronWrap.innerHTML = `
+        <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Glowing Magic Aura when filling -->
+          ${level > 0 ? `<ellipse cx="60" cy="56" rx="${26 + pct * 18}" ry="${10 + pct * 10}" fill="${quest.color1}" opacity="${0.14 + pct * 0.28}" />` : ''}
+          ${bubblesMarkup}
+          <!-- Cauldron Feet -->
+          <ellipse cx="38" cy="116" rx="8" ry="6" fill="#52308a" />
+          <ellipse cx="82" cy="116" rx="8" ry="6" fill="#52308a" />
+          <!-- Ornate Crystal Cauldron Body -->
+          <path d="M22 58 C14 90, 28 116, 60 116 C92 116, 106 90, 98 58 Z" fill="#6b3eb8" stroke="#e4d0ff" stroke-width="2.8" />
+          <!-- Inner Magic Potion Liquid (visible through crystal window) -->
+          <clipPath id="cauldronGlassClip">
+            <ellipse cx="60" cy="86" rx="28" ry="20" />
+          </clipPath>
+          <ellipse cx="60" cy="86" rx="28" ry="20" fill="#3d1e73" stroke="#d8b8ff" stroke-width="2" />
+          <g clip-path="url(#cauldronGlassClip)">
+            <rect x="28" y="${liquidY}" width="64" height="50" fill="${quest.color1}" opacity="0.94" />
+            <ellipse cx="60" cy="${liquidY}" rx="28" ry="5" fill="${quest.color2}" opacity="0.9" />
+          </g>
+          <!-- Cauldron Rim & Potion Surface -->
+          <ellipse cx="60" cy="58" rx="40" ry="10.5" fill="#4c268c" stroke="#ffd86b" stroke-width="3" />
+          ${level > 0 ? `<ellipse cx="60" cy="58" rx="33" ry="7.2" fill="${quest.color1}" opacity="0.92" /><ellipse cx="55" cy="57" rx="14" ry="3.2" fill="${quest.color2}" opacity="0.7" />` : ''}
+          <!-- Golden Handles -->
+          <path d="M21 68 C11 68, 11 84, 22 86" fill="none" stroke="#ffd86b" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M99 68 C109 68, 109 84, 98 86" fill="none" stroke="#ffd86b" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Sparkle Emblem -->
+          <path d="M60 76 L62.2 81.5 L68 83.5 L62.2 85.5 L60 91 L57.8 85.5 L52 83.5 L57.8 81.5 Z" fill="#fff7cc" opacity="0.92" />
+        </svg>
+      `;
+    }
+
+    function setPotionDockMode(mode) {
+      dom.potionSpellDock.classList.remove('spell-active', 'spell-missed', 'potion-complete');
+      dom.potionDockIdle.style.display = mode === 'idle' ? 'flex' : 'none';
+      dom.potionDockRead.style.display = mode === 'read' ? 'flex' : 'none';
+      dom.potionDockDone.style.display = mode === 'done' ? 'flex' : 'none';
+      if (mode === 'read') {
+        dom.potionSpellDock.classList.add('spell-active');
+        dom.btnPotionPass.classList.toggle('visible', state.parentMode);
+      } else if (mode === 'done') {
+        dom.potionSpellDock.classList.add('potion-complete');
+      }
+    }
+
+    function drawSixUniqueSightWords() {
+      const picked = [];
+      const seen = new Set();
+      let guard = 0;
+      while (picked.length < POTION_PAIRS_COUNT && guard++ < 60) {
+        const w = drawNextSightWord();
+        const norm = normalizeWord(w);
+        if (norm && !seen.has(norm)) {
+          seen.add(norm);
+          picked.push({ word: w, norm });
+        }
+      }
+      return picked;
+    }
+
+    function getSpellCardEl(idx) {
+      return dom.potionBoard.children[idx] || null;
+    }
+
+    function renderPotionBoard() {
+      dom.potionBoard.innerHTML = '';
+      potionCards.forEach((card, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'spell-card';
+        btn.dataset.cardIndex = String(idx);
+        btn.setAttribute('aria-label', `Spell card ${idx + 1}`);
+        // Pure sight word ONLY on card front (no hint pictures!)
+        btn.innerHTML = `
+          <div class="spell-card-inner">
+            <div class="spell-face spell-face-back" aria-hidden="true"></div>
+            <div class="spell-face spell-face-front">${escapeHtml(card.word)}</div>
+          </div>
+        `;
+        btn.addEventListener('click', () => handleSpellCardClick(idx));
+        dom.potionBoard.appendChild(btn);
+      });
+    }
+
+    function handleSpellCardClick(idx) {
+      SoundFX.unlock();
+      const card = potionCards[idx];
+      if (!card) return;
+
+      // Tapping an already-matched card gently reads the sight word aloud
+      if (card.matched) {
+        SoundFX.click();
+        TTS.speakWord(card.word, null);
+        return;
+      }
+
+      // Pause board clicks while mismatch timer is running or while awaiting read-aloud for a matched pair
+      if (potionMismatchBusy || potionPendingPair) return;
+      if (potionFlippedIndices.includes(idx)) return;
+
+      SoundFX.cardFlip();
+      potionFlippedIndices.push(idx);
+      const cardEl = getSpellCardEl(idx);
+      if (cardEl) cardEl.classList.add('flipped');
+
+      if (potionFlippedIndices.length === 1) {
+        setPotionBubble(`Ooh, <strong>"${escapeHtml(card.word)}"</strong>! Now find its matching twin! ✨`);
+        return;
+      }
+
+      // Two cards flipped — check for a match!
+      const [i1, i2] = potionFlippedIndices;
+      const c1 = potionCards[i1];
+      const c2 = potionCards[i2];
+
+      if (c1.norm === c2.norm) {
+        // Match found! Require read-aloud to stay flipped & locked!
+        potionPendingPair = { indices: [i1, i2], word: c1.word, norm: c1.norm };
+        const el1 = getSpellCardEl(i1);
+        const el2 = getSpellCardEl(i2);
+        if (el1) el1.classList.add('pending-read');
+        if (el2) el2.classList.add('pending-read');
+
+        SoundFX.matchSparkle();
+        dom.potionSpellWord.textContent = c1.word;
+        dom.potionTranscript.style.display = 'none';
+        dom.potionTranscript.textContent = '';
+        setPotionDockMode('read');
+        setPotionBubble(`✨ You matched <strong>"${escapeHtml(c1.word)}"</strong>! Read it aloud to brew it into the potion!`, 'yummy');
+      } else {
+        // Not a match — show briefly in warm amber so she can remember both spots, then flip back down
+        potionMismatchBusy = true;
+        const el1 = getSpellCardEl(i1);
+        const el2 = getSpellCardEl(i2);
+        if (el1) el1.classList.add('mismatch');
+        if (el2) el2.classList.add('mismatch');
+        SoundFX.boop();
+        setPotionBubble(`Not a match yet — remember where <strong>${escapeHtml(c1.word)}</strong> &amp; <strong>${escapeHtml(c2.word)}</strong> are! ✨`);
+
+        potionTimers.push(setTimeout(() => {
+          if (el1) el1.classList.remove('flipped', 'mismatch');
+          if (el2) el2.classList.remove('flipped', 'mismatch');
+          potionFlippedIndices = [];
+          potionMismatchBusy = false;
+        }, 1050));
+      }
+    }
+
+    function flipPendingPotionPairBack() {
+      if (!potionPendingPair) return;
+      stopPotionListening(false);
+      TTS.stop();
+      const [i1, i2] = potionPendingPair.indices;
+      const el1 = getSpellCardEl(i1);
+      const el2 = getSpellCardEl(i2);
+      if (el1) el1.classList.remove('flipped', 'pending-read');
+      if (el2) el2.classList.remove('flipped', 'pending-read');
+      potionPendingPair = null;
+      potionFlippedIndices = [];
+      setPotionDockMode('idle');
+      setPotionBubble('No problem! Those cards flipped back — try another pair anytime! ✨');
+    }
+
+    function lockMatchedPotionPair() {
+      if (!potionPendingPair) return;
+      stopPotionListening(false);
+      TTS.stop();
+
+      const { indices: [i1, i2], word } = potionPendingPair;
+      potionPendingPair = null;
+      potionFlippedIndices = [];
+
+      potionCards[i1].matched = true;
+      potionCards[i2].matched = true;
+
+      const el1 = getSpellCardEl(i1);
+      const el2 = getSpellCardEl(i2);
+      [el1, el2].forEach((el) => {
+        if (!el) return;
+        el.classList.remove('pending-read');
+        el.classList.add('matched');
+        const r = el.getBoundingClientRect();
+        FX.burstMiniSparkle(r.left + r.width / 2, r.top + r.height / 2, 12);
+      });
+
+      // Record sight word mastery (shared with Kitchen!)
+      const lower = word.toLowerCase();
+      if (!state.kitchen.mastered.includes(lower)) {
+        state.kitchen.mastered.push(lower);
+      }
+
+      potionMatchedPairs += 1;
+      SoundFX.potionBrew(potionMatchedPairs - 1);
+      renderPotionCauldron(potionMatchedPairs);
+      dom.potionCauldronWrap.classList.remove('brew-pop');
+      void dom.potionCauldronWrap.offsetWidth;
+      dom.potionCauldronWrap.classList.add('brew-pop');
+      const cRect = dom.potionCauldronWrap.getBoundingClientRect();
+      FX.burstMiniSparkle(cRect.left + cRect.width / 2, cRect.top + cRect.height * 0.35, 20);
+
+      saveState();
+      updatePotionStatsUI();
+      updateKitchenStatsUI();
+
+      if (potionMatchedPairs >= POTION_PAIRS_COUNT) {
+        // All 6 pairs matched & read — Kingdom Helped Finale!
+        const quest = getCurrentPotionQuest();
+        state.potions.brewed += 1;
+        state.potions.questIndex = (state.potions.questIndex + 1) % POTION_QUESTS.length;
+        state.coins += POTION_REWARD_COINS;
+        saveState();
+        updateCoinsUI(true);
+        updatePotionStatsUI();
+
+        dom.potionKingdomFx.innerHTML = quest.fxSvg;
+        dom.potionPrincessHost.classList.remove('celebrating');
+        void dom.potionPrincessHost.offsetWidth;
+        dom.potionPrincessHost.classList.add('celebrating');
+
+        SoundFX.celebrate();
+        FX.burstCelebration(cRect.left + cRect.width / 2, cRect.top + cRect.height * 0.3, true);
+        FX.flyCoins(cRect, dom.coinBank.getBoundingClientRect(), 10, (i) => SoundFX.coinClink(i), () => updateCoinsUI(true));
+
+        dom.potionDoneTitle.textContent = `${quest.doneLine} +${POTION_REWARD_COINS} Gold Coins!`;
+        setPotionDockMode('done');
+        setPotionBubble(`🎉 Hooray! ${quest.doneLine} <strong>+${POTION_REWARD_COINS} Gold Coins!</strong>`, 'yummy');
+      } else {
+        setPotionDockMode('idle');
+        const left = POTION_PAIRS_COUNT - potionMatchedPairs;
+        setPotionBubble(`✨ Spell cast! <strong>"${escapeHtml(word)}"</strong> added to the cauldron! ${left} pair${left === 1 ? '' : 's'} left!`, 'yummy');
+      }
+    }
+
+    function startPotionListening() {
+      SoundFX.unlock();
+      TTS.stop();
+      if (!potionPendingPair) return;
+
+      if (!SpeechRecognitionAPI) {
+        dom.micHelpIntro.textContent = 'This browser does not support built-in voice recognition. Turn on Parent Mode to tap & pass matched sight words!';
+        openModal(dom.modalMicHelp);
+        return;
+      }
+
+      dom.potionSpellDock.classList.remove('spell-missed');
+
+      try {
+        if (potionRec) {
+          try { potionRec.abort(); } catch (_) {}
+          potionRec = null;
+        }
+
+        potionRec = new SpeechRecognitionAPI();
+        potionRec.lang = 'en-US';
+        potionRec.interimResults = true;
+        potionRec.maxAlternatives = 5;
+        potionRec.continuous = false;
+
+        potionHeardSpeech = false;
+        potionManualStop = false;
+
+        potionRec.onstart = () => {
+          potionListening = true;
+          setPotionListeningUI(true);
+          dom.potionTranscript.style.display = 'inline-block';
+          dom.potionTranscript.textContent = '🎤 Listening...';
+        };
+
+        potionRec.onresult = (event) => {
+          if (!potionPendingPair) return;
+          potionHeardSpeech = true;
+          const targetNorm = potionPendingPair.norm;
+          let shown = '';
+          let matched = false;
+
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res[0] && res[0].transcript) {
+              shown += (shown ? ' ' : '') + res[0].transcript.trim();
+            }
+            for (let a = 0; a < res.length; a++) {
+              const rawAlt = res[a] && res[a].transcript ? res[a].transcript.trim() : '';
+              const words = rawAlt.split(/\s+/).map(normalizeWord).filter(Boolean);
+              if (words.some((w) => wordsMatch(targetNorm, w))) {
+                matched = true;
+                break;
+              }
+            }
+            if (matched) break;
+          }
+
+          if (shown) {
+            dom.potionTranscript.style.display = 'inline-block';
+            dom.potionTranscript.textContent = `🗣️ "${shown}"`;
+          }
+
+          if (matched) {
+            lockMatchedPotionPair();
+          }
+        };
+
+        potionRec.onerror = (event) => {
+          const err = event.error;
+          potionListening = false;
+          setPotionListeningUI(false);
+          if (err === 'not-allowed' || err === 'service-not-allowed') {
+            dom.micHelpIntro.textContent = 'Microphone access is blocked right now. Tap Allow in Safari Website Settings or use Parent Mode!';
+            openModal(dom.modalMicHelp);
+          } else if (err === 'no-speech') {
+            setPotionBubble('I didn\'t hear anything yet! Tap the pink mic and say the word aloud! 🎤✨');
+          }
+        };
+
+        potionRec.onend = () => {
+          const was = potionListening;
+          potionListening = false;
+          setPotionListeningUI(false);
+          if (!potionPendingPair || !was) return;
+
+          if (potionHeardSpeech) {
+            dom.potionSpellDock.classList.remove('spell-missed');
+            void dom.potionSpellDock.offsetWidth;
+            dom.potionSpellDock.classList.add('spell-missed');
+            SoundFX.boop();
+            setPotionBubble(`Almost! Tap <strong>🔊 Hear Word</strong> to listen to <strong>${escapeHtml(potionPendingPair.word)}</strong>, then try again!`);
+          } else if (!potionManualStop) {
+            setPotionBubble(`Tap the pink mic and read <strong>"${escapeHtml(potionPendingPair.word)}"</strong> aloud! ✨`);
+          }
+        };
+
+        potionRec.start();
+      } catch (_) {
+        potionListening = false;
+        setPotionListeningUI(false);
+        openModal(dom.modalMicHelp);
+      }
+    }
+
+    function startNewPotionRound() {
+      cleanupPotionTimersAndMic();
+      potionFlippedIndices = [];
+      potionPendingPair = null;
+      potionMismatchBusy = false;
+      potionMatchedPairs = 0;
+
+      const quest = getCurrentPotionQuest();
+      dom.potionMissionTitle.textContent = quest.title;
+      dom.potionMissionDesc.textContent = quest.desc;
+      dom.potionKingdomFx.innerHTML = '';
+      dom.potionPrincessHost.classList.remove('celebrating');
+
+      const sixWords = drawSixUniqueSightWords();
+      const deck = [];
+      sixWords.forEach((item, pairId) => {
+        deck.push({ pairId, word: item.word, norm: item.norm, matched: false });
+        deck.push({ pairId, word: item.word, norm: item.norm, matched: false });
+      });
+      potionCards = fisherYatesShuffle(deck);
+
+      renderPotionPrincess();
+      renderPotionCauldron(0);
+      renderPotionBoard();
+      setPotionDockMode('idle');
+      updatePotionStatsUI();
+      setPotionBubble('Flip two spell cards to find a matching sight word pair! ✨');
+    }
+
+    function openPotionLab() {
+      SoundFX.unlock();
+      SoundFX.click();
+      openModal(dom.modalPotions);
+      startNewPotionRound();
+    }
+
     function showLevelTrophyModal(lvl) {
       const meta = LEVEL_META[lvl];
       dom.trophyMessage.innerHTML = `You completed all <strong>100 sentences</strong> in <strong>${meta.shortLabel}: ${meta.name}</strong>! Princess Sparkle is so proud of you! We've shuffled a brand-new set whenever you want to play again!`;
@@ -7819,15 +8881,15 @@
       }
     });
 
-    // Royal Pet Kitchen Modal & Controls
-    dom.btnOpenKitchen.addEventListener('click', openPetKitchen);
+    // Royal Potion Lab Modal & Controls
+    dom.btnOpenPotions.addEventListener('click', openPotionLab);
 
-    dom.btnCloseKitchen.addEventListener('click', () => {
+    dom.btnClosePotions.addEventListener('click', () => {
       SoundFX.click();
-      closeModal(dom.modalKitchen);
+      closeModal(dom.modalPotions);
     });
 
-    document.querySelectorAll('.kitchen-deck-btn').forEach((deckBtn) => {
+    document.querySelectorAll('.potion-deck-btn').forEach((deckBtn) => {
       deckBtn.addEventListener('click', () => {
         SoundFX.click();
         const nextDeck = deckBtn.dataset.deck;
@@ -7837,6 +8899,89 @@
           state.kitchen.pool = fisherYatesShuffle(words.map((_, i) => i));
           saveState();
           updateKitchenStatsUI();
+          startNewPotionRound();
+          showToast(`📚 Sight Word Deck: ${deckBtn.textContent.trim()}`);
+        }
+      });
+    });
+
+    dom.btnPotionNewBoard.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      startNewPotionRound();
+      showToast('🔀 Fresh 4×3 spell board dealt!');
+    });
+
+    const handlePotionWordPillTap = () => {
+      SoundFX.unlock();
+      if (!potionPendingPair) return;
+      if (state.parentMode) {
+        lockMatchedPotionPair();
+      } else {
+        SoundFX.click();
+        TTS.speakWord(potionPendingPair.word, null);
+      }
+    };
+
+    dom.potionSpellWord.addEventListener('click', handlePotionWordPillTap);
+    dom.potionSpellWord.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handlePotionWordPillTap();
+      }
+    });
+
+    dom.btnPotionHear.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      if (potionPendingPair) TTS.speakWord(potionPendingPair.word, null);
+    });
+
+    dom.btnPotionMic.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      if (potionListening) {
+        stopPotionListening(true);
+      } else {
+        startPotionListening();
+      }
+    });
+
+    dom.btnPotionPass.addEventListener('click', () => {
+      SoundFX.unlock();
+      lockMatchedPotionPair();
+    });
+
+    dom.btnPotionFlipBack.addEventListener('click', () => {
+      SoundFX.click();
+      flipPendingPotionPairBack();
+    });
+
+    dom.btnPotionNext.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      startNewPotionRound();
+    });
+
+    // Royal Pet Kitchen Modal & Controls
+    dom.btnOpenKitchen.addEventListener('click', openPetKitchen);
+
+    dom.btnCloseKitchen.addEventListener('click', () => {
+      SoundFX.click();
+      closeModal(dom.modalKitchen);
+    });
+
+    document.querySelectorAll('#modal-kitchen .kitchen-deck-btn').forEach((deckBtn) => {
+      deckBtn.addEventListener('click', () => {
+        SoundFX.click();
+        const nextDeck = deckBtn.dataset.deck;
+        if (state.kitchen.deck !== nextDeck) {
+          state.kitchen.deck = nextDeck;
+          const words = getSightWordsForDeck(nextDeck);
+          state.kitchen.pool = fisherYatesShuffle(words.map((_, i) => i));
+          saveState();
+          updateKitchenStatsUI();
+          updatePotionStatsUI();
           if (kitchenPhase === 'cards') {
             loadKitchenFlashcard();
           }
@@ -7965,7 +9110,9 @@
     dom.btnMicRetry.addEventListener('click', () => {
       SoundFX.click();
       closeModal(dom.modalMicHelp);
-      if (dom.modalKitchen.classList.contains('open')) {
+      if (dom.modalPotions.classList.contains('open')) {
+        startPotionListening();
+      } else if (dom.modalKitchen.classList.contains('open')) {
         startKitchenListening();
       } else {
         startListening();
@@ -7994,7 +9141,7 @@
     });
 
     // Tap backdrop outside modal card to close
-    [dom.modalShop, dom.modalLevels, dom.modalMicHelp, dom.modalTrophy, dom.modalKitchen].forEach((backdrop) => {
+    [dom.modalShop, dom.modalLevels, dom.modalMicHelp, dom.modalTrophy, dom.modalKitchen, dom.modalPotions].forEach((backdrop) => {
       backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) {
           SoundFX.click();
