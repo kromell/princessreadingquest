@@ -1478,6 +1478,30 @@
       border: 1px solid #96ebbd;
     }
 
+    .season-badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      z-index: 2;
+    }
+
+    .season-badge.winter {
+      background: linear-gradient(145deg, #e6f6ff, #cceaff);
+      color: #1a5fa8;
+      border: 1px solid #9dd4ff;
+    }
+
+    .season-badge.valentine {
+      background: linear-gradient(145deg, #ffe8f1, #ffd0e4);
+      color: #b82361;
+      border: 1px solid #ffa3ca;
+    }
+
     /* Level Selector Cards */
     .level-cards-list {
       display: flex;
@@ -1742,7 +1766,8 @@
         display: none;
       }
 
-      .shop-btn .shop-label {
+      .shop-btn .shop-label,
+      .kitchen-btn .shop-label {
         display: none;
       }
 
@@ -1772,6 +1797,543 @@
       .mic-btn, .next-btn { min-height: 58px; }
       .princess-wrap { max-height: 270px; }
       .sentence-words { padding: 40px 6px 24px; }
+    }
+
+    /* ======================================================================
+       ROYAL PET KITCHEN (COOKING & SIGHT WORD FLASHCARDS)
+       ====================================================================== */
+    .kitchen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #ffb46e, #f5687a);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 24px rgba(245, 104, 122, 0.32);
+      position: relative;
+    }
+
+    #modal-mic-help {
+      z-index: 50;
+    }
+
+    .modal-card.kitchen-card {
+      max-width: 980px;
+    }
+
+    .kitchen-header-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kitchen-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      box-shadow: 0 3px 8px rgba(96, 56, 148, 0.1);
+    }
+
+    .kitchen-deck-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px solid #fff;
+    }
+
+    .kitchen-deck-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .kitchen-deck-btn {
+      min-height: 38px;
+      min-width: auto;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(242, 234, 255, 0.9);
+      border: 2px solid rgba(214, 184, 255, 0.55);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .kitchen-deck-btn.active {
+      background: linear-gradient(145deg, #ffb46e, #f5687a);
+      color: #fff;
+      border-color: #fff;
+      box-shadow: 0 4px 12px rgba(245, 104, 122, 0.28);
+    }
+
+    .kitchen-layout {
+      display: grid;
+      grid-template-columns: 295px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .kitchen-stage-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 14px 12px;
+      border-radius: 28px;
+      background: linear-gradient(175deg, #fff8ee 0%, #fff0f8 56%, #f5e6d3 100%);
+      border: 2.5px solid #fff;
+      box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.75), 0 8px 22px rgba(128, 72, 118, 0.12);
+      overflow: hidden;
+    }
+
+    .kitchen-pet-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .kitchen-pet-switch-btn {
+      min-width: 34px;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid rgba(214, 184, 255, 0.6);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .kitchen-bubble {
+      position: relative;
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #fff;
+      box-shadow: 0 6px 16px rgba(108, 63, 163, 0.1);
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-deep);
+      line-height: 1.3;
+    }
+
+    .kitchen-bubble.mood-yummy {
+      background: linear-gradient(145deg, #fff0f7, #ffe3f0);
+      border-color: #ff9ec7;
+      color: #9e1c5a;
+    }
+
+    .kitchen-counter-scene {
+      position: relative;
+      width: 100%;
+      height: 225px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      padding-bottom: 18px;
+    }
+
+    .kitchen-counter-top {
+      position: absolute;
+      left: -14px;
+      right: -14px;
+      bottom: 0;
+      height: 44px;
+      background: linear-gradient(180deg, #f2c99b 0%, #dda56e 55%, #c78b53 100%);
+      border-top: 4px solid #fff3df;
+      box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.45);
+      z-index: 1;
+    }
+
+    .kitchen-pet-host {
+      position: relative;
+      z-index: 2;
+      width: 144px;
+      height: 144px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform-origin: 50% 88%;
+      animation: petBounce 2.8s ease-in-out infinite;
+    }
+
+    .kitchen-pet-host svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .kitchen-pet-host.pet-eating {
+      animation: petMunchBounce 0.62s ease-in-out infinite;
+    }
+
+    .kitchen-pet-host.pet-eat-happy {
+      animation: petCelebrate 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) 3;
+    }
+
+    @keyframes petMunchBounce {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1, 1); }
+      35% { transform: translate(12px, 6px) rotate(8deg) scale(1.04, 0.94); }
+      65% { transform: translate(7px, -4px) rotate(4deg) scale(0.98, 1.05); }
+    }
+
+    .kitchen-bowl-wrap {
+      position: relative;
+      z-index: 3;
+      width: 112px;
+      height: 112px;
+      margin-left: -10px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .kitchen-bowl-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .kitchen-bowl-wrap.bowl-plop {
+      animation: bowlPlop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .kitchen-bowl-wrap.bowl-mixing {
+      animation: bowlMix 0.28s ease-in-out infinite alternate;
+    }
+
+    @keyframes bowlPlop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16, 0.88); }
+      75% { transform: scale(0.95, 1.06); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes bowlMix {
+      0% { transform: rotate(-6deg) translateY(0); }
+      100% { transform: rotate(6deg) translateY(-5px); }
+    }
+
+    /* Animated Eating FX Overlay (chomp badge, flying crumbs & rising hearts) */
+    .kitchen-eat-fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: visible;
+    }
+
+    .eat-float-item {
+      position: absolute;
+      font-size: 1.35rem;
+      font-weight: 700;
+      pointer-events: none;
+      animation: eatFloatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .eat-crumb-item {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: eatCrumbFly 0.72s ease-out forwards;
+    }
+
+    @keyframes eatFloatUp {
+      0% { opacity: 0; transform: translate(0, 8px) scale(0.5); }
+      25% { opacity: 1; transform: translate(var(--dx, 0px), -14px) scale(1.18); }
+      100% { opacity: 0; transform: translate(var(--dx2, 8px), -68px) scale(0.92); }
+    }
+
+    @keyframes eatCrumbFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--cx, 20px), var(--cy, -24px)) scale(0.35); }
+    }
+
+    .kitchen-recipe-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #8c3c6e;
+      background: rgba(255, 255, 255, 0.86);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #ffd4ea;
+      text-align: center;
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Right Workbench */
+    .kitchen-work-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .recipe-slots-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .recipe-slot-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px dashed rgba(190, 155, 235, 0.65);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      min-height: 46px;
+      text-align: center;
+    }
+
+    .recipe-slot-pill.filled {
+      border-style: solid;
+      border-color: #ffb8dc;
+      background: linear-gradient(145deg, #ffffff, #fff2f8);
+      color: var(--ink-deep);
+    }
+
+    .recipe-slot-pill.cooking {
+      border-style: solid;
+      border-color: #a774ff;
+      background: linear-gradient(145deg, #f8f2ff, #ece0ff);
+      color: #5b2896;
+      box-shadow: 0 4px 12px rgba(155, 110, 243, 0.2);
+    }
+
+    .recipe-slot-pill.added {
+      border-style: solid;
+      border-color: #4ad88d;
+      background: linear-gradient(145deg, #ebfff4, #d2fbe5);
+      color: #137846;
+    }
+
+    .kitchen-phase {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kitchen-phase.active {
+      display: flex;
+    }
+
+    .ingredient-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .ingredient-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 10px 6px;
+      min-height: 76px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid rgba(226, 208, 255, 0.72);
+      box-shadow: 0 4px 12px rgba(96, 56, 148, 0.08);
+      font-weight: 700;
+      color: var(--ink-deep);
+      position: relative;
+    }
+
+    .ingredient-btn .ing-emoji {
+      font-size: 1.75rem;
+      line-height: 1.05;
+    }
+
+    .ingredient-btn .ing-name {
+      font-size: 0.76rem;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .ingredient-btn.selected {
+      border-color: #ff5fa2;
+      background: linear-gradient(155deg, #fff8fc, #ffe0f0);
+      box-shadow: 0 6px 16px rgba(244, 93, 155, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .ingredient-btn.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ff4d94;
+      color: #fff;
+      font-size: 0.72rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Flashcard Stage */
+    .flashcard-progress-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .flashcard-stars {
+      display: inline-flex;
+      gap: 4px;
+      font-size: 1.15rem;
+    }
+
+    .flashcard-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 170px;
+      padding: 20px 24px;
+      border-radius: 28px;
+      background: linear-gradient(165deg, #ffffff 0%, #fff9ff 100%);
+      border: 3px solid #fff;
+      box-shadow: 0 14px 30px rgba(96, 56, 148, 0.14), inset 0 0 0 2px rgba(255, 224, 150, 0.5);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .flashcard-box.listening {
+      border-color: #b785ff;
+      box-shadow: 0 14px 32px rgba(155, 110, 243, 0.26);
+    }
+
+    .flashcard-box.correct {
+      border-color: #4ad88d;
+      background: linear-gradient(155deg, #e7fff2, #c4f8dc);
+      animation: wordPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .flashcard-box.missed {
+      border-color: #f7a62d;
+      background: linear-gradient(155deg, #fff7e2, #ffe5ad);
+      animation: wordNudge 0.45s ease;
+    }
+
+    .flashcard-word {
+      font-family: var(--font-reading);
+      font-size: clamp(2.4rem, 5.2vw, 3.6rem);
+      font-weight: 700;
+      color: var(--ink-deep);
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .flashcard-subhint {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .kitchen-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kitchen-serve-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px 18px;
+      border-radius: 26px;
+      background: linear-gradient(165deg, #fffdf5, #fff0f8);
+      border: 2.5px solid #fff;
+      text-align: center;
+    }
+
+    .kitchen-serve-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+    }
+
+    @media (orientation: portrait), (max-width: 860px) {
+      .kitchen-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .kitchen-counter-scene {
+        height: 175px;
+      }
+
+      .kitchen-pet-host {
+        width: 118px;
+        height: 118px;
+      }
+
+      .kitchen-bowl-wrap {
+        width: 94px;
+        height: 94px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .ingredient-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
@@ -2116,6 +2678,87 @@
         <stop offset="55%" stop-color="#5b8ef5" />
         <stop offset="100%" stop-color="#3a52c4" />
       </linearGradient>
+
+      <!-- Seasonal Winter & Valentine Gradients -->
+      <linearGradient id="peppermintSkirt" x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#ff6b8b" />
+        <stop offset="48%" stop-color="#d9264e" />
+        <stop offset="100%" stop-color="#8c1130" />
+      </linearGradient>
+      <linearGradient id="peppermintBodice" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ff809c" />
+        <stop offset="100%" stop-color="#bf1d42" />
+      </linearGradient>
+      <linearGradient id="auroraSkirt" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#6ef2d6" />
+        <stop offset="45%" stop-color="#58b8ff" />
+        <stop offset="80%" stop-color="#8c6eff" />
+        <stop offset="100%" stop-color="#4e2ea8" />
+      </linearGradient>
+      <linearGradient id="auroraBodice" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#a8fff0" />
+        <stop offset="100%" stop-color="#6a9eff" />
+      </linearGradient>
+      <linearGradient id="valHeartSkirt" x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#ffb8d9" />
+        <stop offset="50%" stop-color="#f74d8c" />
+        <stop offset="100%" stop-color="#c21d5b" />
+      </linearGradient>
+      <linearGradient id="valHeartBodice" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffd4e8" />
+        <stop offset="100%" stop-color="#eb3f7e" />
+      </linearGradient>
+      <linearGradient id="cupidSkirt" x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#fff5f8" />
+        <stop offset="45%" stop-color="#ffbdd6" />
+        <stop offset="100%" stop-color="#e0487e" />
+      </linearGradient>
+      <linearGradient id="cupidBodice" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#ffa8ca" />
+      </linearGradient>
+      <linearGradient id="furCapeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#a8dfff" />
+        <stop offset="55%" stop-color="#58a6f2" />
+        <stop offset="100%" stop-color="#2c63bf" />
+      </linearGradient>
+      <linearGradient id="cupidWingGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="55%" stop-color="#ffd6e8" />
+        <stop offset="100%" stop-color="#ff9ec7" />
+      </linearGradient>
+      <linearGradient id="pengBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#536895" />
+        <stop offset="100%" stop-color="#2c3a5e" />
+      </linearGradient>
+      <linearGradient id="polarFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#dceeff" />
+      </linearGradient>
+      <linearGradient id="doveBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff7fb" />
+        <stop offset="100%" stop-color="#ffd1e5" />
+      </linearGradient>
+      <linearGradient id="doveWing" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffbad8" />
+        <stop offset="100%" stop-color="#f26b9f" />
+      </linearGradient>
+      <linearGradient id="cupidPupFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff5f8" />
+        <stop offset="100%" stop-color="#ffd9e6" />
+      </linearGradient>
+      <linearGradient id="cupidPupEar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ff96bf" />
+        <stop offset="100%" stop-color="#db588a" />
+      </linearGradient>
+      <linearGradient id="petWinterCoatGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#87d0ff" />
+        <stop offset="100%" stop-color="#3a7bd5" />
+      </linearGradient>
+      <linearGradient id="petValSweaterGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ff85b5" />
+        <stop offset="100%" stop-color="#d92b6b" />
+      </linearGradient>
     </defs>
   </svg>
 
@@ -2166,6 +2809,11 @@
           </svg>
           <span id="coin-count">0</span>
         </div>
+
+        <button id="btn-open-kitchen" class="kitchen-btn" type="button" aria-label="Open Royal Pet Kitchen">
+          <span aria-hidden="true">🧁</span>
+          <span class="shop-label">Pet Kitchen</span>
+        </button>
 
         <button id="btn-open-shop" class="shop-btn" type="button" aria-label="Open Royal Shop">
           <span aria-hidden="true">👗</span>
@@ -2229,6 +2877,29 @@
                   <path d="M192 232 L194 238 L200 240 L194 242 L192 248 L190 242 L184 240 L190 238 Z" />
                   <circle cx="58" cy="272" r="2.6" />
                   <circle cx="202" cy="272" r="2.6" />
+                </g>
+              </g>
+
+              <!-- ACCESSORY: SNOWFLAKE FUR CAPE (Winter, Behind Princess) -->
+              <g id="acc-snowflake-cape" style="display: none;">
+                <path d="M100 150 C70 178, 48 240, 44 294 C82 306, 178 306, 216 294 C212 240, 190 178, 160 150 Z" fill="url(#furCapeGrad)" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" />
+                <!-- Fluffy Snow Fur Collar -->
+                <path d="M90 158 Q104 146 118 156 Q130 146 142 156 Q156 146 170 158 Q154 174 130 170 Q106 174 90 158 Z" fill="#ffffff" stroke="#d4eeff" stroke-width="1.5" />
+                <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9">
+                  <path d="M68 232 L68 246 M61 239 L75 239 M63 234 L73 244 M73 234 L63 244" />
+                  <path d="M192 232 L192 246 M185 239 L199 239 M187 234 L197 244 M197 234 L187 244" />
+                </g>
+              </g>
+
+              <!-- ACCESSORY: CUPID LOVE WINGS (Valentine, Behind Princess) -->
+              <g id="acc-cupid-wings" style="display: none;">
+                <g class="wing-left">
+                  <path d="M122 174 C92 122, 24 114, 24 156 C20 176, 40 192, 62 188 C52 206, 70 220, 92 208 C102 218, 118 206, 122 192 Z" fill="url(#cupidWingGrad)" stroke="#ffffff" stroke-width="2.6" />
+                  <path d="M66 154 C62 148, 54 152, 58 158 L66 166 L74 158 C78 152, 70 148, 66 154 Z" fill="#ff5e9e" opacity="0.7" />
+                </g>
+                <g class="wing-right">
+                  <path d="M138 174 C168 122, 236 114, 236 156 C240 176, 220 192, 198 188 C208 206, 190 220, 168 208 C158 218, 142 206, 138 192 Z" fill="url(#cupidWingGrad)" stroke="#ffffff" stroke-width="2.6" />
+                  <path d="M194 154 C190 148, 182 152, 186 158 L194 166 L202 158 C206 152, 198 148, 194 154 Z" fill="#ff5e9e" opacity="0.7" />
                 </g>
               </g>
 
@@ -2469,6 +3140,90 @@
                 </g>
               </g>
 
+              <!-- =======================================================
+                   DRESS 9: PEPPERMINT VELVET GOWN (Winter Seasonal)
+                   ======================================================= -->
+              <g id="dress-peppermint-velvet" style="display: none;">
+                <!-- Ruby Sleeves with Snow Fur Cuffs -->
+                <ellipse cx="99" cy="166" rx="15" ry="13" fill="#e6395f" stroke="#ffffff" stroke-width="2.2" />
+                <ellipse cx="161" cy="166" rx="15" ry="13" fill="#e6395f" stroke="#ffffff" stroke-width="2.2" />
+                <!-- Main Ruby Velvet Skirt -->
+                <path d="M106 196 L154 196 C178 228, 200 264, 204 295 C174 305, 86 305, 56 295 C60 264, 82 228, 106 196 Z" fill="url(#peppermintSkirt)" />
+                <!-- Fluffy White Faux-Fur Hem Trim -->
+                <path d="M55 292 Q74 308 94 297 Q112 309 130 298 Q148 309 166 297 Q186 308 205 292 Q196 280 184 284 Q158 292 130 288 Q102 292 76 284 Q64 280 55 292 Z" fill="#ffffff" stroke="#ffe3ec" stroke-width="1.2" />
+                <!-- Bodice with Snow Collar Trim -->
+                <path d="M104 156 Q130 166 156 156 L154 198 L106 198 Z" fill="url(#peppermintBodice)" />
+                <path d="M103 157 Q116 168 130 160 Q144 168 157 157" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+                <rect x="105" y="191" width="50" height="8.5" rx="4" fill="url(#goldMetal)" />
+                <!-- Holly & Peppermint Swirl Brooch -->
+                <ellipse cx="122" cy="195" rx="6" ry="3.2" fill="#2ea865" transform="rotate(-22 122 195)" />
+                <ellipse cx="138" cy="195" rx="6" ry="3.2" fill="#2ea865" transform="rotate(22 138 195)" />
+                <circle cx="130" cy="195" r="5" fill="#ffffff" stroke="#e6395f" stroke-width="2" />
+                <circle cx="130" cy="195" r="2" fill="#e6395f" />
+                <circle cx="96" cy="252" r="4" fill="#fff6c2" opacity="0.85" />
+                <circle cx="164" cy="252" r="4" fill="#fff6c2" opacity="0.85" />
+              </g>
+
+              <!-- =======================================================
+                   DRESS 10: AURORA FROST GOWN (Winter Seasonal)
+                   ======================================================= -->
+              <g id="dress-aurora-frost" style="display: none;">
+                <ellipse cx="99" cy="166" rx="15" ry="12" fill="#a8fff0" opacity="0.88" stroke="#fff" stroke-width="1.5" />
+                <ellipse cx="161" cy="166" rx="15" ry="12" fill="#b8b5ff" opacity="0.88" stroke="#fff" stroke-width="1.5" />
+                <path d="M106 196 L154 196 C178 228, 200 264, 204 297 C174 307, 86 307, 56 297 C60 264, 82 228, 106 196 Z" fill="url(#auroraSkirt)" />
+                <!-- Flowing Northern-Lights Ribbons -->
+                <path d="M74 268 Q106 244 132 262 T190 248" fill="none" stroke="#b8fff2" stroke-width="6" stroke-linecap="round" opacity="0.45" />
+                <path d="M68 286 Q104 266 138 280 T196 270" fill="none" stroke="#e8d4ff" stroke-width="5" stroke-linecap="round" opacity="0.45" />
+                <path d="M104 156 Q130 167 156 156 L154 198 L106 198 Z" fill="url(#auroraBodice)" />
+                <rect x="105" y="191" width="50" height="8" rx="4" fill="#ffffff" opacity="0.92" />
+                <g fill="#ffffff">
+                  <path d="M130 168 L132.5 174 L138.5 176 L132.5 178 L130 184 L127.5 178 L121.5 176 L127.5 174 Z" />
+                  <path d="M98 236 L100 241 L105 243 L100 245 L98 250 L96 245 L91 243 L96 241 Z" />
+                  <path d="M162 240 L164 245 L169 247 L164 249 L162 254 L160 249 L155 247 L160 245 Z" />
+                  <circle cx="130" cy="276" r="3" />
+                </g>
+              </g>
+
+              <!-- =======================================================
+                   DRESS 11: VALENTINE HEART GOWN (Valentine Seasonal)
+                   ======================================================= -->
+              <g id="dress-valentine-heart" style="display: none;">
+                <ellipse cx="99" cy="166" rx="15" ry="13" fill="#ffd4e8" stroke="#f74d8c" stroke-width="1.5" />
+                <ellipse cx="161" cy="166" rx="15" ry="13" fill="#ffd4e8" stroke="#f74d8c" stroke-width="1.5" />
+                <path d="M106 196 L154 196 C178 228, 200 264, 204 297 C174 307, 86 307, 56 297 C60 264, 82 228, 106 196 Z" fill="url(#valHeartSkirt)" />
+                <!-- Sweetheart Tiered Peplum -->
+                <path d="M106 196 L154 196 C170 218, 178 234, 178 244 C162 254, 146 242, 130 256 C114 242, 98 254, 82 244 C82 234, 90 218, 106 196 Z" fill="#ffd4e8" opacity="0.88" />
+                <path d="M104 156 Q117 167 130 158 Q143 167 156 156 L154 198 L106 198 Z" fill="url(#valHeartBodice)" />
+                <rect x="105" y="191" width="50" height="8.5" rx="4" fill="#ffffff" />
+                <!-- Floating Satin Hearts on Skirt -->
+                <g fill="#fff0f7" stroke="#ff85b3" stroke-width="1">
+                  <path d="M130 174 C126 168, 118 173, 123 179 L130 186 L137 179 C142 173, 134 168, 130 174 Z" fill="#ff3e8d" stroke="#fff" />
+                  <path d="M96 270 C92 265, 86 269, 90 274 L96 280 L102 274 C106 269, 100 265, 96 270 Z" />
+                  <path d="M130 276 C126 271, 120 275, 124 280 L130 286 L136 280 C140 275, 134 271, 130 276 Z" />
+                  <path d="M164 270 C160 265, 154 269, 158 274 L164 280 L170 274 C174 269, 168 265, 164 270 Z" />
+                </g>
+              </g>
+
+              <!-- =======================================================
+                   DRESS 12: CUPID ROSE BALLGOWN (Valentine Seasonal)
+                   ======================================================= -->
+              <g id="dress-cupid-rose" style="display: none;">
+                <ellipse cx="98" cy="166" rx="16" ry="13" fill="#fff5f8" stroke="#f28ab2" stroke-width="1.5" />
+                <ellipse cx="162" cy="166" rx="16" ry="13" fill="#fff5f8" stroke="#f28ab2" stroke-width="1.5" />
+                <path d="M106 196 L154 196 C178 228, 200 264, 204 297 C174 307, 86 307, 56 297 C60 264, 82 228, 106 196 Z" fill="url(#cupidSkirt)" />
+                <!-- Delicate Lace Scallop Tiers -->
+                <path d="M74 270 Q92 284 112 272 Q130 286 148 272 Q168 284 186 270 L176 244 L84 244 Z" fill="#ffffff" opacity="0.72" />
+                <path d="M90 232 Q105 244 120 234 Q130 245 140 234 Q155 244 170 232 L154 196 L106 196 Z" fill="#fff7fa" opacity="0.86" />
+                <path d="M104 156 Q130 167 156 156 L154 198 L106 198 Z" fill="url(#cupidBodice)" />
+                <path d="M104 157 Q130 168 156 157" fill="none" stroke="url(#goldMetal)" stroke-width="3" stroke-linecap="round" />
+                <rect x="105" y="191" width="50" height="8.5" rx="4" fill="url(#goldMetal)" />
+                <!-- Ruby Roses & Golden Heart Filigree -->
+                <circle cx="130" cy="195" r="6" fill="#e63971" stroke="#fff5cc" stroke-width="1.5" />
+                <circle cx="88" cy="272" r="5" fill="#e63971" stroke="#fff" stroke-width="1.2" />
+                <circle cx="130" cy="276" r="5.5" fill="#e63971" stroke="#fff" stroke-width="1.2" />
+                <circle cx="172" cy="272" r="5" fill="#e63971" stroke="#fff" stroke-width="1.2" />
+              </g>
+
               <!-- ACCESSORY: HEART RUBY NECKLACE (Neck Slot) -->
               <g id="acc-heart-necklace" style="display: none;">
                 <path d="M114 147 Q130 161 146 147" fill="none" stroke="url(#goldMetal)" stroke-width="2.6" stroke-linecap="round" />
@@ -2590,6 +3345,26 @@
                   <path d="M4 4 L16 20 L7 17 Z" fill="#f45d9b" />
                   <circle cx="0" cy="2" r="7" fill="#ffd86b" stroke="#fff" stroke-width="1.5" />
                 </g>
+              </g>
+
+              <!-- ACCESSORY: FROSTY EAR MUFFS (Winter, Head Slot) -->
+              <g id="acc-frosty-earmuffs" style="display: none;">
+                <path d="M80 104 C78 52, 102 38, 130 38 C158 38, 182 52, 180 104" fill="none" stroke="#85cfff" stroke-width="6.5" stroke-linecap="round" />
+                <path d="M80 104 C78 52, 102 38, 130 38 C158 38, 182 52, 180 104" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" />
+                <circle cx="80" cy="108" r="14" fill="#ffffff" stroke="#a6dbff" stroke-width="2" />
+                <circle cx="180" cy="108" r="14" fill="#ffffff" stroke="#a6dbff" stroke-width="2" />
+                <circle cx="80" cy="108" r="6" fill="#bfe8ff" />
+                <circle cx="180" cy="108" r="6" fill="#bfe8ff" />
+                <path d="M130 30 L132 36 L138 38 L132 40 L130 46 L128 40 L122 38 L128 36 Z" fill="#ffffff" stroke="#75beff" stroke-width="1" />
+              </g>
+
+              <!-- ACCESSORY: VALENTINE HEART CROWN (Valentine, Head Slot) -->
+              <g id="acc-valentine-crown" style="display: none;">
+                <path d="M96 58 Q130 44 164 58" fill="none" stroke="#f7a1b8" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M100 56 L104 42 L116 49 L130 32 L144 49 L156 42 L160 56" fill="none" stroke="url(#goldMetal)" stroke-width="2.6" stroke-linejoin="round" />
+                <path d="M130 34 C125 27, 115 32, 121 40 L130 49 L139 40 C145 32, 135 27, 130 34 Z" fill="#ff3e8d" stroke="#ffffff" stroke-width="1.5" />
+                <path d="M108 46 C105 42, 100 45, 103 49 L108 54 L113 49 C116 45, 111 42, 108 46 Z" fill="#ff85b5" stroke="#fff" stroke-width="1" />
+                <path d="M152 46 C149 42, 144 45, 147 49 L152 54 L157 49 C160 45, 155 42, 152 46 Z" fill="#ff85b5" stroke="#fff" stroke-width="1" />
               </g>
 
               <!-- ACCESSORY: SPARKLE WAND (Held in Right Hand) -->
@@ -3023,6 +3798,163 @@
                 <g class="pet-layer-head"></g>
               </svg>
             </div>
+
+            <!-- PET 9: SNOWY PENGUIN (Winter Seasonal) -->
+            <div id="pet-penguin" class="pet-svg-wrap pet-bounce">
+              <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="75" cy="134" rx="36" ry="8.5" fill="#6b4b99" opacity="0.16" />
+                <g class="pet-layer-back"></g>
+                <!-- Little Flippers -->
+                <ellipse cx="42" cy="96" rx="11" ry="20" fill="url(#pengBody)" transform="rotate(24 42 96)" />
+                <ellipse cx="108" cy="96" rx="11" ry="20" fill="url(#pengBody)" transform="rotate(-24 108 96)" />
+                <!-- Orange Webbed Feet -->
+                <ellipse cx="59" cy="128" rx="12" ry="6.5" fill="#ffae42" stroke="#d97a08" stroke-width="1.4" />
+                <ellipse cx="91" cy="128" rx="12" ry="6.5" fill="#ffae42" stroke="#d97a08" stroke-width="1.4" />
+                <!-- Chubby Penguin Body -->
+                <ellipse cx="75" cy="99" rx="31" ry="30" fill="url(#pengBody)" />
+                <ellipse cx="75" cy="103" rx="21" ry="23" fill="#ffffff" />
+                <!-- Cozy Winter Scarf -->
+                <path d="M49 81 Q75 91 101 81" fill="none" stroke="#ff5e84" stroke-width="9" stroke-linecap="round" />
+                <path d="M55 83 Q75 90 95 83" fill="none" stroke="#fff5cc" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" />
+                <path d="M88 84 L95 104 L84 106 L80 86 Z" fill="#ff5e84" />
+                <g class="pet-layer-body"></g>
+                <!-- Round Penguin Head -->
+                <ellipse cx="75" cy="59" rx="30" ry="27" fill="url(#pengBody)" />
+                <!-- Snowy Heart Face Mask -->
+                <path d="M52 57 C52 44, 65 44, 75 52 C85 44, 98 44, 98 57 C98 73, 86 82, 75 82 C64 82, 52 73, 52 57 Z" fill="#ffffff" />
+                <!-- Glossy Eyes -->
+                <circle cx="62" cy="58" r="6.8" fill="#1b2238" />
+                <circle cx="59.8" cy="55.6" r="2.4" fill="#fff" />
+                <circle cx="88" cy="58" r="6.8" fill="#1b2238" />
+                <circle cx="85.8" cy="55.6" r="2.4" fill="#fff" />
+                <!-- Rosy Cheeks & Cute Orange Beak -->
+                <ellipse cx="52" cy="67" rx="5.5" ry="3.4" fill="#ff94b8" opacity="0.58" />
+                <ellipse cx="98" cy="67" rx="5.5" ry="3.4" fill="#ff94b8" opacity="0.58" />
+                <path d="M68 64 Q75 60 82 64 L75 73 Z" fill="#ffae42" stroke="#d97a08" stroke-width="1.2" stroke-linejoin="round" />
+                <!-- Floating Snowflakes -->
+                <path d="M26 42 L26 52 M21 47 L31 47 M23 44 L29 50 M29 44 L23 50" stroke="#99d6ff" stroke-width="2" stroke-linecap="round" />
+                <g class="pet-layer-eyes"></g>
+                <g class="pet-layer-head"></g>
+              </svg>
+            </div>
+
+            <!-- PET 10: ARCTIC POLAR CUB (Winter Seasonal) -->
+            <div id="pet-polar-cub" class="pet-svg-wrap pet-bounce">
+              <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="75" cy="134" rx="40" ry="9" fill="#6b4b99" opacity="0.16" />
+                <g class="pet-layer-back"></g>
+                <!-- Fluffy Snow Tail -->
+                <circle cx="105" cy="112" r="10" fill="#ffffff" stroke="#c8e4ff" stroke-width="1.5" />
+                <!-- Chubby Polar Bear Body -->
+                <ellipse cx="75" cy="105" rx="31" ry="26" fill="url(#polarFur)" stroke="#c8e4ff" stroke-width="1.6" />
+                <ellipse cx="75" cy="108" rx="18" ry="17" fill="#ffffff" />
+                <!-- Paws -->
+                <ellipse cx="56" cy="127" rx="11" ry="7.2" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5" />
+                <ellipse cx="94" cy="127" rx="11" ry="7.2" fill="#ffffff" stroke="#bfe0ff" stroke-width="1.5" />
+                <!-- Ice Crystal Collar -->
+                <path d="M51 89 Q75 98 99 89" fill="none" stroke="#6ec5ff" stroke-width="6" stroke-linecap="round" />
+                <polygon points="75,92 80,99 75,106 70,99" fill="#c7f0ff" stroke="#4296e0" stroke-width="1.2" />
+                <g class="pet-layer-body"></g>
+                <!-- Round Bear Ears -->
+                <circle cx="48" cy="39" r="12" fill="url(#polarFur)" stroke="#c8e4ff" stroke-width="1.6" />
+                <circle cx="48" cy="39" r="6.5" fill="#bfe4ff" />
+                <circle cx="102" cy="39" r="12" fill="url(#polarFur)" stroke="#c8e4ff" stroke-width="1.6" />
+                <circle cx="102" cy="39" r="6.5" fill="#bfe4ff" />
+                <!-- Fluffy Bear Head -->
+                <ellipse cx="75" cy="61" rx="33" ry="28" fill="url(#polarFur)" stroke="#c8e4ff" stroke-width="1.6" />
+                <ellipse cx="75" cy="70" rx="15" ry="11" fill="#ffffff" />
+                <!-- Glossy Dark Eyes -->
+                <circle cx="61" cy="58" r="6.8" fill="#1f2a44" />
+                <circle cx="58.8" cy="55.6" r="2.5" fill="#fff" />
+                <circle cx="89" cy="58" r="6.8" fill="#1f2a44" />
+                <circle cx="86.8" cy="55.6" r="2.5" fill="#fff" />
+                <!-- Rosy Cheeks, Button Nose & Happy Smile -->
+                <ellipse cx="49" cy="68" rx="6" ry="3.8" fill="#ff94c2" opacity="0.48" />
+                <ellipse cx="101" cy="68" rx="6" ry="3.8" fill="#ff94c2" opacity="0.48" />
+                <ellipse cx="75" cy="66" rx="6" ry="4.4" fill="#2c3a5e" />
+                <path d="M68 73 Q75 79 82 73" fill="none" stroke="#4f658f" stroke-width="2.1" stroke-linecap="round" />
+                <g class="pet-layer-eyes"></g>
+                <g class="pet-layer-head"></g>
+              </svg>
+            </div>
+
+            <!-- PET 11: LOVEBIRD DOVE (Valentine Seasonal) -->
+            <div id="pet-lovebird" class="pet-svg-wrap pet-float">
+              <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="75" cy="136" rx="32" ry="7.5" fill="#6b4b99" opacity="0.16" />
+                <g class="pet-layer-back"></g>
+                <!-- Fluttering Heart-Tipped Wings -->
+                <path class="dragon-wing-l" d="M58 84 C26 54, 12 64, 22 86 C30 96, 46 96, 58 90 Z" fill="url(#doveWing)" stroke="#ffffff" stroke-width="1.8" />
+                <path class="dragon-wing-r" d="M92 84 C124 54, 138 64, 128 86 C120 96, 104 96, 92 90 Z" fill="url(#doveWing)" stroke="#ffffff" stroke-width="1.8" />
+                <!-- Plump Dove Body -->
+                <ellipse cx="75" cy="100" rx="27" ry="24" fill="url(#doveBody)" stroke="#ffc4de" stroke-width="1.5" />
+                <!-- Heart Chest Patch -->
+                <path d="M75 96 C69 88, 58 93, 64 103 L75 114 L86 103 C92 93, 81 88, 75 96 Z" fill="#ff70ab" opacity="0.72" />
+                <!-- Cute Little Feet -->
+                <path d="M64 123 L60 130 M64 123 L67 130 M86 123 L83 130 M86 123 L90 130" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round" />
+                <g class="pet-layer-body"></g>
+                <!-- Sweet Crest Tuft -->
+                <path d="M69 36 Q75 22 81 36" fill="none" stroke="#ff70ab" stroke-width="4" stroke-linecap="round" />
+                <!-- Round Dove Head -->
+                <ellipse cx="75" cy="60" rx="29" ry="25" fill="url(#doveBody)" stroke="#ffc4de" stroke-width="1.5" />
+                <!-- Sparkling Eyes -->
+                <circle cx="62" cy="59" r="6.8" fill="#3a1632" />
+                <circle cx="59.8" cy="56.5" r="2.5" fill="#fff" />
+                <circle cx="88" cy="59" r="6.8" fill="#3a1632" />
+                <circle cx="85.8" cy="56.5" r="2.5" fill="#fff" />
+                <!-- Rosy Cheeks & Cute Golden Beak -->
+                <ellipse cx="51" cy="67" rx="5.8" ry="3.6" fill="#ff7eb8" opacity="0.58" />
+                <ellipse cx="99" cy="67" rx="5.8" ry="3.6" fill="#ff7eb8" opacity="0.58" />
+                <path d="M70 65 Q75 61 80 65 L75 72 Z" fill="#ffd15c" stroke="#d6840a" stroke-width="1.2" stroke-linejoin="round" />
+                <!-- Floating Mini Hearts -->
+                <path d="M26 42 C23 38, 18 41, 21 45 L26 50 L31 45 C34 41, 29 38, 26 42 Z" fill="#ff4d94" />
+                <path d="M124 38 C122 35, 118 37, 120 40 L124 44 L128 40 C130 37, 126 35, 124 38 Z" fill="#ff85b5" />
+                <g class="pet-layer-eyes"></g>
+                <g class="pet-layer-head"></g>
+              </svg>
+            </div>
+
+            <!-- PET 12: CUPID PUPPY (Valentine Seasonal) -->
+            <div id="pet-cupid-puppy" class="pet-svg-wrap pet-bounce">
+              <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="74" cy="134" rx="40" ry="9" fill="#6b4b99" opacity="0.16" />
+                <g class="pet-layer-back"></g>
+                <!-- Tiny Golden Cupid Wings -->
+                <path class="dragon-wing-l" d="M56 84 C32 62, 18 70, 26 88 C34 94, 46 94, 56 88 Z" fill="#fff7cc" stroke="#ffd24c" stroke-width="1.8" />
+                <path class="dragon-wing-r" d="M94 84 C118 62, 132 70, 124 88 C116 94, 104 94, 94 88 Z" fill="#fff7cc" stroke="#ffd24c" stroke-width="1.8" />
+                <!-- Wagging Heart Tail -->
+                <path class="tail-wag" d="M102 104 C120 94, 128 76, 119 70 C112 66, 107 79, 99 95 Z" fill="url(#cupidPupEar)" />
+                <!-- Plump Blush-Cream Puppy Body -->
+                <ellipse cx="75" cy="105" rx="30" ry="26" fill="url(#cupidPupFur)" stroke="#ffc4de" stroke-width="1.5" />
+                <ellipse cx="75" cy="108" rx="17" ry="17" fill="#ffffff" />
+                <ellipse cx="57" cy="127" rx="10.5" ry="7" fill="#ffffff" stroke="#ffbad8" stroke-width="1.5" />
+                <ellipse cx="93" cy="127" rx="10.5" ry="7" fill="#ffffff" stroke="#ffbad8" stroke-width="1.5" />
+                <!-- Rose Ribbon & Gold Heart Tag -->
+                <path d="M52 89 Q75 99 98 89" fill="none" stroke="#ff4d94" stroke-width="6.5" stroke-linecap="round" />
+                <path d="M75 95 C72 91, 67 94, 70 98 L75 103 L80 98 C83 94, 78 91, 75 95 Z" fill="#ffd86b" stroke="#c9770b" stroke-width="1" />
+                <g class="pet-layer-body"></g>
+                <!-- Floppy Rose-Pink Ears -->
+                <ellipse cx="38" cy="64" rx="13" ry="24" fill="url(#cupidPupEar)" transform="rotate(18 38 64)" />
+                <ellipse cx="110" cy="64" rx="13" ry="24" fill="url(#cupidPupEar)" transform="rotate(-18 110 64)" />
+                <!-- Head -->
+                <ellipse cx="74" cy="60" rx="33" ry="29" fill="url(#cupidPupFur)" stroke="#ffc4de" stroke-width="1.5" />
+                <!-- Cute Heart-Shaped Eye Patch -->
+                <path d="M60 51 C56 45, 47 49, 51 57 L60 66 L69 57 C73 49, 64 45, 60 51 Z" fill="#ff9cc7" opacity="0.6" />
+                <ellipse cx="74" cy="70" rx="16" ry="11" fill="#ffffff" />
+                <!-- Glossy Eyes -->
+                <circle cx="60" cy="57" r="7" fill="#3a192c" />
+                <circle cx="57.8" cy="54.6" r="2.5" fill="#fff" />
+                <circle cx="88" cy="57" r="7" fill="#3a192c" />
+                <circle cx="85.8" cy="54.6" r="2.5" fill="#fff" />
+                <ellipse cx="49" cy="68" rx="5.8" ry="3.6" fill="#ff7eb8" opacity="0.52" />
+                <ellipse cx="99" cy="68" rx="5.8" ry="3.6" fill="#ff7eb8" opacity="0.52" />
+                <ellipse cx="74" cy="65" rx="5.8" ry="4.2" fill="#6b2345" />
+                <path d="M66 72 Q74 79 82 72" fill="none" stroke="#6b2345" stroke-width="2.1" stroke-linecap="round" />
+                <path d="M70 75 Q74 83 78 75 Z" fill="#ff66a3" />
+                <g class="pet-layer-eyes"></g>
+                <g class="pet-layer-head"></g>
+              </svg>
+            </div>
           </div>
         </div>
 
@@ -3201,7 +4133,119 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       MODAL 5: ROYAL PET KITCHEN (COOKING + 280 SIGHT WORD FLASHCARDS)
+       ====================================================================== -->
+  <div id="modal-kitchen" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kitchen-modal-title">
+    <div class="modal-card kitchen-card">
+      <div class="modal-header">
+        <h2 id="kitchen-modal-title" class="modal-title">🧁 Royal Pet Kitchen</h2>
+        <div class="kitchen-header-stats">
+          <span class="kitchen-stat-pill" id="kitchen-words-stat">⭐ 0/280 Words</span>
+          <span class="kitchen-stat-pill" id="kitchen-treats-stat">🍪 0 Treats</span>
+          <button id="btn-close-kitchen" class="modal-close-btn" type="button" aria-label="Close Royal Pet Kitchen">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="kitchen-deck-bar">
+          <span style="font-size:0.86rem; font-weight:700; color:var(--ink-soft);">📚 Sight Word Deck:</span>
+          <div class="kitchen-deck-pills" role="group" aria-label="Sight word grade deck">
+            <button class="kitchen-deck-btn" type="button" data-deck="kindergarten">🌸 Kindergarten (130)</button>
+            <button class="kitchen-deck-btn" type="button" data-deck="firstGrade">🦋 1st Grade (150)</button>
+            <button class="kitchen-deck-btn active" type="button" data-deck="mix">🌈 All Mix (280)</button>
+          </div>
+        </div>
+
+        <div class="kitchen-layout">
+          <!-- LEFT: Pet Tasting Counter & Bowl / Dish Animation -->
+          <div class="kitchen-stage-panel">
+            <div class="kitchen-pet-switcher">
+              <span id="kitchen-pet-label">🐾 Taste Tester</span>
+              <button id="btn-kitchen-swap-pet" class="kitchen-pet-switch-btn" type="button" style="display:none;">Swap Pet ↻</button>
+            </div>
+
+            <div id="kitchen-bubble" class="kitchen-bubble" role="status" aria-live="polite">
+              Pick 3 yummy ingredients to bake me a royal treat! 🧁✨
+            </div>
+
+            <div id="kitchen-counter-scene" class="kitchen-counter-scene">
+              <div id="kitchen-eat-fx" class="kitchen-eat-fx" aria-hidden="true"></div>
+              <div id="kitchen-pet-host" class="kitchen-pet-host"></div>
+              <div id="kitchen-bowl-wrap" class="kitchen-bowl-wrap"></div>
+              <div class="kitchen-counter-top" aria-hidden="true"></div>
+            </div>
+
+            <div id="kitchen-recipe-name" class="kitchen-recipe-name">Pick 3 ingredients to name your treat!</div>
+          </div>
+
+          <!-- RIGHT: Ingredient Picker / Sight Word Flashcards / Serve -->
+          <div class="kitchen-work-panel">
+            <div id="kitchen-recipe-slots" class="recipe-slots-row"></div>
+
+            <!-- PHASE 1: PICK 3 INGREDIENTS -->
+            <div id="kitchen-phase-pick" class="kitchen-phase active">
+              <div id="kitchen-ingredient-grid" class="ingredient-grid"></div>
+              <div class="kitchen-controls-row">
+                <button id="btn-kitchen-start-cook" class="btn-primary-pill" type="button" disabled>
+                  👩‍🍳 Pick 3 Ingredients to Start!
+                </button>
+              </div>
+            </div>
+
+            <!-- PHASE 2: SIGHT WORD FLASHCARDS (3 PER INGREDIENT) -->
+            <div id="kitchen-phase-cards" class="kitchen-phase">
+              <div class="flashcard-progress-bar">
+                <span id="kitchen-card-step-label">Adding ingredient...</span>
+                <span id="kitchen-card-stars" class="flashcard-stars" aria-label="Words read for this ingredient">☆☆☆</span>
+              </div>
+
+              <div id="kitchen-flashcard" class="flashcard-box" role="button" tabindex="0" aria-label="Tap sight word flashcard to hear it">
+                <div id="kitchen-flashcard-word" class="flashcard-word">play</div>
+                <div id="kitchen-flashcard-hint" class="flashcard-subhint">👆 Tap word to hear it, then tap the pink mic!</div>
+                <div id="kitchen-transcript" class="transcript-heard" style="display:none;"></div>
+              </div>
+
+              <div class="kitchen-controls-row">
+                <button id="btn-kitchen-hear" class="listen-btn" type="button">🔊 Hear Word</button>
+                <button id="btn-kitchen-mic" class="mic-btn" type="button" style="min-width:210px; min-height:60px;">
+                  <span id="kitchen-mic-icon" aria-hidden="true">🎤</span>
+                  <span id="kitchen-mic-label">Tap to Read</span>
+                  <span class="mic-waves" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </span>
+                </button>
+                <button id="btn-kitchen-pass" class="parent-pass-btn" type="button">✅ Pass Word</button>
+                <button id="btn-kitchen-skip-word" class="dock-side-btn" type="button" title="Try another sight word">🔀 New Word</button>
+              </div>
+            </div>
+
+            <!-- PHASE 3: MIX & SERVE / EATING CELEBRATION -->
+            <div id="kitchen-phase-serve" class="kitchen-phase">
+              <div class="kitchen-serve-box">
+                <div id="kitchen-serve-emoji" style="font-size:3.1rem; line-height:1.1;">🥣✨🧁</div>
+                <div id="kitchen-serve-title" class="kitchen-serve-title">All 3 ingredients are ready!</div>
+                <div id="kitchen-serve-desc" style="font-size:0.95rem; font-weight:600; color:var(--ink-soft);">
+                  Tap below to mix up your magical recipe and feed your pet!
+                </div>
+                <div class="kitchen-controls-row">
+                  <button id="btn-kitchen-serve" class="btn-primary-pill" type="button" style="font-size:1.12rem; padding:14px 28px;">
+                    ✨ Mix &amp; Serve Treat!
+                  </button>
+                  <button id="btn-kitchen-again" class="next-btn" type="button" style="min-height:58px; min-width:220px;">
+                    🧁 Cook Another Treat!
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="./sentences.js"></script>
+  <script src="./sightwords.js"></script>
   <script>
   (() => {
     'use strict';
@@ -3321,8 +4365,45 @@
           name: 'Crystal Snow Gown',
           desc: 'Sparkling glacier snowflakes',
           price: 140,
+          season: 'winter',
           svgId: 'dress-winter-crystal',
           thumb: `<svg viewBox="0 0 100 100"><path d="M34 18 Q50 25 66 18 L63 44 L37 44 Z" fill="url(#snowBodice)"/><path d="M37 44 L63 44 C76 62 88 80 86 92 C68 97 32 97 14 92 C12 80 24 62 37 44 Z" fill="url(#snowSkirt)"/><rect x="36" y="40" width="28" height="6" rx="3" fill="url(#iceMetal)"/><circle cx="29" cy="24" r="7.5" fill="#e6f7ff"/><circle cx="71" cy="24" r="7.5" fill="#e6f7ff"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M50 60 L50 78 M41 69 L59 69 M44 63 L56 75 M56 63 L44 75"/></g></svg>`
+        },
+        {
+          id: 'peppermint-velvet',
+          name: 'Peppermint Velvet Gown',
+          desc: 'Ruby velvet with snowy fur trim',
+          price: 80,
+          season: 'winter',
+          svgId: 'dress-peppermint-velvet',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M34 18 Q50 25 66 18 L63 44 L37 44 Z" fill="url(#peppermintBodice)"/><path d="M37 44 L63 44 C76 62 88 80 86 92 C68 97 32 97 14 92 C12 80 24 62 37 44 Z" fill="url(#peppermintSkirt)"/><path d="M14 90 Q32 98 50 92 Q68 98 86 90 L82 82 L18 82 Z" fill="#ffffff"/><rect x="36" y="40" width="28" height="6" rx="3" fill="url(#goldMetal)"/><circle cx="50" cy="43" r="4.5" fill="#fff" stroke="#d9264e" stroke-width="1.8"/><circle cx="29" cy="24" r="7.5" fill="#e6395f" stroke="#fff" stroke-width="2"/><circle cx="71" cy="24" r="7.5" fill="#e6395f" stroke="#fff" stroke-width="2"/></svg>`
+        },
+        {
+          id: 'valentine-heart',
+          name: 'Valentine Heart Gown',
+          desc: 'Blush-pink ruffles & satin hearts',
+          price: 85,
+          season: 'valentine',
+          svgId: 'dress-valentine-heart',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M34 18 Q50 26 66 18 L63 44 L37 44 Z" fill="url(#valHeartBodice)"/><path d="M37 44 L63 44 C76 62 88 80 86 92 C68 97 32 97 14 92 C12 80 24 62 37 44 Z" fill="url(#valHeartSkirt)"/><path d="M37 44 L63 44 C70 54 74 62 72 68 C62 72 56 66 50 72 C44 66 38 72 28 68 C26 62 30 54 37 44 Z" fill="#ffd4e8"/><rect x="36" y="40" width="28" height="6" rx="3" fill="#ffffff"/><path d="M50 75 C46 70 40 74 44 79 L50 85 L56 79 C60 74 54 70 50 75 Z" fill="#fff0f7"/></svg>`
+        },
+        {
+          id: 'aurora-frost',
+          name: 'Aurora Frost Gown',
+          desc: 'Northern-lights winter shimmer',
+          price: 115,
+          season: 'winter',
+          svgId: 'dress-aurora-frost',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M34 18 Q50 25 66 18 L63 44 L37 44 Z" fill="url(#auroraBodice)"/><path d="M37 44 L63 44 C76 62 88 80 86 92 C68 97 32 97 14 92 C12 80 24 62 37 44 Z" fill="url(#auroraSkirt)"/><rect x="36" y="40" width="28" height="6" rx="3" fill="#ffffff"/><path d="M50 56 L52 62 L58 64 L52 66 L50 72 L48 66 L42 64 L48 62 Z" fill="#fff"/><circle cx="34" cy="78" r="2.5" fill="#fff"/><circle cx="66" cy="78" r="2.5" fill="#fff"/></svg>`
+        },
+        {
+          id: 'cupid-rose',
+          name: 'Cupid Rose Ballgown',
+          desc: 'Pearlescent lace & ruby roses',
+          price: 125,
+          season: 'valentine',
+          svgId: 'dress-cupid-rose',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M34 18 Q50 26 66 18 L63 44 L37 44 Z" fill="url(#cupidBodice)"/><path d="M37 44 L63 44 C76 62 88 80 86 92 C68 97 32 97 14 92 C12 80 24 62 37 44 Z" fill="url(#cupidSkirt)"/><path d="M24 72 Q37 82 50 74 Q63 82 76 72 L66 48 L34 48 Z" fill="#ffffff" opacity="0.8"/><rect x="36" y="40" width="28" height="6" rx="3" fill="url(#goldMetal)"/><circle cx="50" cy="43" r="4.5" fill="#e63971" stroke="#fff" stroke-width="1.2"/><circle cx="34" cy="76" r="4" fill="#e63971"/><circle cx="66" cy="76" r="4" fill="#e63971"/></svg>`
         }
       ],
 
@@ -3408,6 +4489,46 @@
           slot: 'hand',
           svgId: 'acc-heart-scepter',
           thumb: `<svg viewBox="0 0 100 100"><line x1="22" y1="86" x2="60" y2="42" stroke="url(#goldMetal)" stroke-width="7" stroke-linecap="round"/><circle cx="64" cy="36" r="20" fill="none" stroke="url(#goldMetal)" stroke-width="4.5"/><path d="M64 28 C57 19 45 27 52 38 L64 50 L76 38 C83 27 71 19 64 28 Z" fill="#ff4d94" stroke="#fff" stroke-width="2"/><circle cx="22" cy="86" r="5" fill="#ffd86b"/></svg>`
+        },
+        {
+          id: 'frosty-earmuffs',
+          name: 'Frosty Ear Muffs',
+          desc: 'Plush snow-white winter muffs',
+          price: 40,
+          season: 'winter',
+          slot: 'head',
+          svgId: 'acc-frosty-earmuffs',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M22 62 C20 26 38 18 50 18 C62 18 80 26 78 62" fill="none" stroke="#85cfff" stroke-width="8" stroke-linecap="round"/><circle cx="22" cy="64" r="15" fill="#ffffff" stroke="#85cfff" stroke-width="3"/><circle cx="78" cy="64" r="15" fill="#ffffff" stroke="#85cfff" stroke-width="3"/><circle cx="22" cy="64" r="6" fill="#bfe8ff"/><circle cx="78" cy="64" r="6" fill="#bfe8ff"/></svg>`
+        },
+        {
+          id: 'valentine-crown',
+          name: 'Valentine Heart Crown',
+          desc: 'Rose-gold ruby heart tiara',
+          price: 55,
+          season: 'valentine',
+          slot: 'head',
+          svgId: 'acc-valentine-crown',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M18 66 Q50 48 82 66" fill="none" stroke="#f7a1b8" stroke-width="7" stroke-linecap="round"/><path d="M50 36 C43 26 28 34 37 46 L50 60 L63 46 C72 34 57 26 50 36 Z" fill="#ff3e8d" stroke="#fff" stroke-width="2.4"/><path d="M27 52 C23 47 16 51 20 56 L27 63 L34 56 C38 51 31 47 27 52 Z" fill="#ff85b5" stroke="#fff" stroke-width="1.5"/><path d="M73 52 C69 47 62 51 66 56 L73 63 L80 56 C84 51 77 47 73 52 Z" fill="#ff85b5" stroke="#fff" stroke-width="1.5"/></svg>`
+        },
+        {
+          id: 'snowflake-cape',
+          name: 'Snowflake Fur Cape',
+          desc: 'Icy-blue velvet & snow fur trim',
+          price: 60,
+          season: 'winter',
+          slot: 'back',
+          svgId: 'acc-snowflake-cape',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M30 22 C18 40 14 68 12 88 C36 95 64 95 88 88 C86 68 82 40 70 22 Z" fill="url(#furCapeGrad)" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/><path d="M24 26 Q37 16 50 24 Q63 16 76 26 Q62 36 50 34 Q38 36 24 26 Z" fill="#ffffff"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M50 54 L50 70 M42 62 L58 62 M44 56 L56 68 M56 56 L44 68"/></g></svg>`
+        },
+        {
+          id: 'cupid-wings',
+          name: 'Cupid Love Wings',
+          desc: 'Feathery pink & gold angel wings',
+          price: 75,
+          season: 'valentine',
+          slot: 'back',
+          svgId: 'acc-cupid-wings',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M48 48 C34 18 8 18 10 44 C10 58 24 68 38 64 C32 76 44 82 50 66 Z" fill="url(#cupidWingGrad)" stroke="#fff" stroke-width="2.4"/><path d="M52 48 C66 18 92 18 90 44 C90 58 76 68 62 64 C68 76 56 82 50 66 Z" fill="url(#cupidWingGrad)" stroke="#fff" stroke-width="2.4"/><path d="M50 48 C46 43 40 47 44 52 L50 58 L56 52 C60 47 54 43 50 48 Z" fill="#ff4d94" stroke="#fff" stroke-width="1.5"/></svg>`
         }
       ],
 
@@ -3483,6 +4604,46 @@
           domId: 'pet-unicorn',
           cheer: '*Magical rainbow sparkle!* 🌈',
           anchors: { head: [85, 38, 18, 0.82], eyes: [73, 60, 0.95], body: [76, 97, 0.9], back: [76, 94, 0.9] }
+        },
+        {
+          id: 'penguin',
+          name: 'Snowy Penguin',
+          desc: 'Scarf-wearing waddling snow pal',
+          price: 70,
+          season: 'winter',
+          domId: 'pet-penguin',
+          cheer: 'Waddle, waddle! *snowy cheer* 🐧❄️',
+          anchors: { head: [75, 32, 0, 0.95], eyes: [75, 58, 0.98], body: [75, 102, 0.98], back: [75, 98, 0.96] }
+        },
+        {
+          id: 'lovebird',
+          name: 'Lovebird Dove',
+          desc: 'Rosy heart-winged sweet birdie',
+          price: 75,
+          season: 'valentine',
+          domId: 'pet-lovebird',
+          cheer: 'Coo! Coo! *fluttering hearts* 🕊️💝',
+          anchors: { head: [75, 34, 0, 0.9], eyes: [75, 59, 0.96], body: [75, 101, 0.92], back: [75, 96, 0.92] }
+        },
+        {
+          id: 'polar-cub',
+          name: 'Arctic Polar Cub',
+          desc: 'Fluffy snow-white polar bear cub',
+          price: 90,
+          season: 'winter',
+          domId: 'pet-polar-cub',
+          cheer: 'Rawr-hugs! *icy sparkle* 🐻‍❄️❄️',
+          anchors: { head: [75, 33, 0, 0.94], eyes: [75, 58, 1], body: [75, 103, 0.98], back: [75, 99, 0.96] }
+        },
+        {
+          id: 'cupid-puppy',
+          name: 'Cupid Puppy',
+          desc: 'Heart-patched winged sweet pup',
+          price: 105,
+          season: 'valentine',
+          domId: 'pet-cupid-puppy',
+          cheer: 'Arf! Sending Valentine kisses! 🐶💝',
+          anchors: { head: [74, 31, 0, 1], eyes: [74, 57, 1], body: [75, 102, 0.98], back: [75, 98, 0.96] }
         }
       ],
 
@@ -3532,6 +4693,26 @@
           kind: 'outfit',
           slot: 'body',
           thumb: `<svg viewBox="0 0 100 100"><path d="M32 24 Q50 32 68 24 L64 46 L36 46 Z" fill="#5b8ef5"/><path d="M36 46 L64 46 C78 62 86 78 82 88 C64 94 36 94 18 88 C14 78 22 62 36 46 Z" fill="url(#petGownGrad)" stroke="#fff" stroke-width="2"/><rect x="35" y="42" width="30" height="6.5" rx="3" fill="url(#goldMetal)"/><path d="M50 60 L52 66 L58 68 L52 70 L50 76 L48 70 L42 68 L48 66 Z" fill="#fff6b8"/></svg>`
+        },
+        {
+          id: 'pet-winter-coat',
+          name: 'Cozy Winter Scarf & Coat',
+          desc: 'Snowflake coat & knit scarf',
+          price: 35,
+          season: 'winter',
+          kind: 'outfit',
+          slot: 'body',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M24 34 Q50 44 76 34 L82 78 C64 86 36 86 18 78 Z" fill="url(#petWinterCoatGrad)" stroke="#fff" stroke-width="2.5"/><path d="M22 34 Q50 44 78 34" fill="none" stroke="#ff5e84" stroke-width="9" stroke-linecap="round"/><path d="M62 38 L68 62 L57 64 L54 40 Z" fill="#ff5e84"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M44 58 L44 70 M38 64 L50 64 M40 60 L48 68 M48 60 L40 68"/></g></svg>`
+        },
+        {
+          id: 'pet-valentine-sweater',
+          name: 'Valentine Heart Sweater',
+          desc: 'Sweet ruby knit & glitter heart',
+          price: 35,
+          season: 'valentine',
+          kind: 'outfit',
+          slot: 'body',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M26 30 C26 22 74 22 74 30 L84 52 L72 58 L68 46 L68 82 C56 86 44 86 32 82 L32 46 L28 58 L16 52 Z" fill="url(#petValSweaterGrad)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><rect x="34" y="22" width="32" height="9" rx="4.5" fill="#ffd4e8"/><path d="M50 50 C44 43 34 48 40 57 L50 67 L60 57 C66 48 56 43 50 50 Z" fill="#ffffff" stroke="#ffe680" stroke-width="1.5"/></svg>`
         },
 
         /* --- PET ACCESSORIES (slot: 'head' & 'eyes') --- */
@@ -3589,6 +4770,26 @@
           kind: 'accessory',
           slot: 'head',
           thumb: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="74" rx="38" ry="11" fill="url(#petWizGrad)" stroke="#ffd86b" stroke-width="2.4"/><path d="M24 72 L48 16 C52 14 57 18 58 26 L76 72 Z" fill="url(#petWizGrad)" stroke="#c7b8ff" stroke-width="1.8" stroke-linejoin="round"/><path d="M29 65 Q50 72 71 65" fill="none" stroke="#ffd86b" stroke-width="5" stroke-linecap="round"/><path d="M50 38 L52.5 44 L58.5 46 L52.5 48 L50 54 L47.5 48 L41.5 46 L47.5 44 Z" fill="#fff5b8"/><circle cx="42" cy="56" r="2.4" fill="#fff5b8"/></svg>`
+        },
+        {
+          id: 'pet-winter-beanie',
+          name: 'Pom-Pom Winter Beanie',
+          desc: 'Striped snow hat & fluffy pom',
+          price: 25,
+          season: 'winter',
+          kind: 'accessory',
+          slot: 'head',
+          thumb: `<svg viewBox="0 0 100 100"><circle cx="50" cy="24" r="12" fill="#ffffff" stroke="#bfe4ff" stroke-width="2"/><path d="M22 68 C22 36 78 36 78 68 Z" fill="#6ec5ff" stroke="#fff" stroke-width="2.4"/><path d="M26 54 Q50 48 74 54" fill="none" stroke="#ff70a6" stroke-width="7" stroke-linecap="round"/><rect x="18" y="64" width="64" height="14" rx="7" fill="#ffffff" stroke="#a6dbff" stroke-width="2"/></svg>`
+        },
+        {
+          id: 'pet-heart-boppers',
+          name: 'Heart Bopper Headband',
+          desc: 'Bouncy twin Valentine hearts',
+          price: 30,
+          season: 'valentine',
+          kind: 'accessory',
+          slot: 'head',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M20 74 Q50 54 80 74" fill="none" stroke="#ff66a8" stroke-width="6" stroke-linecap="round"/><path d="M36 62 Q28 46 32 34 M64 62 Q72 46 68 34" fill="none" stroke="#ffd24c" stroke-width="3.5" stroke-linecap="round"/><path d="M32 28 C27 21 16 26 22 35 L32 45 L42 35 C48 26 37 21 32 28 Z" fill="#ff3e8d" stroke="#fff" stroke-width="2"/><path d="M68 28 C63 21 52 26 58 35 L68 45 L78 35 C84 26 73 21 68 28 Z" fill="#ff3e8d" stroke="#fff" stroke-width="2"/></svg>`
         }
       ]
     };
@@ -3655,6 +4856,23 @@
           <circle cx="17" cy="20" r="2.2" fill="#fff6b8" />
         `
       },
+      'pet-winter-coat': {
+        body: `
+          <path d="M-24 -12 Q0 -4 24 -12 C30 2 30 16 25 23 C10 28 -10 28 -25 23 C-30 16 -30 2 -24 -12 Z" fill="url(#petWinterCoatGrad)" stroke="#ffffff" stroke-width="1.8" />
+          <path d="M-23 -12 Q0 -3 23 -12" fill="none" stroke="#ff5e84" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M9 -8 L15 11 L7 13 L3 -6 Z" fill="#ff5e84" stroke="#fff0f5" stroke-width="0.9" />
+          <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round">
+            <path d="M-6 6 L-6 16 M-11 11 L-1 11 M-9.5 7.5 L-2.5 14.5 M-2.5 7.5 L-9.5 14.5" />
+          </g>
+        `
+      },
+      'pet-valentine-sweater': {
+        body: `
+          <path d="M-24 -13 Q0 -5 24 -13 C30 -1 30 15 24 22 C10 26 -10 26 -24 22 C-30 15 -30 -1 -24 -13 Z" fill="url(#petValSweaterGrad)" stroke="#ffffff" stroke-width="1.8" />
+          <path d="M-23 -12 Q0 -4 23 -12" fill="none" stroke="#ffd4e8" stroke-width="5.2" stroke-linecap="round" />
+          <path d="M0 3 C-5 -3 -13 2 -8 9 L0 17 L8 9 C13 2 5 -3 0 3 Z" fill="#ffffff" stroke="#ffe680" stroke-width="1.2" />
+        `
+      },
 
       /* --- Head Accessories (anchored at pet head top 0,0) --- */
       'pet-ribbon': {
@@ -3707,6 +4925,26 @@
             <path d="M-16 -2 L-2 -34 C1 -36 5 -33 6 -27 L16 -2 Z" fill="url(#petWizGrad)" stroke="#c7b8ff" stroke-width="1.3" stroke-linejoin="round" />
             <path d="M-13 -6 Q0 -1 13 -6" fill="none" stroke="#ffd86b" stroke-width="3.6" stroke-linecap="round" />
             <path d="M0 -22 L1.8 -18 L6 -16.5 L1.8 -15 L0 -11 L-1.8 -15 L-6 -16.5 L-1.8 -18 Z" fill="#fff5b8" />
+          </g>
+        `
+      },
+      'pet-winter-beanie': {
+        head: `
+          <g transform="translate(0, 3)">
+            <circle cx="0" cy="-24" r="7" fill="#ffffff" stroke="#bfe4ff" stroke-width="1.4" />
+            <path d="M-20 0 C-20 -20 20 -20 20 0 Z" fill="#6ec5ff" stroke="#ffffff" stroke-width="1.6" />
+            <path d="M-17 -8 Q0 -12 17 -8" fill="none" stroke="#ff70a6" stroke-width="4.5" stroke-linecap="round" />
+            <rect x="-22" y="-3" width="44" height="8" rx="4" fill="#ffffff" stroke="#a6dbff" stroke-width="1.4" />
+          </g>
+        `
+      },
+      'pet-heart-boppers': {
+        head: `
+          <g transform="translate(0, 3)">
+            <path d="M-20 2 Q0 -7 20 2" fill="none" stroke="#ff66a8" stroke-width="4" stroke-linecap="round" />
+            <path d="M-10 -3 Q-14 -14 -12 -22 M10 -3 Q14 -14 12 -22" fill="none" stroke="#ffd24c" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M-12 -24 C-15 -28 -22 -25 -18 -19 L-12 -13 L-6 -19 C-2 -25 -9 -28 -12 -24 Z" fill="#ff3e8d" stroke="#ffffff" stroke-width="1.3" />
+            <path d="M12 -24 C9 -28 2 -25 6 -19 L12 -13 L18 -19 C22 -25 15 -28 12 -24 Z" fill="#ff3e8d" stroke="#ffffff" stroke-width="1.3" />
           </g>
         `
       },
@@ -3873,7 +5111,22 @@
       ['vane', 'vein', 'vain'],
       ['wail', 'whale'],
       ['waist', 'waste'],
-      ['warn', 'worn']
+      ['warn', 'worn'],
+      ['are', 'r', 'our', 'hour'],
+      ['why', 'y'],
+      ['who', 'hoo'],
+      ['been', 'bean'],
+      ['all', 'awl'],
+      ['said', 'sed'],
+      ['does', 'duz'],
+      ['were', 'whir'],
+      ['walk', 'wok'],
+      ['of', 'uv'],
+      ['oh', 'o', 'owe'],
+      ['t', 'tea', 'tee'],
+      ['an', 'ann'],
+      ['as', 'azz'],
+      ['was', 'wuz']
     ];
 
     const HOMOPHONE_MAP = new Map();
@@ -4136,6 +5389,27 @@
           [659.25, 880.0, 1174.66, 1567.98].forEach((n, i) => {
             playTone(n, i * 0.045, 0.26, 'triangle', 0.09);
           });
+        },
+
+        // Bubbly ingredient plop into the mixing bowl
+        plop() {
+          playTone(320, 0, 0.14, 'sine', 0.14, 680);
+          playTone(680, 0.09, 0.16, 'triangle', 0.09, 980);
+        },
+
+        // Swirling sparkle stir chime when mixing a recipe
+        stirBubble() {
+          [440, 523.25, 659.25, 783.99, 987.77, 1174.66].forEach((n, i) => {
+            playTone(n, i * 0.07, 0.18, 'sine', 0.1, n * 1.12);
+          });
+        },
+
+        // Cute crunchy "nom-nom" munch SFX while pet eats!
+        munch(biteIdx) {
+          const base = 240 + (biteIdx % 3) * 45;
+          playTone(base, 0, 0.09, 'triangle', 0.15, base * 1.45);
+          playTone(base * 1.6, 0.09, 0.1, 'sine', 0.12, base * 0.9);
+          playTone(base * 2.2, 0.16, 0.11, 'triangle', 0.08, base * 2.6);
         }
       };
     })();
@@ -4435,6 +5709,27 @@
       };
     }
 
+    function getSightWordsForDeck(deckKey) {
+      const bank = window.SIGHT_WORDS || (typeof SIGHT_WORDS !== 'undefined' ? SIGHT_WORDS : null);
+      if (!bank) return ['the', 'and', 'play', 'jump', 'look', 'big', 'red', 'fun', 'you'];
+      const k = Array.isArray(bank.kindergarten) ? bank.kindergarten : [];
+      const f = Array.isArray(bank.firstGrade) ? bank.firstGrade : [];
+      if (deckKey === 'kindergarten') return k;
+      if (deckKey === 'firstGrade') return f;
+      return [...k, ...f];
+    }
+
+    function createFreshKitchenState(deckKey) {
+      const safeDeck = ['kindergarten', 'firstGrade', 'mix'].includes(deckKey) ? deckKey : 'mix';
+      const words = getSightWordsForDeck(safeDeck);
+      return {
+        deck: safeDeck,
+        pool: fisherYatesShuffle(words.map((_, i) => i)),
+        mastered: [],
+        treatsCooked: 0
+      };
+    }
+
     function createDefaultState() {
       return {
         coins: 0,
@@ -4452,6 +5747,7 @@
           level2: createFreshLevelState('level2'),
           level3: createFreshLevelState('level3')
         },
+        kitchen: createFreshKitchenState('mix'),
         soundEnabled: true,
         parentMode: false,
         streak: 0
@@ -4465,6 +5761,25 @@
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
 
+        const savedKitchen = parsed.kitchen && typeof parsed.kitchen === 'object' ? parsed.kitchen : null;
+        const kitchenDeck = savedKitchen && ['kindergarten', 'firstGrade', 'mix'].includes(savedKitchen.deck)
+          ? savedKitchen.deck
+          : 'mix';
+        const deckWords = getSightWordsForDeck(kitchenDeck);
+        const validKitchenPool = savedKitchen && Array.isArray(savedKitchen.pool)
+          ? savedKitchen.pool.filter((n) => Number.isInteger(n) && n >= 0 && n < deckWords.length)
+          : [];
+        const kitchenState = {
+          deck: kitchenDeck,
+          pool: validKitchenPool.length > 0 ? validKitchenPool : fisherYatesShuffle(deckWords.map((_, i) => i)),
+          mastered: savedKitchen && Array.isArray(savedKitchen.mastered)
+            ? Array.from(new Set(savedKitchen.mastered.filter((w) => typeof w === 'string' && w.trim())))
+            : [],
+          treatsCooked: savedKitchen && typeof savedKitchen.treatsCooked === 'number' && savedKitchen.treatsCooked >= 0
+            ? Math.floor(savedKitchen.treatsCooked)
+            : 0
+        };
+
         const merged = {
           coins: typeof parsed.coins === 'number' && parsed.coins >= 0 ? Math.floor(parsed.coins) : 0,
           unlocked: Array.isArray(parsed.unlocked) ? Array.from(new Set(['pink-ballgown', 'gold-tiara', 'pet-ribbon', ...parsed.unlocked])) : fallback.unlocked,
@@ -4477,6 +5792,7 @@
           },
           level: normalizeLevelKey(parsed.level),
           levels: {},
+          kitchen: kitchenState,
           soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
           parentMode: typeof parsed.parentMode === 'boolean' ? parsed.parentMode : false,
           streak: typeof parsed.streak === 'number' && parsed.streak >= 0 ? parsed.streak : 0
@@ -4698,6 +6014,7 @@
       coinCount: document.getElementById('coin-count'),
       shopCoinCount: document.getElementById('shop-coin-count'),
       btnLevelPicker: document.getElementById('btn-level-picker'),
+      btnOpenKitchen: document.getElementById('btn-open-kitchen'),
       btnOpenShop: document.getElementById('btn-open-shop'),
       btnParentToggle: document.getElementById('btn-parent-toggle'),
       btnSoundToggle: document.getElementById('btn-sound-toggle'),
@@ -4748,6 +6065,41 @@
       btnCloseTrophy: document.getElementById('btn-close-trophy'),
       btnTrophyContinue: document.getElementById('btn-trophy-continue'),
       trophyMessage: document.getElementById('trophy-message'),
+
+      modalKitchen: document.getElementById('modal-kitchen'),
+      btnCloseKitchen: document.getElementById('btn-close-kitchen'),
+      kitchenWordsStat: document.getElementById('kitchen-words-stat'),
+      kitchenTreatsStat: document.getElementById('kitchen-treats-stat'),
+      kitchenPetLabel: document.getElementById('kitchen-pet-label'),
+      btnKitchenSwapPet: document.getElementById('btn-kitchen-swap-pet'),
+      kitchenBubble: document.getElementById('kitchen-bubble'),
+      kitchenEatFx: document.getElementById('kitchen-eat-fx'),
+      kitchenPetHost: document.getElementById('kitchen-pet-host'),
+      kitchenBowlWrap: document.getElementById('kitchen-bowl-wrap'),
+      kitchenRecipeName: document.getElementById('kitchen-recipe-name'),
+      kitchenRecipeSlots: document.getElementById('kitchen-recipe-slots'),
+      kitchenPhasePick: document.getElementById('kitchen-phase-pick'),
+      kitchenIngredientGrid: document.getElementById('kitchen-ingredient-grid'),
+      btnKitchenStartCook: document.getElementById('btn-kitchen-start-cook'),
+      kitchenPhaseCards: document.getElementById('kitchen-phase-cards'),
+      kitchenCardStepLabel: document.getElementById('kitchen-card-step-label'),
+      kitchenCardStars: document.getElementById('kitchen-card-stars'),
+      kitchenFlashcard: document.getElementById('kitchen-flashcard'),
+      kitchenFlashcardWord: document.getElementById('kitchen-flashcard-word'),
+      kitchenFlashcardHint: document.getElementById('kitchen-flashcard-hint'),
+      kitchenTranscript: document.getElementById('kitchen-transcript'),
+      btnKitchenHear: document.getElementById('btn-kitchen-hear'),
+      btnKitchenMic: document.getElementById('btn-kitchen-mic'),
+      kitchenMicIcon: document.getElementById('kitchen-mic-icon'),
+      kitchenMicLabel: document.getElementById('kitchen-mic-label'),
+      btnKitchenPass: document.getElementById('btn-kitchen-pass'),
+      btnKitchenSkipWord: document.getElementById('btn-kitchen-skip-word'),
+      kitchenPhaseServe: document.getElementById('kitchen-phase-serve'),
+      kitchenServeEmoji: document.getElementById('kitchen-serve-emoji'),
+      kitchenServeTitle: document.getElementById('kitchen-serve-title'),
+      kitchenServeDesc: document.getElementById('kitchen-serve-desc'),
+      btnKitchenServe: document.getElementById('btn-kitchen-serve'),
+      btnKitchenAgain: document.getElementById('btn-kitchen-again'),
 
       toast: document.getElementById('sparkle-toast')
     };
@@ -4934,6 +6286,14 @@
 
       dom.btnSoundToggle.setAttribute('aria-pressed', String(state.soundEnabled));
       dom.soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (dom.btnKitchenPass) {
+        dom.btnKitchenPass.classList.toggle('visible', state.parentMode);
+      }
+      if (dom.kitchenFlashcardHint) {
+        dom.kitchenFlashcardHint.textContent = state.parentMode
+          ? '🛡️ Parent Mode: Tap word or Pass Word to add it!'
+          : '👆 Tap word to hear it, then tap the pink mic!';
+      }
     }
 
     /* ========================================================================
@@ -5595,7 +6955,14 @@
         btnText = canAfford ? `🪙 Buy (${item.price})` : `🔒 🪙 ${item.price}`;
       }
 
+      const seasonPill = item.season === 'winter'
+        ? '<span class="season-badge winter">❄️ Winter</span>'
+        : item.season === 'valentine'
+          ? '<span class="season-badge valentine">💝 Valentine</span>'
+          : '';
+
       card.innerHTML = `
+        ${seasonPill}
         ${equipped ? '<span class="shop-badge-pill">Equipped</span>' : ''}
         <div class="shop-item-art">${thumbHtml}</div>
         <div>
@@ -5701,12 +7068,666 @@
 
     function openModal(modalEl) {
       if (isListening) stopListening(false);
+      if (typeof stopKitchenListening === 'function') stopKitchenListening(false);
       TTS.stop();
       modalEl.classList.add('open');
     }
 
     function closeModal(modalEl) {
+      if (modalEl === dom.modalKitchen && typeof cleanupKitchenTimersAndMic === 'function') {
+        cleanupKitchenTimersAndMic();
+      }
       modalEl.classList.remove('open');
+    }
+
+    /* ========================================================================
+       14B. ROYAL PET KITCHEN (COOKING + 280 SIGHT WORD FLASHCARDS + EATING FX)
+       ======================================================================== */
+    const KITCHEN_INGREDIENTS = [
+      { id: 'berries', emoji: '🍓', name: 'Sparkle Berries', word: 'Berry', color: '#ff5c93' },
+      { id: 'honey', emoji: '🍯', name: 'Golden Honey', word: 'Honey', color: '#ffb830' },
+      { id: 'sprinkles', emoji: '🌈', name: 'Rainbow Sprinkles', word: 'Rainbow', color: '#a86bff' },
+      { id: 'cream', emoji: '🥛', name: 'Cloud Cream', word: 'Cloud', color: '#87ceff' },
+      { id: 'cookie', emoji: '🍪', name: 'Cinnamon Crumb', word: 'Cinnamon', color: '#d9864e' },
+      { id: 'banana', emoji: '🍌', name: 'Starlight Banana', word: 'Banana', color: '#ffe047' },
+      { id: 'cocoa', emoji: '🍫', name: 'Cozy Cocoa', word: 'Cocoa', color: '#8c4e32', season: 'winter' },
+      { id: 'hearts', emoji: '🍬', name: 'Candy Hearts', word: 'Sweetheart', color: '#ff66b2', season: 'valentine' },
+      { id: 'starfish', emoji: '🐟', name: 'Starfish Crisps', word: 'Starfish', color: '#4cc9d4' },
+      { id: 'carrot', emoji: '🥕', name: 'Sugar Carrots', word: 'Carrot', color: '#ff8a3d' },
+      { id: 'apple', emoji: '🍎', name: 'Honey Apple', word: 'Apple', color: '#f24c58' },
+      { id: 'starfruit', emoji: '⭐', name: 'Magic Starfruit', word: 'Starlight', color: '#ffd43b' }
+    ];
+
+    const KITCHEN_DISH_TYPES = ['Cupcake', 'Royal Biscuit', 'Star Parfait', 'Magic Muffin', 'Sparkle Pie'];
+    const WORDS_PER_INGREDIENT = 3;
+    const KITCHEN_REWARD_COINS = 15;
+
+    let kitchenPhase = 'pick'; // 'pick' | 'cards' | 'serve' | 'eating' | 'done'
+    let kitchenPickedIds = [];
+    let kitchenIngredientIdx = 0; // 0, 1, 2
+    let kitchenWordStep = 0;      // 0, 1, 2
+    let kitchenCurrentWord = '';
+    let kitchenWordSolved = false;
+    let kitchenDishName = '';
+    let kitchenActivePetId = null;
+    let kitchenRec = null;
+    let kitchenListening = false;
+    let kitchenHeardSpeech = false;
+    let kitchenManualStop = false;
+    let kitchenTimers = [];
+
+    function clearKitchenTimers() {
+      kitchenTimers.forEach((id) => clearTimeout(id));
+      kitchenTimers = [];
+    }
+
+    function stopKitchenListening(userInitiated) {
+      kitchenManualStop = Boolean(userInitiated);
+      if (kitchenRec) {
+        try {
+          if (userInitiated) {
+            kitchenRec.stop();
+          } else {
+            kitchenListening = false;
+            setKitchenListeningUI(false);
+            kitchenRec.abort();
+          }
+        } catch (_) {
+          kitchenListening = false;
+          setKitchenListeningUI(false);
+        }
+      } else {
+        kitchenListening = false;
+        setKitchenListeningUI(false);
+      }
+    }
+
+    function cleanupKitchenTimersAndMic() {
+      stopKitchenListening(false);
+      clearKitchenTimers();
+      TTS.stop();
+    }
+
+    function setKitchenListeningUI(active) {
+      dom.btnKitchenMic.classList.toggle('listening', active);
+      dom.kitchenFlashcard.classList.toggle('listening', active);
+      dom.kitchenMicIcon.textContent = active ? '⏹️' : '🎤';
+      dom.kitchenMicLabel.textContent = active ? 'Listening... Tap to Stop' : 'Tap to Read';
+    }
+
+    function getKitchenPetDef() {
+      // Prefer explicit kitchen selection -> currently equipped pet -> first owned pet -> friendly visiting Cotton Candy Bunny
+      if (kitchenActivePetId) {
+        const found = SHOP_CATALOG.pets.find((p) => p.id === kitchenActivePetId);
+        if (found) return found;
+      }
+      if (state.equipped.pet) {
+        const eq = SHOP_CATALOG.pets.find((p) => p.id === state.equipped.pet);
+        if (eq) {
+          kitchenActivePetId = eq.id;
+          return eq;
+        }
+      }
+      const firstOwned = SHOP_CATALOG.pets.find((p) => state.unlocked.includes(p.id));
+      if (firstOwned) {
+        kitchenActivePetId = firstOwned.id;
+        return firstOwned;
+      }
+      return SHOP_CATALOG.pets.find((p) => p.id === 'bunny') || SHOP_CATALOG.pets[0];
+    }
+
+    function buildRecipeName(ids) {
+      if (ids.length < 3) return 'Pick 3 ingredients to name your treat!';
+      const objs = ids.map((id) => KITCHEN_INGREDIENTS.find((i) => i.id === id)).filter(Boolean);
+      const sum = ids.join('').split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      const dish = KITCHEN_DISH_TYPES[sum % KITCHEN_DISH_TYPES.length];
+      return `${objs[0].word} ${objs[1].word} ${dish}`;
+    }
+
+    function updateKitchenStatsUI() {
+      const totalWords = getSightWordsForDeck('mix').length;
+      dom.kitchenWordsStat.textContent = `⭐ ${state.kitchen.mastered.length}/${totalWords} Words`;
+      dom.kitchenTreatsStat.textContent = `🍪 ${state.kitchen.treatsCooked} Treats`;
+      document.querySelectorAll('.kitchen-deck-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.deck === state.kitchen.deck);
+      });
+    }
+
+    function renderKitchenPetStage() {
+      const petDef = getKitchenPetDef();
+      const ownedPets = SHOP_CATALOG.pets.filter((p) => state.unlocked.includes(p.id));
+      const isVisitingGuest = ownedPets.length === 0;
+
+      dom.kitchenPetLabel.textContent = isVisitingGuest
+        ? `🐰 Visiting Guest: ${petDef.name}`
+        : `🐾 Tasting for ${petDef.name}`;
+      dom.btnKitchenSwapPet.style.display = ownedPets.length > 1 ? 'inline-flex' : 'none';
+
+      dom.kitchenPetHost.innerHTML = '';
+      const src = document.getElementById(petDef.domId);
+      if (src) {
+        const svg = src.querySelector('svg');
+        if (svg) {
+          const clone = svg.cloneNode(true);
+          const defs = clone.querySelector('defs');
+          if (defs) defs.remove();
+          applyPetGearToSvg(clone, petDef, state.equipped.petOutfit, state.equipped.petAccessories);
+          dom.kitchenPetHost.appendChild(clone);
+        }
+      }
+    }
+
+    function renderMixingBowlSvg(addedCount) {
+      const addedObjs = kitchenPickedIds.slice(0, addedCount)
+        .map((id) => KITCHEN_INGREDIENTS.find((i) => i.id === id))
+        .filter(Boolean);
+      const batterColor = addedObjs.length > 0 ? addedObjs[addedObjs.length - 1].color : '#ffe8f3';
+      const swirlColor = addedObjs.length > 1 ? addedObjs[0].color : '#fff6c2';
+
+      const bubbles = addedObjs.map((obj, idx) => {
+        const x = 36 + idx * 24;
+        const y = 42 - (idx % 2) * 8;
+        return `<text x="${x}" y="${y}" font-size="18" text-anchor="middle">${obj.emoji}</text>`;
+      }).join('');
+
+      dom.kitchenBowlWrap.innerHTML = `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Wooden Spoon sticking out of bowl -->
+          <g transform="rotate(24 78 44)">
+            <rect x="74" y="10" width="8" height="58" rx="4" fill="#d99757" stroke="#9e622b" stroke-width="1.5" />
+            <ellipse cx="78" cy="14" rx="8" ry="11" fill="#e6ab6e" stroke="#9e622b" stroke-width="1.5" />
+          </g>
+          <!-- Batter Filling -->
+          ${addedCount > 0 ? `
+            <ellipse cx="60" cy="60" rx="39" ry="13" fill="${batterColor}" opacity="0.92" />
+            <path d="M36 60 Q48 53 60 60 T84 60" fill="none" stroke="${swirlColor}" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+          ` : `
+            <ellipse cx="60" cy="60" rx="38" ry="11" fill="#fff5fc" />
+          `}
+          ${bubbles}
+          <!-- Pastel Storybook Mixing Bowl -->
+          <path d="M16 58 C16 94, 34 106, 60 106 C86 106, 104 94, 104 58 Z" fill="#ff9ec7" stroke="#ffffff" stroke-width="3" />
+          <ellipse cx="60" cy="58" rx="44" ry="11" fill="none" stroke="#ffffff" stroke-width="3.2" />
+          <path d="M26 74 Q60 84 94 74" fill="none" stroke="#fff3fa" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" />
+          <!-- Cute Heart Emblem on Bowl -->
+          <path d="M60 82 C56 77, 49 81, 53 87 L60 94 L67 87 C71 81, 64 77, 60 82 Z" fill="#fff7cc" stroke="#d98b16" stroke-width="1.2" />
+          <ellipse cx="60" cy="108" rx="28" ry="5" fill="#9c6a3e" opacity="0.22" />
+        </svg>
+      `;
+    }
+
+    function renderFinishedDishSvg(biteStage) {
+      const objs = kitchenPickedIds.map((id) => KITCHEN_INGREDIENTS.find((i) => i.id === id)).filter(Boolean);
+      const c1 = (objs[0] && objs[0].color) || '#ff85b3';
+      const c2 = (objs[1] && objs[1].color) || '#ffd966';
+      const c3 = (objs[2] && objs[2].color) || '#a86bff';
+
+      // Show treat visibly getting nibbled across biteStage 0 -> 1 -> 2 -> 3 (clean plate!)
+      let treatMarkup = '';
+      if (biteStage === 0) {
+        treatMarkup = `
+          <path d="M32 66 L88 66 L80 96 L40 96 Z" fill="#ffd966" stroke="#e09a1e" stroke-width="2" stroke-linejoin="round" />
+          <path d="M46 66 L49 96 M60 66 L60 96 M74 66 L71 96" stroke="#f5b336" stroke-width="2" />
+          <path d="M26 68 C24 50, 40 42, 48 44 C50 30, 70 30, 72 44 C80 42, 96 50, 94 68 Z" fill="${c1}" stroke="#ffffff" stroke-width="2.4" />
+          <path d="M36 58 Q60 66 84 58" fill="none" stroke="${c2}" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="48" cy="48" r="4" fill="${c3}" />
+          <circle cx="72" cy="49" r="4" fill="#fff6b8" />
+          <circle cx="60" cy="30" r="8" fill="#ff3e7f" stroke="#fff" stroke-width="2" />
+          <text x="60" y="21" font-size="14" text-anchor="middle">${(objs[0] && objs[0].emoji) || '✨'}</text>
+        `;
+      } else if (biteStage === 1) {
+        treatMarkup = `
+          <path d="M36 68 L86 68 L79 96 L42 96 Z" fill="#ffd966" stroke="#e09a1e" stroke-width="2" />
+          <path d="M46 68 C48 48, 60 40, 72 46 C82 46, 94 54, 92 68 Z" fill="${c1}" stroke="#ffffff" stroke-width="2.2" />
+          <circle cx="72" cy="54" r="4" fill="${c2}" />
+          <circle cx="58" cy="58" r="3.5" fill="${c3}" />
+        `;
+      } else if (biteStage === 2) {
+        treatMarkup = `
+          <path d="M48 76 L82 76 L77 96 L52 96 Z" fill="#ffd966" stroke="#e09a1e" stroke-width="2" />
+          <path d="M52 76 C56 64, 78 64, 82 76 Z" fill="${c1}" stroke="#ffffff" stroke-width="2" />
+          <circle cx="38" cy="95" r="3" fill="${c2}" />
+          <circle cx="44" cy="98" r="2.5" fill="${c1}" />
+        `;
+      } else {
+        treatMarkup = `
+          <path d="M40 72 L42 78 L48 80 L42 82 L40 88 L38 82 L32 80 L38 78 Z" fill="#ffe66d" />
+          <path d="M80 68 L81.8 72 L86 73.5 L81.8 75 L80 79 L78.2 75 L74 73.5 L78.2 72 Z" fill="#ff85c0" />
+          <text x="60" y="88" font-size="22" text-anchor="middle">✨💖✨</text>
+        `;
+      }
+
+      dom.kitchenBowlWrap.innerHTML = `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Porcelain Royal Plate -->
+          <ellipse cx="60" cy="99" rx="46" ry="12" fill="#ffffff" stroke="#d8b8ff" stroke-width="2.6" />
+          <ellipse cx="60" cy="99" rx="34" ry="7.5" fill="#fff5fc" />
+          ${treatMarkup}
+        </svg>
+      `;
+    }
+
+    function spawnEatParticles(biteIdx) {
+      const emojis = ['💖', '✨', '😋', '🌟', '💕'];
+      const crumbs = ['#ffd86b', '#ff7eb8', '#a86bff', '#7ef0b5'];
+      // Rising hearts & yummy emoji
+      for (let i = 0; i < 3; i++) {
+        const el = document.createElement('span');
+        el.className = 'eat-float-item';
+        el.textContent = i === 0 && biteIdx < 3 ? ['Nom!', 'Yum!', 'Mmm!'][biteIdx] : emojis[(biteIdx + i) % emojis.length];
+        el.style.left = `${30 + Math.random() * 44}%`;
+        el.style.top = `${26 + Math.random() * 24}%`;
+        el.style.color = '#d9387a';
+        el.style.setProperty('--dx', `${(Math.random() - 0.5) * 32}px`);
+        el.style.setProperty('--dx2', `${(Math.random() - 0.5) * 46}px`);
+        dom.kitchenEatFx.appendChild(el);
+        kitchenTimers.push(setTimeout(() => el.remove(), 1100));
+      }
+      // Flying crumbs from the dish
+      for (let j = 0; j < 6; j++) {
+        const c = document.createElement('span');
+        c.className = 'eat-crumb-item';
+        c.style.background = crumbs[(biteIdx + j) % crumbs.length];
+        c.style.left = `${52 + (Math.random() - 0.5) * 14}%`;
+        c.style.top = `${60 + (Math.random() - 0.5) * 10}%`;
+        c.style.setProperty('--cx', `${(Math.random() - 0.5) * 70}px`);
+        c.style.setProperty('--cy', `${-18 - Math.random() * 42}px`);
+        dom.kitchenEatFx.appendChild(c);
+        kitchenTimers.push(setTimeout(() => c.remove(), 750));
+      }
+    }
+
+    function setKitchenBubble(html, mood) {
+      dom.kitchenBubble.className = 'kitchen-bubble' + (mood ? ' mood-' + mood : '');
+      dom.kitchenBubble.innerHTML = html;
+    }
+
+    function setKitchenPhaseUI(phase) {
+      kitchenPhase = phase;
+      dom.kitchenPhasePick.classList.toggle('active', phase === 'pick');
+      dom.kitchenPhaseCards.classList.toggle('active', phase === 'cards');
+      dom.kitchenPhaseServe.classList.toggle('active', phase === 'serve' || phase === 'eating' || phase === 'done');
+    }
+
+    function renderRecipeSlots() {
+      dom.kitchenRecipeSlots.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const id = kitchenPickedIds[i];
+        const ing = id ? KITCHEN_INGREDIENTS.find((x) => x.id === id) : null;
+        const slot = document.createElement('div');
+        slot.className = 'recipe-slot-pill';
+        if (ing) {
+          if (kitchenPhase === 'pick') {
+            slot.classList.add('filled');
+            slot.textContent = `${ing.emoji} ${ing.word}`;
+          } else if (kitchenPhase === 'cards') {
+            if (i < kitchenIngredientIdx) {
+              slot.classList.add('added');
+              slot.textContent = `✓ ${ing.emoji} Added!`;
+            } else if (i === kitchenIngredientIdx) {
+              slot.classList.add('cooking');
+              slot.textContent = `${ing.emoji} ${kitchenWordStep}/${WORDS_PER_INGREDIENT} ⭐`;
+            } else {
+              slot.classList.add('filled');
+              slot.textContent = `${ing.emoji} Next`;
+            }
+          } else {
+            slot.classList.add('added');
+            slot.textContent = `✓ ${ing.emoji} In Bowl!`;
+          }
+        } else {
+          slot.textContent = `Slot ${i + 1}`;
+        }
+        dom.kitchenRecipeSlots.appendChild(slot);
+      }
+      kitchenDishName = buildRecipeName(kitchenPickedIds);
+      dom.kitchenRecipeName.textContent = kitchenPickedIds.length === 3
+        ? `🧁 ${kitchenDishName}`
+        : `Pick ${3 - kitchenPickedIds.length} more ingredient${3 - kitchenPickedIds.length === 1 ? '' : 's'}!`;
+    }
+
+    function renderIngredientGrid() {
+      dom.kitchenIngredientGrid.innerHTML = '';
+      KITCHEN_INGREDIENTS.forEach((ing) => {
+        const selected = kitchenPickedIds.includes(ing.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ingredient-btn' + (selected ? ' selected' : '');
+        btn.innerHTML = `
+          <span class="ing-emoji" aria-hidden="true">${ing.emoji}</span>
+          <span class="ing-name">${ing.name}</span>
+        `;
+        btn.addEventListener('click', () => {
+          SoundFX.unlock();
+          SoundFX.click();
+          if (selected) {
+            kitchenPickedIds = kitchenPickedIds.filter((x) => x !== ing.id);
+          } else {
+            if (kitchenPickedIds.length >= 3) {
+              SoundFX.boop();
+              showToast('🧁 Tap a picked ingredient to swap it (3 max)!');
+              return;
+            }
+            kitchenPickedIds.push(ing.id);
+          }
+          renderIngredientGrid();
+          renderRecipeSlots();
+          const ready = kitchenPickedIds.length === 3;
+          dom.btnKitchenStartCook.disabled = !ready;
+          dom.btnKitchenStartCook.textContent = ready
+            ? '👩‍🍳 Start Cooking! (Read Flashcards ✨)'
+            : `👩‍🍳 Pick ${3 - kitchenPickedIds.length} More Ingredient${3 - kitchenPickedIds.length === 1 ? '' : 's'}`;
+        });
+        dom.kitchenIngredientGrid.appendChild(btn);
+      });
+    }
+
+    function drawNextSightWord() {
+      const deckWords = getSightWordsForDeck(state.kitchen.deck);
+      if (!state.kitchen.pool || state.kitchen.pool.length === 0) {
+        state.kitchen.pool = fisherYatesShuffle(deckWords.map((_, i) => i));
+      }
+      const nextIdx = state.kitchen.pool.pop();
+      saveState();
+      return deckWords[nextIdx] || 'play';
+    }
+
+    function loadKitchenFlashcard() {
+      stopKitchenListening(false);
+      TTS.stop();
+      kitchenWordSolved = false;
+      kitchenCurrentWord = drawNextSightWord();
+
+      const ing = KITCHEN_INGREDIENTS.find((x) => x.id === kitchenPickedIds[kitchenIngredientIdx]);
+      dom.kitchenCardStepLabel.textContent = `Adding ${ing.emoji} ${ing.name} (Word ${kitchenWordStep + 1} of ${WORDS_PER_INGREDIENT})`;
+      dom.kitchenCardStars.textContent = '⭐'.repeat(kitchenWordStep) + '☆'.repeat(WORDS_PER_INGREDIENT - kitchenWordStep);
+
+      dom.kitchenFlashcard.className = 'flashcard-box';
+      dom.kitchenFlashcardWord.textContent = kitchenCurrentWord;
+      dom.kitchenTranscript.style.display = 'none';
+      dom.kitchenTranscript.textContent = '';
+      dom.btnKitchenPass.classList.toggle('visible', state.parentMode);
+
+      renderRecipeSlots();
+      setKitchenBubble(`Read the sight word to add <strong>${ing.emoji} ${ing.name}</strong>! ✨`);
+    }
+
+    function completeKitchenFlashcard() {
+      if (kitchenWordSolved || kitchenPhase !== 'cards') return;
+      kitchenWordSolved = true;
+      stopKitchenListening(false);
+      TTS.stop();
+
+      // Track sight word mastery in localStorage
+      const lower = kitchenCurrentWord.toLowerCase();
+      if (!state.kitchen.mastered.includes(lower)) {
+        state.kitchen.mastered.push(lower);
+        saveState();
+        updateKitchenStatsUI();
+      }
+
+      dom.kitchenFlashcard.classList.remove('missed', 'listening');
+      dom.kitchenFlashcard.classList.add('correct');
+      SoundFX.wordPop(kitchenWordStep + 2);
+
+      const rect = dom.kitchenFlashcard.getBoundingClientRect();
+      FX.burstMiniSparkle(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+
+      kitchenWordStep += 1;
+      dom.kitchenCardStars.textContent = '⭐'.repeat(kitchenWordStep) + '☆'.repeat(WORDS_PER_INGREDIENT - kitchenWordStep);
+
+      if (kitchenWordStep >= WORDS_PER_INGREDIENT) {
+        // Ingredient unlocked! Plop it into the mixing bowl!
+        const addedIng = KITCHEN_INGREDIENTS.find((x) => x.id === kitchenPickedIds[kitchenIngredientIdx]);
+        kitchenIngredientIdx += 1;
+        kitchenWordStep = 0;
+
+        kitchenTimers.push(setTimeout(() => {
+          SoundFX.plop();
+          renderMixingBowlSvg(kitchenIngredientIdx);
+          dom.kitchenBowlWrap.classList.remove('bowl-plop');
+          void dom.kitchenBowlWrap.offsetWidth;
+          dom.kitchenBowlWrap.classList.add('bowl-plop');
+          const bRect = dom.kitchenBowlWrap.getBoundingClientRect();
+          FX.burstMiniSparkle(bRect.left + bRect.width / 2, bRect.top + bRect.height * 0.4, 24);
+          setKitchenBubble(`Splash! Added <strong>${addedIng.emoji} ${addedIng.name}</strong> to the bowl! 🥣✨`, 'yummy');
+          renderRecipeSlots();
+
+          if (kitchenIngredientIdx >= 3) {
+            // Ready to Mix & Serve!
+            kitchenTimers.push(setTimeout(() => {
+              const petDef = getKitchenPetDef();
+              setKitchenPhaseUI('serve');
+              dom.kitchenServeEmoji.textContent = '🥣✨🧁';
+              dom.kitchenServeTitle.textContent = `Ready to bake: ${kitchenDishName}!`;
+              dom.kitchenServeDesc.textContent = `All 3 ingredients are in! Tap to mix and serve it to ${petDef.name}!`;
+              dom.btnKitchenServe.style.display = 'inline-flex';
+              dom.btnKitchenAgain.classList.remove('visible');
+              setKitchenBubble(`Ooh! That smells amazing! Tap <strong>Mix &amp; Serve</strong>! 😋✨`, 'yummy');
+            }, 650));
+          } else {
+            kitchenTimers.push(setTimeout(() => {
+              loadKitchenFlashcard();
+            }, 720));
+          }
+        }, 420));
+      } else {
+        kitchenTimers.push(setTimeout(() => {
+          loadKitchenFlashcard();
+        }, 560));
+      }
+    }
+
+    function startKitchenListening() {
+      SoundFX.unlock();
+      TTS.stop();
+      if (kitchenWordSolved || kitchenPhase !== 'cards') return;
+
+      if (!SpeechRecognitionAPI) {
+        dom.micHelpIntro.textContent = 'This browser does not support built-in voice recognition. Turn on Parent Mode to tap & pass sight words right away!';
+        openModal(dom.modalMicHelp);
+        return;
+      }
+
+      dom.kitchenFlashcard.classList.remove('missed');
+
+      try {
+        if (kitchenRec) {
+          try { kitchenRec.abort(); } catch (_) {}
+          kitchenRec = null;
+        }
+
+        kitchenRec = new SpeechRecognitionAPI();
+        kitchenRec.lang = 'en-US';
+        kitchenRec.interimResults = true;
+        kitchenRec.maxAlternatives = 5;
+        kitchenRec.continuous = false;
+
+        kitchenHeardSpeech = false;
+        kitchenManualStop = false;
+
+        kitchenRec.onstart = () => {
+          kitchenListening = true;
+          setKitchenListeningUI(true);
+          dom.kitchenTranscript.style.display = 'inline-block';
+          dom.kitchenTranscript.textContent = '🎤 Listening...';
+        };
+
+        kitchenRec.onresult = (event) => {
+          if (kitchenWordSolved) return;
+          kitchenHeardSpeech = true;
+          const targetNorm = normalizeWord(kitchenCurrentWord);
+          let shown = '';
+          let matched = false;
+
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res[0] && res[0].transcript) {
+              shown += (shown ? ' ' : '') + res[0].transcript.trim();
+            }
+            for (let a = 0; a < res.length; a++) {
+              const rawAlt = res[a] && res[a].transcript ? res[a].transcript.trim() : '';
+              const words = rawAlt.split(/\s+/).map(normalizeWord).filter(Boolean);
+              if (words.some((w) => wordsMatch(targetNorm, w))) {
+                matched = true;
+                break;
+              }
+            }
+            if (matched) break;
+          }
+
+          if (shown) {
+            dom.kitchenTranscript.style.display = 'inline-block';
+            dom.kitchenTranscript.textContent = `🗣️ "${shown}"`;
+          }
+
+          if (matched) {
+            completeKitchenFlashcard();
+          }
+        };
+
+        kitchenRec.onerror = (event) => {
+          const err = event.error;
+          kitchenListening = false;
+          setKitchenListeningUI(false);
+          if (err === 'not-allowed' || err === 'service-not-allowed') {
+            dom.micHelpIntro.textContent = 'Microphone access is blocked right now. Tap Allow in Safari Website Settings or use Parent Mode!';
+            openModal(dom.modalMicHelp);
+          } else if (err === 'no-speech') {
+            setKitchenBubble('I didn\'t hear anything yet! Tap the pink mic and say the word! 🎤✨');
+          }
+        };
+
+        kitchenRec.onend = () => {
+          const was = kitchenListening;
+          kitchenListening = false;
+          setKitchenListeningUI(false);
+          if (kitchenWordSolved || !was) return;
+
+          if (kitchenHeardSpeech) {
+            dom.kitchenFlashcard.classList.remove('missed');
+            void dom.kitchenFlashcard.offsetWidth;
+            dom.kitchenFlashcard.classList.add('missed');
+            SoundFX.boop();
+            setKitchenBubble(`Almost! Tap <strong>🔊 ${escapeHtml(kitchenCurrentWord)}</strong> to hear it, then try again!`);
+          } else if (!kitchenManualStop) {
+            setKitchenBubble('Tap the pink mic and read the sight word aloud! ✨');
+          }
+        };
+
+        kitchenRec.start();
+      } catch (_) {
+        kitchenListening = false;
+        setKitchenListeningUI(false);
+        openModal(dom.modalMicHelp);
+      }
+    }
+
+    function serveKitchenDish() {
+      if (kitchenPhase !== 'serve') return;
+      SoundFX.unlock();
+      setKitchenPhaseUI('eating');
+      dom.btnKitchenServe.style.display = 'none';
+      dom.btnKitchenAgain.classList.remove('visible');
+
+      const petDef = getKitchenPetDef();
+      dom.kitchenServeEmoji.textContent = '✨🥣🌀';
+      dom.kitchenServeTitle.textContent = `Mixing ${kitchenDishName}...`;
+      dom.kitchenServeDesc.textContent = 'Sprinkling royal magic into the bowl!';
+      setKitchenBubble('Ooh! Mix, mix, swirl! I can\'t wait to taste it! ✨', 'yummy');
+
+      // Step 1: Mixing swirl
+      SoundFX.stirBubble();
+      dom.kitchenBowlWrap.classList.add('bowl-mixing');
+      const bowlRect = dom.kitchenBowlWrap.getBoundingClientRect();
+      FX.burstMiniSparkle(bowlRect.left + bowlRect.width / 2, bowlRect.top + bowlRect.height * 0.4, 28);
+
+      // Step 2: Dish appears & pet starts eating (3 joyful animated bites!)
+      kitchenTimers.push(setTimeout(() => {
+        dom.kitchenBowlWrap.classList.remove('bowl-mixing');
+        renderFinishedDishSvg(0);
+        dom.kitchenPetHost.classList.remove('pet-eat-happy');
+        dom.kitchenPetHost.classList.add('pet-eating');
+        dom.kitchenServeEmoji.textContent = '😋🧁💖';
+        dom.kitchenServeTitle.textContent = `${petDef.name} is eating ${kitchenDishName}!`;
+        dom.kitchenServeDesc.textContent = 'Nom, nom, nom... Look how much they love it!';
+        setKitchenBubble(`Nom nom nom! This <strong>${kitchenDishName}</strong> is SO good! 😋💖`, 'yummy');
+
+        // Bite 1
+        kitchenTimers.push(setTimeout(() => {
+          SoundFX.munch(0);
+          renderFinishedDishSvg(1);
+          spawnEatParticles(0);
+        }, 420));
+
+        // Bite 2
+        kitchenTimers.push(setTimeout(() => {
+          SoundFX.munch(1);
+          renderFinishedDishSvg(2);
+          spawnEatParticles(1);
+        }, 1150));
+
+        // Bite 3 (plate clean!)
+        kitchenTimers.push(setTimeout(() => {
+          SoundFX.munch(2);
+          renderFinishedDishSvg(3);
+          spawnEatParticles(2);
+        }, 1880));
+
+        // Victory celebration & Gold Coins reward!
+        kitchenTimers.push(setTimeout(() => {
+          setKitchenPhaseUI('done');
+          dom.kitchenPetHost.classList.remove('pet-eating');
+          dom.kitchenPetHost.classList.add('pet-eat-happy');
+
+          state.kitchen.treatsCooked += 1;
+          state.coins += KITCHEN_REWARD_COINS;
+          saveState();
+          updateCoinsUI(true);
+          updateKitchenStatsUI();
+
+          SoundFX.celebrate();
+          const pRect = dom.kitchenPetHost.getBoundingClientRect();
+          FX.burstCelebration(pRect.left + pRect.width / 2, pRect.top + pRect.height * 0.4, false);
+          FX.flyCoins(pRect, dom.coinBank.getBoundingClientRect(), 8, (i) => SoundFX.coinClink(i), () => updateCoinsUI(true));
+
+          dom.kitchenServeEmoji.textContent = '🎉💖🪙';
+          dom.kitchenServeTitle.textContent = `Yummy! +${KITCHEN_REWARD_COINS} Gold Coins!`;
+          dom.kitchenServeDesc.textContent = `${petDef.name} ate every single crumb! Ready to cook another recipe?`;
+          setKitchenBubble(`${petDef.cheer} That <strong>${kitchenDishName}</strong> was magical! <strong>+${KITCHEN_REWARD_COINS} Coins!</strong> 💖`, 'yummy');
+          dom.btnKitchenAgain.classList.add('visible');
+        }, 2550));
+      }, 850));
+    }
+
+    function resetKitchenSession() {
+      cleanupKitchenTimersAndMic();
+      kitchenPickedIds = [];
+      kitchenIngredientIdx = 0;
+      kitchenWordStep = 0;
+      kitchenWordSolved = false;
+      dom.kitchenEatFx.innerHTML = '';
+      dom.kitchenPetHost.classList.remove('pet-eating', 'pet-eat-happy');
+      dom.kitchenBowlWrap.classList.remove('bowl-plop', 'bowl-mixing');
+
+      setKitchenPhaseUI('pick');
+      renderKitchenPetStage();
+      renderMixingBowlSvg(0);
+      renderIngredientGrid();
+      renderRecipeSlots();
+      updateKitchenStatsUI();
+
+      dom.btnKitchenStartCook.disabled = true;
+      dom.btnKitchenStartCook.textContent = '👩‍🍳 Pick 3 Ingredients to Start!';
+      const petDef = getKitchenPetDef();
+      setKitchenBubble(`Pick 3 yummy ingredients to cook a treat for <strong>${petDef.name}</strong>! 🧁✨`);
+    }
+
+    function openPetKitchen() {
+      SoundFX.unlock();
+      SoundFX.click();
+      openModal(dom.modalKitchen);
+      resetKitchenSession();
     }
 
     function showLevelTrophyModal(lvl) {
@@ -5798,6 +7819,108 @@
       }
     });
 
+    // Royal Pet Kitchen Modal & Controls
+    dom.btnOpenKitchen.addEventListener('click', openPetKitchen);
+
+    dom.btnCloseKitchen.addEventListener('click', () => {
+      SoundFX.click();
+      closeModal(dom.modalKitchen);
+    });
+
+    document.querySelectorAll('.kitchen-deck-btn').forEach((deckBtn) => {
+      deckBtn.addEventListener('click', () => {
+        SoundFX.click();
+        const nextDeck = deckBtn.dataset.deck;
+        if (state.kitchen.deck !== nextDeck) {
+          state.kitchen.deck = nextDeck;
+          const words = getSightWordsForDeck(nextDeck);
+          state.kitchen.pool = fisherYatesShuffle(words.map((_, i) => i));
+          saveState();
+          updateKitchenStatsUI();
+          if (kitchenPhase === 'cards') {
+            loadKitchenFlashcard();
+          }
+          showToast(`📚 Sight Word Deck: ${deckBtn.textContent.trim()}`);
+        }
+      });
+    });
+
+    dom.btnKitchenSwapPet.addEventListener('click', () => {
+      SoundFX.click();
+      const ownedPets = SHOP_CATALOG.pets.filter((p) => state.unlocked.includes(p.id));
+      if (ownedPets.length <= 1) return;
+      const curIdx = ownedPets.findIndex((p) => p.id === getKitchenPetDef().id);
+      const nextPet = ownedPets[(curIdx + 1) % ownedPets.length];
+      kitchenActivePetId = nextPet.id;
+      renderKitchenPetStage();
+      showToast(`🐾 Now cooking for ${nextPet.name}!`);
+    });
+
+    dom.btnKitchenStartCook.addEventListener('click', () => {
+      if (kitchenPickedIds.length !== 3) return;
+      SoundFX.unlock();
+      SoundFX.click();
+      kitchenIngredientIdx = 0;
+      kitchenWordStep = 0;
+      setKitchenPhaseUI('cards');
+      loadKitchenFlashcard();
+    });
+
+    const handleKitchenCardTap = () => {
+      SoundFX.unlock();
+      if (state.parentMode && !kitchenWordSolved && kitchenPhase === 'cards') {
+        completeKitchenFlashcard();
+      } else if (kitchenCurrentWord) {
+        SoundFX.click();
+        TTS.speakWord(kitchenCurrentWord, null);
+      }
+    };
+
+    dom.kitchenFlashcard.addEventListener('click', handleKitchenCardTap);
+    dom.kitchenFlashcard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleKitchenCardTap();
+      }
+    });
+
+    dom.btnKitchenHear.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      if (kitchenCurrentWord) TTS.speakWord(kitchenCurrentWord, null);
+    });
+
+    dom.btnKitchenMic.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      if (kitchenListening) {
+        stopKitchenListening(true);
+      } else {
+        startKitchenListening();
+      }
+    });
+
+    dom.btnKitchenPass.addEventListener('click', () => {
+      SoundFX.unlock();
+      completeKitchenFlashcard();
+    });
+
+    dom.btnKitchenSkipWord.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      if (kitchenPhase === 'cards' && !kitchenWordSolved) {
+        loadKitchenFlashcard();
+      }
+    });
+
+    dom.btnKitchenServe.addEventListener('click', serveKitchenDish);
+
+    dom.btnKitchenAgain.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      resetKitchenSession();
+    });
+
     // Royal Boutique Modal
     dom.btnOpenShop.addEventListener('click', () => {
       SoundFX.unlock();
@@ -5842,7 +7965,11 @@
     dom.btnMicRetry.addEventListener('click', () => {
       SoundFX.click();
       closeModal(dom.modalMicHelp);
-      startListening();
+      if (dom.modalKitchen.classList.contains('open')) {
+        startKitchenListening();
+      } else {
+        startListening();
+      }
     });
 
     dom.btnMicUseParent.addEventListener('click', () => {
@@ -5867,7 +7994,7 @@
     });
 
     // Tap backdrop outside modal card to close
-    [dom.modalShop, dom.modalLevels, dom.modalMicHelp, dom.modalTrophy].forEach((backdrop) => {
+    [dom.modalShop, dom.modalLevels, dom.modalMicHelp, dom.modalTrophy, dom.modalKitchen].forEach((backdrop) => {
       backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) {
           SoundFX.click();
