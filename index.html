@@ -1,0 +1,4838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Reading Quest" />
+  <title>Princess Sparkle's Reading Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', 'Chalkboard SE', 'Avenir Next Rounded', ui-rounded, -apple-system, sans-serif;
+      --font-reading: 'Quicksand', 'Fredoka', 'Avenir Next Rounded', ui-rounded, -apple-system, sans-serif;
+
+      --ink-deep: #3d2459;
+      --ink-soft: #6a4c87;
+      --ink-muted: #8c70a8;
+
+      --gold-1: #fff6c2;
+      --gold-2: #ffd86b;
+      --gold-3: #f5aa2a;
+      --gold-4: #c9770b;
+
+      --rose-1: #ffe8f3;
+      --rose-2: #ff9ec7;
+      --rose-3: #f45d9b;
+      --rose-4: #c83273;
+
+      --lavender-1: #f5ecff;
+      --lavender-2: #d6b8ff;
+      --lavender-3: #9b6ef3;
+
+      --mint-1: #e4fff2;
+      --mint-2: #5ee29b;
+      --mint-3: #1fa865;
+      --mint-4: #137846;
+
+      --amber-1: #fff3da;
+      --amber-2: #ffb94a;
+      --amber-3: #d97a08;
+
+      --glass-bg: rgba(255, 252, 255, 0.78);
+      --glass-strong: rgba(255, 252, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --shadow-soft: 0 12px 32px rgba(96, 56, 148, 0.14), 0 2px 6px rgba(96, 56, 148, 0.08);
+      --shadow-gold: 0 8px 24px rgba(245, 170, 42, 0.34);
+      --shadow-rose: 0 10px 28px rgba(244, 93, 155, 0.34);
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-display);
+      color: var(--ink-deep);
+      touch-action: manipulation;
+      background: linear-gradient(175deg, #c6e6ff 0%, #e6d7ff 38%, #ffdcf0 74%, #fff3d6 100%);
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+      padding: 0;
+      min-width: 48px;
+      min-height: 48px;
+      touch-action: manipulation;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* ======================================================================
+       ENCHANTED STORYBOOK BACKDROP
+       ====================================================================== */
+    .storybook-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sky-glow {
+      position: absolute;
+      top: -12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120vw;
+      height: 75vh;
+      background: radial-gradient(ellipse at 50% 35%, rgba(255, 250, 224, 0.85) 0%, rgba(255, 222, 245, 0.35) 45%, transparent 72%);
+    }
+
+    .backdrop-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cloud-drift-1 { animation: cloudDrift 46s ease-in-out infinite alternate; }
+    .cloud-drift-2 { animation: cloudDrift 58s ease-in-out infinite alternate-reverse; }
+    .twinkle-star { animation: starTwinkle 3.4s ease-in-out infinite; transform-origin: center; }
+    .twinkle-star.delay-1 { animation-delay: 0.9s; }
+    .twinkle-star.delay-2 { animation-delay: 1.8s; }
+    .twinkle-star.delay-3 { animation-delay: 2.5s; }
+
+    @keyframes cloudDrift {
+      from { transform: translateX(-18px); }
+      to { transform: translateX(26px); }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+
+    /* ======================================================================
+       MAIN APP SHELL
+       ====================================================================== */
+    #app {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      padding:
+        calc(10px + var(--safe-top))
+        calc(16px + var(--safe-right))
+        calc(12px + var(--safe-bottom))
+        calc(16px + var(--safe-left));
+      gap: 10px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* ======================================================================
+       TOP NAVIGATION BAR
+       ====================================================================== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      padding: 8px 14px;
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 2px solid var(--glass-border);
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-crown {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+      border: 2px solid #fff8dc;
+      box-shadow: 0 4px 12px rgba(245, 170, 42, 0.38);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(1rem, 2.1vw, 1.42rem);
+      font-weight: 700;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #7d33b8 0%, #e0468f 55%, #f0951f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.1;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    /* Level pill */
+    .level-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #f3e8ff, #e7d4ff);
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.18);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #5b2896;
+    }
+
+    .level-badge-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #a774ff, #7942e6);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    }
+
+    .level-progress-mini {
+      font-size: 0.78rem;
+      color: #7c4db8;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Gold Coin Counter */
+    .coin-bank {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 15px 6px 10px;
+      min-height: 48px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #fff9d8, #ffe58e);
+      border: 2px solid #fff;
+      box-shadow: 0 4px 14px rgba(245, 170, 42, 0.3);
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: #8c4f00;
+      position: relative;
+    }
+
+    .coin-bank.coin-bump {
+      animation: coinBump 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes coinBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    /* Royal Shop button */
+    .shop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #ff7eb8, #eb4690);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-rose);
+      position: relative;
+    }
+
+    .shop-btn .shop-dot {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffe052;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      display: none;
+      animation: pulseBadge 1.5s infinite;
+    }
+
+    .shop-btn.has-affordable .shop-dot {
+      display: block;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    /* Utility icon buttons (Parent mode & Mute) */
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 3px 8px rgba(96, 56, 148, 0.08);
+    }
+
+    .util-btn.active {
+      background: linear-gradient(145deg, #d7f9e9, #a2f0c8);
+      color: var(--mint-4);
+      border-color: #fff;
+      box-shadow: 0 4px 12px rgba(31, 168, 101, 0.25);
+    }
+
+    .util-btn.icon-only {
+      width: 48px;
+      padding: 0;
+    }
+
+    /* ======================================================================
+       MAIN STAGE LAYOUT (ADAPTIVE LANDSCAPE / PORTRAIT)
+       ====================================================================== */
+    .quest-layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(290px, 0.92fr) minmax(400px, 1.38fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* LEFT COLUMN: PRINCESS & PET STAGE */
+    .character-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 14px;
+      border-radius: 32px;
+      background: linear-gradient(175deg, rgba(255, 252, 255, 0.68) 0%, rgba(255, 236, 250, 0.56) 60%, rgba(235, 248, 224, 0.62) 100%);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 2.5px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .stage-meadow-glow {
+      position: absolute;
+      bottom: -30px;
+      left: -10%;
+      right: -10%;
+      height: 36%;
+      background: radial-gradient(ellipse at 50% 60%, rgba(182, 236, 178, 0.72) 0%, rgba(168, 226, 189, 0.28) 60%, transparent 80%);
+      border-radius: 50% 50% 0 0;
+      pointer-events: none;
+    }
+
+    /* Princess Speech Bubble */
+    .princess-bubble {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 390px;
+      padding: 11px 16px;
+      border-radius: 22px;
+      background: var(--glass-strong);
+      border: 2px solid #fff;
+      box-shadow: 0 8px 20px rgba(108, 63, 163, 0.12);
+      text-align: center;
+      font-size: clamp(0.94rem, 1.4vw, 1.08rem);
+      font-weight: 600;
+      color: var(--ink-deep);
+      line-height: 1.32;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .princess-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 44%;
+      width: 18px;
+      height: 18px;
+      background: inherit;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(45deg);
+      border-radius: 0 0 4px 0;
+    }
+
+    .princess-bubble.mood-encourage {
+      background: linear-gradient(145deg, #fff9ec, #ffefd0);
+      border-color: #ffd98a;
+      color: #824b00;
+    }
+
+    .princess-bubble.mood-celebrate {
+      background: linear-gradient(145deg, #ebfff5, #d2fbe5);
+      border-color: #8ceab6;
+      color: #136b40;
+    }
+
+    .princess-bubble.mood-listen {
+      background: linear-gradient(145deg, #f3ecff, #e7d8ff);
+      border-color: #cdb0ff;
+      color: #542294;
+    }
+
+    .bubble-highlight-word {
+      display: inline-block;
+      padding: 1px 9px;
+      margin: 0 2px;
+      border-radius: 10px;
+      background: #ffd47a;
+      color: #6b3b00;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Character Showcase */
+    .stage-characters {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 0 4px;
+    }
+
+    .princess-wrap {
+      position: relative;
+      height: 100%;
+      max-height: 360px;
+      aspect-ratio: 260 / 320;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      transform-origin: 50% 92%;
+      animation: princessBreathe 3.8s ease-in-out infinite;
+    }
+
+    .princess-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 10px 14px rgba(102, 54, 148, 0.15));
+    }
+
+    .princess-wrap.celebrating {
+      animation: princessCelebrate 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+    }
+
+    .princess-wrap.giggle {
+      animation: princessGiggle 0.55s ease;
+    }
+
+    @keyframes princessBreathe {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-4px) scaleY(1.012); }
+    }
+
+    @keyframes princessCelebrate {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      35% { transform: translateY(-22px) rotate(-4deg) scale(1.05); }
+      65% { transform: translateY(-16px) rotate(4deg) scale(1.04); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes princessGiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-5deg) scale(1.04); }
+      50% { transform: rotate(5deg) scale(1.04); }
+      75% { transform: rotate(-3deg) scale(1.02); }
+    }
+
+    /* Princess SVG animations */
+    .eye-blink-group {
+      transform-origin: 130px 105px;
+      animation: eyeBlink 5.2s infinite;
+    }
+
+    @keyframes eyeBlink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.08); }
+    }
+
+    .wing-left {
+      transform-origin: 122px 175px;
+      animation: wingFlutterL 2.8s ease-in-out infinite;
+    }
+
+    .wing-right {
+      transform-origin: 138px 175px;
+      animation: wingFlutterR 2.8s ease-in-out infinite;
+    }
+
+    @keyframes wingFlutterL {
+      0%, 100% { transform: rotate(0deg) scaleX(1); }
+      50% { transform: rotate(-6deg) scaleX(0.92); }
+    }
+
+    @keyframes wingFlutterR {
+      0%, 100% { transform: rotate(0deg) scaleX(1); }
+      50% { transform: rotate(6deg) scaleX(0.92); }
+    }
+
+    .wand-star-glow {
+      transform-origin: 224px 128px;
+      animation: wandSpin 4.5s ease-in-out infinite;
+    }
+
+    @keyframes wandSpin {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.12) rotate(12deg); }
+    }
+
+    .mouth-happy-open { display: none; }
+    .princess-wrap.celebrating .mouth-smile,
+    .princess-wrap.giggle .mouth-smile { display: none; }
+    .princess-wrap.celebrating .mouth-happy-open,
+    .princess-wrap.giggle .mouth-happy-open { display: block; }
+
+    /* Pet Companion Slot */
+    .pet-slot {
+      position: relative;
+      width: clamp(94px, 14vw, 146px);
+      aspect-ratio: 1 / 1;
+      margin-left: -18px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pet-slot.empty {
+      display: none;
+    }
+
+    .pet-svg-wrap {
+      width: 100%;
+      height: 100%;
+      display: none;
+      transform-origin: 50% 85%;
+    }
+
+    .pet-svg-wrap.active {
+      display: block;
+    }
+
+    .pet-bounce { animation: petBounce 2.6s ease-in-out infinite; }
+    .pet-float { animation: petFloat 3.1s ease-in-out infinite; }
+
+    .pet-slot.celebrating .pet-svg-wrap.active {
+      animation: petCelebrate 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+    }
+
+    @keyframes petBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      45% { transform: translateY(-9px) scale(0.97, 1.04); }
+      60% { transform: translateY(-7px) scale(0.98, 1.03); }
+    }
+
+    @keyframes petFloat {
+      0%, 100% { transform: translateY(-3px) rotate(-2deg); }
+      50% { transform: translateY(-15px) rotate(2.5deg); }
+    }
+
+    @keyframes petCelebrate {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-24px) scale(1.1); }
+    }
+
+    .tail-wag {
+      transform-origin: 108px 98px;
+      animation: tailWag 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes tailWag {
+      from { transform: rotate(-14deg); }
+      to { transform: rotate(16deg); }
+    }
+
+    .kitty-tail {
+      transform-origin: 106px 104px;
+      animation: kittyTail 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes kittyTail {
+      from { transform: rotate(-8deg); }
+      to { transform: rotate(12deg); }
+    }
+
+    .dragon-wing-l {
+      transform-origin: 62px 72px;
+      animation: dragonFlapL 0.7s ease-in-out infinite alternate;
+    }
+    .dragon-wing-r {
+      transform-origin: 96px 72px;
+      animation: dragonFlapR 0.7s ease-in-out infinite alternate;
+    }
+    @keyframes dragonFlapL {
+      from { transform: rotate(-12deg); }
+      to { transform: rotate(18deg); }
+    }
+    @keyframes dragonFlapR {
+      from { transform: rotate(12deg); }
+      to { transform: rotate(-18deg); }
+    }
+
+    .stage-footer-bar {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .outfit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .streak-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #fff6cf, #ffe08a);
+      border: 1.5px solid #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #8c4d00;
+      flex-shrink: 0;
+    }
+
+    /* ======================================================================
+       RIGHT COLUMN: READING QUEST WORKSPACE
+       ====================================================================== */
+    .quest-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    /* Level Progress Banner */
+    .quest-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 22px;
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--glass-border);
+      box-shadow: 0 6px 18px rgba(96, 56, 148, 0.08);
+      flex-shrink: 0;
+    }
+
+    .quest-progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .quest-progress-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(155, 110, 243, 0.16);
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(80, 44, 130, 0.12);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff7eb8, #ffb84d 55%, #5ce29c);
+      transition: width 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reward-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #fff8d6, #ffe384);
+      border: 2px solid #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #8c4f00;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(245, 170, 42, 0.22);
+    }
+
+    /* SENTENCE CARD */
+    .sentence-card {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 26px 18px;
+      border-radius: 34px;
+      background: var(--glass-strong);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 3px solid #ffffff;
+      box-shadow:
+        0 18px 42px rgba(96, 56, 148, 0.14),
+        inset 0 0 0 2px rgba(255, 224, 150, 0.45);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sentence-card.card-listening {
+      border-color: #c79cff;
+      box-shadow:
+        0 18px 44px rgba(155, 110, 243, 0.24),
+        inset 0 0 0 3px rgba(186, 146, 255, 0.55);
+    }
+
+    .sentence-card.card-complete {
+      border-color: #7eeab0;
+      box-shadow:
+        0 18px 46px rgba(31, 168, 101, 0.24),
+        inset 0 0 0 3px rgba(94, 226, 155, 0.55);
+    }
+
+    .sentence-card-header {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tap-hint-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .listen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #eef6ff, #d4e8ff);
+      border: 2px solid #fff;
+      color: #255ca8;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.18);
+    }
+
+    .listen-btn.speaking {
+      background: linear-gradient(145deg, #bfe0ff, #8fc5ff);
+      animation: softPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .sentence-words {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 12px;
+      padding: 46px 8px 26px;
+      width: 100%;
+      font-family: var(--font-reading);
+      font-weight: 700;
+      font-size: clamp(1.7rem, 3.6vw, 2.85rem);
+      line-height: 1.35;
+      color: var(--ink-deep);
+      text-align: center;
+    }
+
+    .sentence-words.len-long {
+      font-size: clamp(1.48rem, 2.95vw, 2.35rem);
+      gap: 8px 10px;
+    }
+
+    .word-token {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      min-height: 52px;
+      border-radius: 18px;
+      background: rgba(246, 240, 255, 0.7);
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.2s ease;
+    }
+
+    .word-token:hover {
+      background: rgba(235, 223, 255, 0.92);
+    }
+
+    .word-token:active {
+      transform: scale(0.94);
+    }
+
+    .word-token.speaking-now {
+      background: linear-gradient(145deg, #dff0ff, #bfe1ff);
+      border-color: #63a9ff;
+      color: #164991;
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 8px 18px rgba(59, 130, 246, 0.24);
+    }
+
+    .word-token.correct {
+      background: linear-gradient(145deg, #dcffec, #aef5ce);
+      border-color: #36c97a;
+      color: #0e6b3a;
+      box-shadow: 0 6px 16px rgba(31, 168, 101, 0.22);
+      animation: wordPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .word-token.missed {
+      background: linear-gradient(145deg, #fff5dc, #ffe0a3);
+      border-color: #f7a62d;
+      color: #8f4d00;
+      box-shadow: 0 6px 16px rgba(245, 162, 39, 0.22);
+      animation: wordNudge 0.45s ease;
+    }
+
+    @keyframes wordPop {
+      0% { transform: scale(0.88); }
+      55% { transform: scale(1.16) translateY(-4px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    @keyframes wordNudge {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      55% { transform: translateX(5px); }
+      80% { transform: translateX(-2px); }
+    }
+
+    /* Live transcript pill inside card footer */
+    .transcript-strip {
+      position: absolute;
+      bottom: 11px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 28px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .transcript-heard {
+      color: #6b38b5;
+      background: rgba(235, 224, 255, 0.72);
+      padding: 3px 12px;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ======================================================================
+       MICROPHONE & CONTROLS DOCK
+       ====================================================================== */
+    .controls-dock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: 30px;
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 2px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .mic-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 245px;
+      min-height: 70px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #ff79b8 0%, #f1428f 52%, #d82d7d 100%);
+      color: #fff;
+      font-size: clamp(1.12rem, 2vw, 1.32rem);
+      font-weight: 700;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 12px 26px rgba(241, 66, 143, 0.38),
+        inset 0 3px 8px rgba(255, 255, 255, 0.4);
+    }
+
+    .mic-btn.listening {
+      background: linear-gradient(145deg, #9f6bff 0%, #7c3aed 55%, #6126cf 100%);
+      box-shadow:
+        0 0 0 8px rgba(159, 107, 255, 0.24),
+        0 14px 30px rgba(124, 58, 237, 0.42);
+      animation: micPulseRing 1.35s ease-in-out infinite;
+    }
+
+    @keyframes micPulseRing {
+      0%, 100% {
+        box-shadow:
+          0 0 0 6px rgba(159, 107, 255, 0.26),
+          0 14px 30px rgba(124, 58, 237, 0.42);
+      }
+      50% {
+        box-shadow:
+          0 0 0 15px rgba(159, 107, 255, 0.1),
+          0 14px 34px rgba(124, 58, 237, 0.5);
+      }
+    }
+
+    .mic-waves {
+      display: none;
+      align-items: center;
+      gap: 3px;
+      height: 22px;
+    }
+
+    .mic-btn.listening .mic-waves {
+      display: inline-flex;
+    }
+
+    .mic-waves span {
+      display: block;
+      width: 4px;
+      height: 8px;
+      border-radius: 4px;
+      background: #fff;
+      animation: waveBar 0.7s ease-in-out infinite;
+    }
+
+    .mic-waves span:nth-child(2) { animation-delay: 0.14s; }
+    .mic-waves span:nth-child(3) { animation-delay: 0.28s; }
+    .mic-waves span:nth-child(4) { animation-delay: 0.42s; }
+
+    @keyframes waveBar {
+      0%, 100% { height: 7px; }
+      50% { height: 22px; }
+    }
+
+    /* Next Quest CTA (appears when sentence complete) */
+    .next-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 245px;
+      min-height: 70px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #4ae292 0%, #1eb969 60%, #139451 100%);
+      color: #fff;
+      font-size: clamp(1.15rem, 2vw, 1.35rem);
+      font-weight: 700;
+      border: 3px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 12px 26px rgba(30, 185, 105, 0.36);
+      animation: nextBounce 1.4s ease-in-out infinite;
+    }
+
+    .next-btn.visible {
+      display: inline-flex;
+    }
+
+    @keyframes nextBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* Secondary dock actions */
+    .dock-side-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 54px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #fff;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(96, 56, 148, 0.1);
+    }
+
+    .parent-pass-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 58px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #e2fff0, #b3f5d2);
+      border: 2px solid #fff;
+      color: var(--mint-4);
+      font-size: 0.96rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(31, 168, 101, 0.22);
+    }
+
+    .parent-pass-btn.visible {
+      display: inline-flex;
+    }
+
+    /* ======================================================================
+       MODALS (ROYAL BOUTIQUE, LEVEL SELECTOR, MIC PERMISSION, LEVEL TROPHY)
+       ====================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        calc(14px + var(--safe-top))
+        calc(14px + var(--safe-right))
+        calc(14px + var(--safe-bottom))
+        calc(14px + var(--safe-left));
+      background: rgba(54, 29, 89, 0.44);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 900px;
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 34px;
+      background: linear-gradient(170deg, #fffdff 0%, #fff4fb 55%, #f5f0ff 100%);
+      border: 3px solid #fff;
+      box-shadow: 0 28px 70px rgba(56, 28, 99, 0.34);
+      overflow: hidden;
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-card.compact {
+      max-width: 580px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      background: linear-gradient(90deg, rgba(255, 229, 244, 0.8), rgba(237, 226, 255, 0.8), rgba(255, 245, 214, 0.8));
+      border-bottom: 2px solid rgba(255, 255, 255, 0.9);
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: clamp(1.22rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      color: var(--ink-deep);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-close-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ink-soft);
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(96, 56, 148, 0.14);
+    }
+
+    .modal-body {
+      padding: 18px 22px 22px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Royal Boutique Tabs & Layout */
+    .boutique-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .boutique-preview-box {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 12px 12px;
+      border-radius: 26px;
+      background: linear-gradient(175deg, #fff5fc, #efe8ff 65%, #e9fae8 100%);
+      border: 2px solid #fff;
+      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.7), 0 8px 20px rgba(96, 56, 148, 0.1);
+    }
+
+    .boutique-preview-stage {
+      width: 100%;
+      height: 230px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .boutique-preview-stage svg.preview-princess {
+      height: 220px;
+      width: auto;
+    }
+
+    .boutique-preview-stage .preview-pet {
+      width: 82px;
+      height: 82px;
+      margin-left: -16px;
+      margin-bottom: 6px;
+    }
+
+    .boutique-preview-caption {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .boutique-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .boutique-tab {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 2px solid rgba(214, 184, 255, 0.45);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .boutique-tab.active {
+      background: linear-gradient(145deg, #ff85be, #ec4899);
+      color: #fff;
+      border-color: #fff;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.3);
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .shop-item-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 12px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2.5px solid rgba(226, 208, 255, 0.7);
+      box-shadow: 0 8px 18px rgba(96, 56, 148, 0.08);
+      text-align: center;
+      position: relative;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .shop-item-card.equipped {
+      border-color: #4ad88d;
+      background: linear-gradient(175deg, #ffffff, #ecfff5);
+      box-shadow: 0 8px 22px rgba(31, 168, 101, 0.18);
+    }
+
+    .shop-item-art {
+      width: 92px;
+      height: 92px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 45%, #fff9ff, #f3e8ff);
+      padding: 6px;
+    }
+
+    .shop-item-art svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .shop-item-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+      line-height: 1.15;
+    }
+
+    .shop-item-desc {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .shop-action-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .shop-action-btn.buy {
+      background: linear-gradient(145deg, #ffe066, #f5a623);
+      color: #6b3800;
+      box-shadow: 0 5px 14px rgba(245, 166, 35, 0.34);
+    }
+
+    .shop-action-btn.buy.locked {
+      background: #eee7f7;
+      color: #8b76a3;
+      box-shadow: none;
+    }
+
+    .shop-action-btn.wear {
+      background: linear-gradient(145deg, #b080ff, #8448f0);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(132, 72, 240, 0.3);
+    }
+
+    .shop-action-btn.wearing {
+      background: linear-gradient(145deg, #58df97, #23b267);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(35, 178, 103, 0.28);
+    }
+
+    .shop-badge-pill {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #e7fff2;
+      color: #137a47;
+      border: 1px solid #96ebbd;
+    }
+
+    /* Level Selector Cards */
+    .level-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .level-select-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2.5px solid rgba(214, 184, 255, 0.55);
+      text-align: left;
+      box-shadow: 0 6px 16px rgba(96, 56, 148, 0.08);
+    }
+
+    .level-select-card.active {
+      border-color: #ec4899;
+      background: linear-gradient(145deg, #fff9fc, #ffebf6);
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.18);
+    }
+
+    .level-icon-orb {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 6px 14px rgba(96, 56, 148, 0.14);
+    }
+
+    .level-orb-1 { background: linear-gradient(145deg, #ffe2f0, #ffa6d0); }
+    .level-orb-2 { background: linear-gradient(145deg, #dff5ff, #8cd4ff); }
+    .level-orb-3 { background: linear-gradient(145deg, #f0e3ff, #bc8cff); }
+
+    .level-card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .level-card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink-deep);
+      margin-bottom: 2px;
+    }
+
+    .level-card-desc {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
+
+    .level-card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .level-coin-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff5cc;
+      color: #8c4f00;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .level-done-count {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    /* Mic Permission Guide Modal */
+    .permission-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 18px;
+      text-align: left;
+    }
+
+    .permission-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(214, 184, 255, 0.45);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-deep);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff85be, #ec4899);
+      color: #fff;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary-pill {
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #ff7eb8, #eb4690);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: var(--shadow-rose);
+    }
+
+    .btn-secondary-pill {
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #e5fff2, #baf7d8);
+      color: var(--mint-4);
+      font-weight: 700;
+      font-size: 1rem;
+      border: 2px solid #fff;
+    }
+
+    /* ======================================================================
+       PARTICLE & FLYING COIN FX LAYER
+       ====================================================================== */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Toast Notification */
+    .sparkle-toast {
+      position: fixed;
+      top: calc(74px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 55;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #fffdf0, #ffe799);
+      border: 2px solid #fff;
+      box-shadow: 0 12px 28px rgba(130, 74, 0, 0.22);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #7a4200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+    }
+
+    .sparkle-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ======================================================================
+       RESPONSIVE LAYOUT: IPAD PORTRAIT & COMPACT SCREENS
+       ====================================================================== */
+    @media (orientation: portrait), (max-width: 860px) {
+      .quest-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(215px, 0.92fr) minmax(280px, 1.22fr);
+        gap: 12px;
+      }
+
+      .character-panel {
+        padding: 10px 14px 10px;
+      }
+
+      .princess-wrap {
+        max-height: 235px;
+      }
+
+      .pet-slot {
+        width: clamp(82px, 15vw, 118px);
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .boutique-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .boutique-preview-box {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        gap: 14px;
+        padding: 10px 14px;
+      }
+
+      .boutique-preview-stage {
+        width: 170px;
+        height: 150px;
+      }
+
+      .boutique-preview-stage svg.preview-princess {
+        height: 146px;
+      }
+
+      .boutique-preview-stage .preview-pet {
+        width: 62px;
+        height: 62px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #app {
+        padding:
+          calc(6px + var(--safe-top))
+          calc(10px + var(--safe-right))
+          calc(8px + var(--safe-bottom))
+          calc(10px + var(--safe-left));
+        gap: 8px;
+      }
+
+      .top-bar {
+        padding: 6px 10px;
+        border-radius: 20px;
+      }
+
+      .brand-title-wrap {
+        display: none;
+      }
+
+      .level-progress-mini {
+        display: none;
+      }
+
+      .util-btn .util-label {
+        display: none;
+      }
+
+      .shop-btn .shop-label {
+        display: none;
+      }
+
+      .sentence-card {
+        padding: 16px 14px 14px;
+        border-radius: 26px;
+      }
+
+      .mic-btn, .next-btn {
+        min-width: 200px;
+        min-height: 62px;
+        padding: 10px 22px;
+      }
+
+      .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    /* Compact Landscape (e.g., iPad Mini landscape or short viewport) */
+    @media (orientation: landscape) and (max-height: 700px) {
+      #app { gap: 8px; }
+      .top-bar { padding: 6px 12px; }
+      .quest-meta-bar { padding: 7px 14px; }
+      .controls-dock { padding: 8px 14px; }
+      .mic-btn, .next-btn { min-height: 58px; }
+      .princess-wrap { max-height: 270px; }
+      .sentence-words { padding: 40px 6px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Enchanted Storybook Backdrop -->
+  <div class="storybook-backdrop" aria-hidden="true">
+    <div class="sky-glow"></div>
+    <svg class="backdrop-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="bgCastle" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f7dcff" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#d9c6ff" stop-opacity="0.4" />
+        </linearGradient>
+        <linearGradient id="bgHillBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c9f0d4" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#a2e0be" stop-opacity="0.55" />
+        </linearGradient>
+        <linearGradient id="bgHillFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b8ecc4" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#8ed8ab" stop-opacity="0.78" />
+        </linearGradient>
+        <linearGradient id="rainbowGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ff9ec7" stop-opacity="0.22" />
+          <stop offset="25%" stop-color="#ffe184" stop-opacity="0.22" />
+          <stop offset="50%" stop-color="#9ef0c3" stop-opacity="0.22" />
+          <stop offset="75%" stop-color="#99d6ff" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#cfa8ff" stop-opacity="0.22" />
+        </linearGradient>
+      </defs>
+
+      <!-- Soft Rainbow Arc -->
+      <path d="M120 690 A620 520 0 0 1 1320 690" fill="none" stroke="url(#rainbowGrad)" stroke-width="58" stroke-linecap="round" />
+
+      <!-- Soft Floating Clouds -->
+      <g class="cloud-drift-1" fill="#ffffff" opacity="0.74">
+        <ellipse cx="185" cy="140" rx="76" ry="30" />
+        <ellipse cx="235" cy="128" rx="54" ry="34" />
+        <ellipse cx="145" cy="144" rx="44" ry="24" />
+
+        <ellipse cx="1170" cy="168" rx="86" ry="32" />
+        <ellipse cx="1225" cy="152" rx="58" ry="36" />
+        <ellipse cx="1118" cy="172" rx="46" ry="24" />
+      </g>
+      <g class="cloud-drift-2" fill="#ffffff" opacity="0.58">
+        <ellipse cx="670" cy="112" rx="68" ry="24" />
+        <ellipse cx="712" cy="100" rx="48" ry="28" />
+        <ellipse cx="628" cy="116" rx="38" ry="20" />
+      </g>
+
+      <!-- Twinkling Sky Stars -->
+      <g fill="#fff8cb">
+        <path class="twinkle-star" d="M295 85 L299 95 L309 99 L299 103 L295 113 L291 103 L281 99 L291 95 Z" />
+        <path class="twinkle-star delay-1" d="M980 90 L983 98 L991 101 L983 104 L980 112 L977 104 L969 101 L977 98 Z" />
+        <path class="twinkle-star delay-2" d="M510 175 L513 182 L520 185 L513 188 L510 195 L507 188 L500 185 L507 182 Z" />
+        <path class="twinkle-star delay-3" d="M1320 245 L1323 252 L1330 255 L1323 258 L1320 265 L1317 258 L1310 255 L1317 252 Z" />
+      </g>
+
+      <!-- Distant Storybook Castle Silhouette -->
+      <g fill="url(#bgCastle)" opacity="0.88">
+        <rect x="645" y="455" width="150" height="190" rx="6" />
+        <rect x="615" y="495" width="44" height="150" rx="4" />
+        <rect x="781" y="495" width="44" height="150" rx="4" />
+        <rect x="698" y="388" width="44" height="140" rx="4" />
+        <!-- Castle spires -->
+        <polygon points="611,496 637,432 663,496" fill="#f6b5e0" opacity="0.65" />
+        <polygon points="777,496 803,432 829,496" fill="#f6b5e0" opacity="0.65" />
+        <polygon points="692,390 720,310 748,390" fill="#efb0e6" opacity="0.72" />
+        <!-- Tiny flags -->
+        <path d="M720 310 L720 288 L738 294 L720 300" fill="#ffd86b" opacity="0.8" />
+        <path d="M637 432 L637 416 L650 421 L637 426" fill="#ffd86b" opacity="0.7" />
+        <path d="M803 432 L803 416 L816 421 L803 426" fill="#ffd86b" opacity="0.7" />
+        <!-- Castle arched gate -->
+        <path d="M702 645 L702 588 A18 18 0 0 1 738 588 L738 645 Z" fill="#ffffff" opacity="0.45" />
+      </g>
+
+      <!-- Rolling Enchanted Hills -->
+      <path d="M-40 720 Q340 595 740 690 T1480 665 L1480 920 L-40 920 Z" fill="url(#bgHillBack)" />
+      <path d="M-40 770 Q420 675 880 760 T1480 735 L1480 920 L-40 920 Z" fill="url(#bgHillFront)" />
+    </svg>
+  </div>
+
+  <!-- Shared SVG Gradient Defs (always rendered outside display:none so clones & shop thumbnails resolve url(#...) on iPad Safari) -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Princess Skin & Blush -->
+      <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffe5d2" />
+        <stop offset="100%" stop-color="#f7c8ae" />
+      </linearGradient>
+      <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff85a8" stop-opacity="0.58" />
+        <stop offset="100%" stop-color="#ff85a8" stop-opacity="0" />
+      </radialGradient>
+
+      <!-- Princess Hair -->
+      <linearGradient id="hairMain" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#b86b35" />
+        <stop offset="45%" stop-color="#8c4720" />
+        <stop offset="100%" stop-color="#612d13" />
+      </linearGradient>
+      <linearGradient id="hairHighlight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e59c5c" stop-opacity="0.85" />
+        <stop offset="100%" stop-color="#b86b35" stop-opacity="0.1" />
+      </linearGradient>
+
+      <!-- Princess Eyes -->
+      <radialGradient id="eyeIris" cx="45%" cy="38%" r="60%">
+        <stop offset="0%" stop-color="#75aaff" />
+        <stop offset="55%" stop-color="#485cd4" />
+        <stop offset="100%" stop-color="#27246e" />
+      </radialGradient>
+
+      <!-- Metallic Gold -->
+      <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff6b8" />
+        <stop offset="45%" stop-color="#ffd24c" />
+        <stop offset="100%" stop-color="#d6840a" />
+      </linearGradient>
+
+      <!-- Dress 1: Pink Ballgown -->
+      <linearGradient id="pinkDressSkirt" x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#ff9fd0" />
+        <stop offset="50%" stop-color="#f55ca4" />
+        <stop offset="100%" stop-color="#c9327c" />
+      </linearGradient>
+      <linearGradient id="pinkDressBodice" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffb8dc" />
+        <stop offset="100%" stop-color="#e84b95" />
+      </linearGradient>
+
+      <!-- Dress 2: Starry Blue Gown -->
+      <linearGradient id="blueDressSkirt" x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#5d9dff" />
+        <stop offset="48%" stop-color="#3456cc" />
+        <stop offset="100%" stop-color="#1e246e" />
+      </linearGradient>
+      <linearGradient id="blueDressOverlay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b8e4ff" stop-opacity="0.58" />
+        <stop offset="100%" stop-color="#7c93ff" stop-opacity="0.16" />
+      </linearGradient>
+
+      <!-- Dress 3: Emerald Forest Dress -->
+      <linearGradient id="emeraldSkirt" x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#6de3a0" />
+        <stop offset="50%" stop-color="#1ea866" />
+        <stop offset="100%" stop-color="#0f6440" />
+      </linearGradient>
+      <linearGradient id="emeraldPetal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b4ffd1" />
+        <stop offset="100%" stop-color="#37c77f" />
+      </linearGradient>
+
+      <!-- Dress 4: Rainbow Fairy Dress -->
+      <linearGradient id="rainbowBodice" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ff99cc" />
+        <stop offset="50%" stop-color="#ffe680" />
+        <stop offset="100%" stop-color="#99e6ff" />
+      </linearGradient>
+      <linearGradient id="rainbowSkirt" x1="0" y1="0" x2="1" y2="0.4">
+        <stop offset="0%" stop-color="#ff85b3" />
+        <stop offset="25%" stop-color="#ffd966" />
+        <stop offset="50%" stop-color="#7ef0b5" />
+        <stop offset="75%" stop-color="#7ccdff" />
+        <stop offset="100%" stop-color="#c996ff" />
+      </linearGradient>
+
+      <!-- Butterfly Wings -->
+      <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ff9fd8" stop-opacity="0.84" />
+        <stop offset="50%" stop-color="#c9a6ff" stop-opacity="0.78" />
+        <stop offset="100%" stop-color="#8de6ff" stop-opacity="0.84" />
+      </linearGradient>
+
+      <!-- Pet 1: Loyal Puppy -->
+      <linearGradient id="pupFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f7c886" />
+        <stop offset="100%" stop-color="#dc974d" />
+      </linearGradient>
+      <linearGradient id="pupEar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#bd7230" />
+        <stop offset="100%" stop-color="#8c4e1b" />
+      </linearGradient>
+
+      <!-- Pet 2: Fluffy Kitten -->
+      <linearGradient id="kitFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff8f0" />
+        <stop offset="100%" stop-color="#f7dac4" />
+      </linearGradient>
+
+      <!-- Pet 3: Baby Dragon -->
+      <linearGradient id="dragBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#6ef0cb" />
+        <stop offset="100%" stop-color="#22b59b" />
+      </linearGradient>
+      <linearGradient id="dragWing" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e3b8ff" />
+        <stop offset="100%" stop-color="#9e72f2" />
+      </linearGradient>
+
+      <!-- Pet 4: Cloud Unicorn -->
+      <linearGradient id="uniMane" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ff8ec7" />
+        <stop offset="35%" stop-color="#ffe073" />
+        <stop offset="70%" stop-color="#87f0c5" />
+        <stop offset="100%" stop-color="#b496ff" />
+      </linearGradient>
+      <linearGradient id="uniHorn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff8c4" />
+        <stop offset="55%" stop-color="#ffd24c" />
+        <stop offset="100%" stop-color="#e39214" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Particle & Flying Coin FX Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sparkle Toast -->
+  <div id="sparkle-toast" class="sparkle-toast" role="status" aria-live="polite"></div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="app">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-crown" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 36 36">
+            <path d="M5 26 L3 12 L11 18 L18 7 L25 18 L33 12 L31 26 Z" fill="#fff7cc" stroke="#c9770b" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="18" cy="18" r="2.6" fill="#f45d9b" />
+            <circle cx="10.5" cy="21" r="1.9" fill="#845ef7" />
+            <circle cx="25.5" cy="21" r="1.9" fill="#845ef7" />
+          </svg>
+        </div>
+        <div class="brand-title-wrap">
+          <div class="brand-title">Princess Sparkle's Reading Quest</div>
+          <div class="brand-sub">Read aloud to earn Gold Coins &amp; unlock royal magic!</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-level-picker" class="level-pill-btn" type="button" aria-label="Choose reading level">
+          <span class="level-badge-dot" id="top-level-num">1</span>
+          <span id="top-level-name">Kindergarten</span>
+          <span class="level-progress-mini" id="top-level-progress">0/100</span>
+        </button>
+
+        <div id="coin-bank" class="coin-bank" aria-label="Gold Coins">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <radialGradient id="coinShine" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#fff8c4" />
+                <stop offset="55%" stop-color="#ffd447" />
+                <stop offset="100%" stop-color="#e0890c" />
+              </radialGradient>
+            </defs>
+            <circle cx="16" cy="16" r="14" fill="url(#coinShine)" stroke="#b86900" stroke-width="2" />
+            <circle cx="16" cy="16" r="10" fill="none" stroke="#fff2a6" stroke-width="1.5" stroke-dasharray="3 2" />
+            <path d="M16 9.5 L17.9 13.7 L22.5 14.2 L19 17.3 L19.9 21.8 L16 19.5 L12.1 21.8 L13 17.3 L9.5 14.2 L14.1 13.7 Z" fill="#fff7cc" />
+          </svg>
+          <span id="coin-count">0</span>
+        </div>
+
+        <button id="btn-open-shop" class="shop-btn" type="button" aria-label="Open Royal Shop">
+          <span aria-hidden="true">👗</span>
+          <span class="shop-label">Royal Shop</span>
+          <span class="shop-dot" aria-hidden="true"></span>
+        </button>
+
+        <button id="btn-parent-toggle" class="util-btn" type="button" aria-pressed="false" title="Parent Tap-to-Pass Mode">
+          <span aria-hidden="true">🛡️</span>
+          <span class="util-label">Parent</span>
+        </button>
+
+        <button id="btn-sound-toggle" class="util-btn icon-only" type="button" aria-pressed="true" aria-label="Toggle sound effects" title="Sound Effects">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Quest Split Layout -->
+    <main class="quest-layout">
+      <!-- LEFT: Enchanted Princess & Pet Stage -->
+      <section class="character-panel" aria-label="Princess Sparkle and her royal companion">
+        <div class="stage-meadow-glow" aria-hidden="true"></div>
+
+        <div id="princess-bubble" class="princess-bubble" role="status" aria-live="polite">
+          Tap the pink microphone and read the sentence aloud! ✨
+        </div>
+
+        <div class="stage-characters">
+          <!-- PRINCESS SPARKLE (CUSTOMIZABLE LAYERED SVG) -->
+          <div id="princess-stage-wrap" class="princess-wrap" role="button" tabindex="0" aria-label="Tap Princess Sparkle to say hello">
+            <svg id="princess-svg" viewBox="0 0 260 320" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ground Shadow -->
+              <ellipse cx="130" cy="306" rx="74" ry="11" fill="#7c56a8" opacity="0.18" />
+
+              <!-- ACCESSORY: BUTTERFLY WINGS (Behind Princess) -->
+              <g id="acc-butterfly-wings" style="display: none;">
+                <g class="wing-left">
+                  <path d="M122 174 C92 126, 26 106, 20 148 C15 182, 60 202, 114 192 Z" fill="url(#wingGrad)" stroke="#ffffff" stroke-width="2.6" />
+                  <path d="M118 188 C80 194, 34 218, 44 246 C54 270, 96 248, 120 208 Z" fill="url(#wingGrad)" stroke="#ffffff" stroke-width="2.4" />
+                  <ellipse cx="56" cy="154" rx="16" ry="11" fill="#fff8d6" opacity="0.55" transform="rotate(-18 56 154)" />
+                  <circle cx="74" cy="226" r="9" fill="#ffe6f5" opacity="0.6" />
+                  <path d="M114 180 Q74 162 36 154 M110 194 Q78 216 58 236" stroke="#fff7cc" stroke-width="1.6" fill="none" opacity="0.85" />
+                </g>
+                <g class="wing-right">
+                  <path d="M138 174 C168 126, 234 106, 240 148 C245 182, 200 202, 146 192 Z" fill="url(#wingGrad)" stroke="#ffffff" stroke-width="2.6" />
+                  <path d="M142 188 C180 194, 226 218, 216 246 C206 270, 164 248, 140 208 Z" fill="url(#wingGrad)" stroke="#ffffff" stroke-width="2.4" />
+                  <ellipse cx="204" cy="154" rx="16" ry="11" fill="#fff8d6" opacity="0.55" transform="rotate(18 204 154)" />
+                  <circle cx="186" cy="226" r="9" fill="#ffe6f5" opacity="0.6" />
+                  <path d="M146 180 Q186 162 224 154 M150 194 Q182 216 202 236" stroke="#fff7cc" stroke-width="1.6" fill="none" opacity="0.85" />
+                </g>
+              </g>
+
+              <!-- BACK HAIR (Flowing Storybook Locks) -->
+              <g id="princess-hair-back">
+                <path d="M84 82 C62 110, 56 166, 70 208 C80 226, 102 222, 108 198 L152 198 C158 222, 180 226, 190 208 C204 166, 198 110, 176 82 C164 56, 96 56, 84 82 Z" fill="url(#hairMain)" />
+                <path d="M78 134 C68 164, 72 192, 84 208 C88 190, 90 164, 96 140 Z" fill="url(#hairHighlight)" opacity="0.6" />
+                <path d="M182 134 C192 164, 188 192, 176 208 C172 190, 170 164, 164 140 Z" fill="url(#hairHighlight)" opacity="0.6" />
+              </g>
+
+              <!-- NECK & ARMS -->
+              <g id="princess-body">
+                <rect x="119" y="132" width="22" height="26" rx="10" fill="url(#skinGrad)" />
+                <!-- Left Arm (Gracefully resting toward skirt) -->
+                <path d="M104 164 C84 180, 76 202, 84 216 C89 224, 99 221, 101 212 C102 198, 108 184, 114 176 Z" fill="url(#skinGrad)" />
+                <circle cx="91" cy="216" r="8.5" fill="url(#skinGrad)" />
+                <!-- Right Arm (Raised slightly, ready to hold Sparkle Wand!) -->
+                <path d="M156 164 C178 174, 194 178, 206 166 C212 160, 206 150, 198 153 C188 158, 174 156, 158 152 Z" fill="url(#skinGrad)" />
+                <circle cx="204" cy="158" r="8.5" fill="url(#skinGrad)" />
+              </g>
+
+              <!-- =======================================================
+                   DRESS 1: PINK BALLGOWN (Starter / Free)
+                   ======================================================= -->
+              <g id="dress-pink-ballgown">
+                <!-- Puffed Sleeves -->
+                <ellipse cx="99" cy="166" rx="15" ry="14" fill="#ffb8dc" stroke="#e84b95" stroke-width="1.5" />
+                <ellipse cx="161" cy="166" rx="15" ry="14" fill="#ffb8dc" stroke="#e84b95" stroke-width="1.5" />
+                <!-- Scalloped white petticoat peeking underneath -->
+                <path d="M62 296 Q76 308 90 298 Q104 309 118 299 Q130 310 142 299 Q156 309 170 298 Q184 308 198 296 L188 282 L72 282 Z" fill="#fff7fc" />
+                <!-- Main Ballgown Skirt -->
+                <path d="M106 196 L154 196 C174 226, 198 264, 202 296 C176 304, 84 304, 58 296 C62 264, 86 226, 106 196 Z" fill="url(#pinkDressSkirt)" />
+                <!-- Soft Satin Folds -->
+                <path d="M116 202 C108 238, 96 270, 88 298" stroke="#ffc6e3" stroke-width="4" stroke-linecap="round" opacity="0.4" fill="none" />
+                <path d="M144 202 C152 238, 164 270, 172 298" stroke="#ffc6e3" stroke-width="4" stroke-linecap="round" opacity="0.4" fill="none" />
+                <!-- Decorative Scalloped Peplum Overskirt -->
+                <path d="M106 196 L154 196 C166 214, 174 232, 176 244 C162 252, 146 244, 130 254 C114 244, 98 252, 84 244 C86 232, 94 214, 106 196 Z" fill="#ffb8dc" opacity="0.88" />
+                <!-- Bodice -->
+                <path d="M104 156 Q117 166 130 158 Q143 166 156 156 L154 198 L106 198 Z" fill="url(#pinkDressBodice)" />
+                <!-- Gold Trim & Waist Ribbon -->
+                <path d="M104 157 Q117 167 130 159 Q143 167 156 157" fill="none" stroke="url(#goldMetal)" stroke-width="3" stroke-linecap="round" />
+                <rect x="105" y="191" width="50" height="9" rx="4.5" fill="url(#goldMetal)" />
+                <!-- Heart Gem & Rose Accents -->
+                <path d="M130 176 C126 170, 119 174, 123 180 L130 186 L137 180 C141 174, 134 170, 130 176 Z" fill="#fff5cc" stroke="#d6840a" stroke-width="1.2" />
+                <circle cx="96" cy="276" r="4" fill="#ffe6f4" opacity="0.7" />
+                <circle cx="130" cy="282" r="4.5" fill="#ffe6f4" opacity="0.7" />
+                <circle cx="164" cy="276" r="4" fill="#ffe6f4" opacity="0.7" />
+              </g>
+
+              <!-- =======================================================
+                   DRESS 2: STARRY BLUE GOWN
+                   ======================================================= -->
+              <g id="dress-starry-blue" style="display: none;">
+                <!-- Sheer Stardust Sleeves -->
+                <ellipse cx="99" cy="166" rx="15" ry="13" fill="#9cd3ff" opacity="0.88" stroke="#fff" stroke-width="1.5" />
+                <ellipse cx="161" cy="166" rx="15" ry="13" fill="#9cd3ff" opacity="0.88" stroke="#fff" stroke-width="1.5" />
+                <!-- Midnight Tulle Underskirt -->
+                <path d="M106 196 L154 196 C178 228, 200 264, 204 297 C174 307, 86 307, 56 297 C60 264, 82 228, 106 196 Z" fill="url(#blueDressSkirt)" />
+                <!-- Translucent Celestial Drape -->
+                <path d="M106 196 L154 196 C168 232, 184 268, 186 299 C150 288, 110 288, 74 299 C76 268, 92 232, 106 196 Z" fill="url(#blueDressOverlay)" />
+                <!-- Bodice -->
+                <path d="M104 156 Q130 168 156 156 L154 198 L106 198 Z" fill="#3a60d6" />
+                <path d="M104 157 Q130 169 156 157" fill="none" stroke="#dbeeff" stroke-width="3.2" stroke-linecap="round" />
+                <!-- Silver-Gold Sash & Crescent Brooch -->
+                <rect x="105" y="191" width="50" height="9" rx="4.5" fill="url(#goldMetal)" />
+                <path d="M132 169 A7 7 0 1 0 132 183 A5.2 5.2 0 1 1 132 169 Z" fill="#fff6b8" />
+                <!-- Golden Stars across the gown -->
+                <g fill="#fff5b8">
+                  <path d="M98 238 L100 243 L105 245 L100 247 L98 252 L96 247 L91 245 L96 243 Z" />
+                  <path d="M158 240 L160 245 L165 247 L160 249 L158 254 L156 249 L151 247 L156 245 Z" />
+                  <path d="M130 258 L133 265 L140 268 L133 271 L130 278 L127 271 L120 268 L127 265 Z" />
+                  <circle cx="84" cy="276" r="2.6" />
+                  <circle cx="114" cy="285" r="2.2" />
+                  <circle cx="148" cy="284" r="2.5" />
+                  <circle cx="176" cy="272" r="2.6" />
+                  <circle cx="126" cy="224" r="2" />
+                </g>
+              </g>
+
+              <!-- =======================================================
+                   DRESS 3: EMERALD FOREST DRESS
+                   ======================================================= -->
+              <g id="dress-emerald-forest" style="display: none;">
+                <!-- Leaf Petal Sleeves -->
+                <path d="M108 156 C90 154, 82 168, 92 178 C100 176, 108 168, 110 162 Z" fill="url(#emeraldPetal)" />
+                <path d="M152 156 C170 154, 178 168, 168 178 C160 176, 152 168, 150 162 Z" fill="url(#emeraldPetal)" />
+                <!-- Main Forest Skirt -->
+                <path d="M106 196 L154 196 C174 228, 196 266, 200 296 C172 306, 88 306, 60 296 C64 266, 86 228, 106 196 Z" fill="url(#emeraldSkirt)" />
+                <!-- Layered Woodland Leaf Petals at Waist -->
+                <path d="M106 196 C92 214, 80 236, 90 248 C104 242, 112 224, 118 202 Z" fill="url(#emeraldPetal)" opacity="0.92" />
+                <path d="M154 196 C168 214, 180 236, 170 248 C156 242, 148 224, 142 202 Z" fill="url(#emeraldPetal)" opacity="0.92" />
+                <path d="M118 198 C116 224, 122 246, 130 256 C138 246, 144 224, 142 198 Z" fill="#92f5b8" opacity="0.9" />
+                <!-- Bodice -->
+                <path d="M104 156 Q130 166 156 156 L154 198 L106 198 Z" fill="#189157" />
+                <!-- Gold Vine Trim -->
+                <path d="M108 166 Q120 180 130 174 Q140 180 152 166" fill="none" stroke="url(#goldMetal)" stroke-width="2.4" stroke-linecap="round" />
+                <rect x="105" y="191" width="50" height="8.5" rx="4" fill="url(#goldMetal)" />
+                <!-- Woodland Blossoms -->
+                <g>
+                  <circle cx="130" cy="195" r="6" fill="#ff9ec7" />
+                  <circle cx="130" cy="195" r="2.6" fill="#fff294" />
+                  <circle cx="94" cy="276" r="5" fill="#ffd9ec" />
+                  <circle cx="94" cy="276" r="2" fill="#ffd86b" />
+                  <circle cx="166" cy="276" r="5" fill="#ffd9ec" />
+                  <circle cx="166" cy="276" r="2" fill="#ffd86b" />
+                  <circle cx="130" cy="285" r="5.5" fill="#fff5b8" />
+                  <circle cx="130" cy="285" r="2.2" fill="#ff85b3" />
+                </g>
+              </g>
+
+              <!-- =======================================================
+                   DRESS 4: RAINBOW FAIRY DRESS
+                   ======================================================= -->
+              <g id="dress-rainbow-fairy" style="display: none;">
+                <!-- Flutter Fairy Sleeves -->
+                <ellipse cx="98" cy="165" rx="15" ry="12" fill="#ffd4ec" stroke="#fff" stroke-width="1.5" />
+                <ellipse cx="162" cy="165" rx="15" ry="12" fill="#c7f0ff" stroke="#fff" stroke-width="1.5" />
+                <!-- Rainbow Layered Skirt -->
+                <path d="M106 196 L154 196 C176 226, 200 264, 204 296 C174 306, 86 306, 56 296 C60 264, 84 226, 106 196 Z" fill="url(#rainbowSkirt)" />
+                <!-- Pastel Petal Tiers -->
+                <path d="M106 196 L120 198 C110 226, 94 252, 78 260 C72 246, 86 218, 106 196 Z" fill="#ff9ec7" opacity="0.88" />
+                <path d="M116 198 L130 198 C126 230, 114 258, 104 266 C94 256, 102 224, 116 198 Z" fill="#ffe680" opacity="0.88" />
+                <path d="M124 198 L136 198 C138 232, 134 262, 130 270 C126 262, 122 232, 124 198 Z" fill="#8df5be" opacity="0.88" />
+                <path d="M130 198 L144 198 C158 224, 166 256, 156 266 C146 258, 134 230, 130 198 Z" fill="#8ad8ff" opacity="0.88" />
+                <path d="M140 198 L154 196 C174 218, 188 246, 182 260 C166 252, 150 226, 140 198 Z" fill="#d5a6ff" opacity="0.88" />
+                <!-- Shimmering Bodice -->
+                <path d="M104 156 Q130 166 156 156 L154 198 L106 198 Z" fill="url(#rainbowBodice)" />
+                <rect x="105" y="191" width="50" height="8.5" rx="4" fill="#ffffff" opacity="0.92" />
+                <!-- Diamond Fairy Sparkles -->
+                <g fill="#ffffff">
+                  <path d="M130 168 L133 175 L140 178 L133 181 L130 188 L127 181 L120 178 L127 175 Z" />
+                  <circle cx="96" cy="278" r="3" opacity="0.9" />
+                  <circle cx="130" cy="286" r="3.4" opacity="0.9" />
+                  <circle cx="164" cy="278" r="3" opacity="0.9" />
+                </g>
+              </g>
+
+              <!-- HEAD & EXPRESSIVE PIXAR-STYLE FACE -->
+              <g id="princess-head">
+                <!-- Ears + Pearl Studs -->
+                <ellipse cx="83" cy="108" rx="7" ry="10" fill="url(#skinGrad)" />
+                <ellipse cx="177" cy="108" rx="7" ry="10" fill="url(#skinGrad)" />
+                <circle cx="83" cy="116" r="3" fill="#fff7fc" stroke="#f0c4de" stroke-width="0.9" />
+                <circle cx="177" cy="116" r="3" fill="#fff7fc" stroke="#f0c4de" stroke-width="0.9" />
+
+                <!-- Face Oval -->
+                <path d="M84 96 C84 66, 104 54, 130 54 C156 54, 176 66, 176 96 C176 124, 156 144, 130 144 C104 144, 84 124, 84 96 Z" fill="url(#skinGrad)" />
+
+                <!-- Soft Rosy Cheeks -->
+                <ellipse cx="99" cy="115" rx="12" ry="7.5" fill="url(#cheekBlush)" />
+                <ellipse cx="161" cy="115" rx="12" ry="7.5" fill="url(#cheekBlush)" />
+
+                <!-- Expressive Eyes (With Blink Group) -->
+                <g class="eye-blink-group">
+                  <!-- Left Eye -->
+                  <ellipse cx="110" cy="103" rx="11.5" ry="13" fill="#ffffff" />
+                  <ellipse cx="111.5" cy="104" rx="8.2" ry="9.5" fill="url(#eyeIris)" />
+                  <circle cx="112" cy="104.5" r="4.5" fill="#18153d" />
+                  <circle cx="108.5" cy="99.5" r="3.2" fill="#ffffff" />
+                  <circle cx="115.5" cy="107.5" r="1.6" fill="#ffffff" />
+                  <!-- Left Eyelash Arch -->
+                  <path d="M97 98 Q109 87 122 96" fill="none" stroke="#3c2015" stroke-width="2.8" stroke-linecap="round" />
+                  <path d="M98 97 L94 93" stroke="#3c2015" stroke-width="2" stroke-linecap="round" />
+
+                  <!-- Right Eye -->
+                  <ellipse cx="150" cy="103" rx="11.5" ry="13" fill="#ffffff" />
+                  <ellipse cx="148.5" cy="104" rx="8.2" ry="9.5" fill="url(#eyeIris)" />
+                  <circle cx="148" cy="104.5" r="4.5" fill="#18153d" />
+                  <circle cx="145.5" cy="99.5" r="3.2" fill="#ffffff" />
+                  <circle cx="152" cy="107.5" r="1.6" fill="#ffffff" />
+                  <!-- Right Eyelash Arch -->
+                  <path d="M138 96 Q151 87 163 98" fill="none" stroke="#3c2015" stroke-width="2.8" stroke-linecap="round" />
+                  <path d="M162 97 L166 93" stroke="#3c2015" stroke-width="2" stroke-linecap="round" />
+                </g>
+
+                <!-- Gentle Arched Eyebrows -->
+                <path d="M100 84 Q110 79 120 83" fill="none" stroke="#753a1c" stroke-width="2.3" stroke-linecap="round" />
+                <path d="M140 83 Q150 79 160 84" fill="none" stroke="#753a1c" stroke-width="2.3" stroke-linecap="round" />
+
+                <!-- Cute Nose -->
+                <path d="M128 113 Q130 116 132 113" fill="none" stroke="#d99477" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Warm Smile -->
+                <path class="mouth-smile" d="M119 123 Q130 133 141 123" fill="none" stroke="#c94b6d" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Celebratory Open Joyful Smile -->
+                <g class="mouth-happy-open">
+                  <path d="M118 122 Q130 139 142 122 Z" fill="#d9466e" stroke="#b33256" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M123 130 Q130 126 137 130 Q130 135 123 130 Z" fill="#ff96b0" />
+                </g>
+
+                <!-- Front Sweeping Bangs & Hair Crown -->
+                <path d="M82 98 C78 62, 102 44, 130 44 C158 44, 182 62, 178 98 C172 78, 160 70, 144 68 C134 78, 114 82, 96 76 C88 82, 84 90, 82 98 Z" fill="url(#hairMain)" />
+                <path d="M104 52 C118 48, 140 49, 152 58 C138 56, 120 56, 104 62 Z" fill="url(#hairHighlight)" opacity="0.72" />
+              </g>
+
+              <!-- ACCESSORY: GOLD TIARA (Starter / Free) -->
+              <g id="acc-gold-tiara">
+                <path d="M98 58 L95 40 L110 49 L118 32 L130 43 L142 32 L150 49 L165 40 L162 58 Q130 50 98 58 Z" fill="url(#goldMetal)" stroke="#b56b00" stroke-width="1.8" stroke-linejoin="round" />
+                <!-- Heart Ruby Center Gem -->
+                <path d="M130 44 C127 40, 123 43, 126 47 L130 51 L134 47 C137 43, 133 40, 130 44 Z" fill="#ff4d94" stroke="#fff" stroke-width="1" />
+                <circle cx="114" cy="48" r="2.6" fill="#fff7fa" />
+                <circle cx="146" cy="48" r="2.6" fill="#fff7fa" />
+                <circle cx="130" cy="34" r="2.5" fill="#fff9d6" />
+              </g>
+
+              <!-- ACCESSORY: FLOWER CROWN -->
+              <g id="acc-flower-crown" style="display: none;">
+                <path d="M90 62 Q130 46 170 62" fill="none" stroke="#3aa865" stroke-width="6" stroke-linecap="round" />
+                <!-- Leaves -->
+                <ellipse cx="98" cy="54" rx="8" ry="4" fill="#5fd68a" transform="rotate(-24 98 54)" />
+                <ellipse cx="162" cy="54" rx="8" ry="4" fill="#5fd68a" transform="rotate(24 162 54)" />
+                <ellipse cx="120" cy="48" rx="8" ry="4" fill="#46bd74" transform="rotate(-10 120 48)" />
+                <ellipse cx="140" cy="48" rx="8" ry="4" fill="#46bd74" transform="rotate(10 140 48)" />
+                <!-- Blossoms -->
+                <g transform="translate(103 56)">
+                  <circle cx="-4" cy="-2" r="5" fill="#ff8ec2" /><circle cx="4" cy="-2" r="5" fill="#ff8ec2" />
+                  <circle cx="0" cy="-6" r="5" fill="#ffa8d0" /><circle cx="0" cy="3" r="5" fill="#ff8ec2" />
+                  <circle cx="0" cy="-1" r="3.4" fill="#ffe66d" />
+                </g>
+                <g transform="translate(130 49)">
+                  <circle cx="-5" cy="-2" r="6" fill="#fff185" /><circle cx="5" cy="-2" r="6" fill="#fff185" />
+                  <circle cx="0" cy="-7" r="6" fill="#fff7a8" /><circle cx="0" cy="4" r="6" fill="#ffe066" />
+                  <circle cx="0" cy="-1" r="4" fill="#ff7eb8" />
+                </g>
+                <g transform="translate(157 56)">
+                  <circle cx="-4" cy="-2" r="5" fill="#caa6ff" /><circle cx="4" cy="-2" r="5" fill="#caa6ff" />
+                  <circle cx="0" cy="-6" r="5" fill="#dec4ff" /><circle cx="0" cy="3" r="5" fill="#caa6ff" />
+                  <circle cx="0" cy="-1" r="3.4" fill="#fff294" />
+                </g>
+              </g>
+
+              <!-- ACCESSORY: SPARKLE WAND (Held in Right Hand) -->
+              <g id="acc-sparkle-wand" style="display: none;">
+                <!-- Wand Handle -->
+                <line x1="196" y1="176" x2="224" y2="128" stroke="url(#goldMetal)" stroke-width="5.5" stroke-linecap="round" />
+                <!-- Fluttering Satin Ribbon -->
+                <path d="M215 143 Q228 152 224 166" fill="none" stroke="#ff7eb8" stroke-width="3" stroke-linecap="round" />
+                <path d="M214 144 Q202 156 208 170" fill="none" stroke="#a67cff" stroke-width="2.6" stroke-linecap="round" />
+                <!-- Radiant Star Topper -->
+                <g class="wand-star-glow">
+                  <path d="M224 109 L229.5 121.5 L243 123 L232.8 132 L235.5 145 L224 138.2 L212.5 145 L215.2 132 L205 123 L218.5 121.5 Z" fill="url(#goldMetal)" stroke="#fff8d6" stroke-width="1.6" stroke-linejoin="round" />
+                  <circle cx="224" cy="128" r="5" fill="#ff6eb4" stroke="#fff" stroke-width="1.2" />
+                  <!-- Tiny orbiting magic sparkles -->
+                  <circle cx="242" cy="112" r="2.8" fill="#fff7b8" />
+                  <circle cx="206" cy="110" r="2.2" fill="#ffd4ec" />
+                  <circle cx="245" cy="140" r="2.2" fill="#bde8ff" />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- PET COMPANION SLOT (4 EXPRESSIVE ANIMATED SVGs) -->
+          <div id="pet-slot" class="pet-slot empty" role="button" tabindex="0" aria-label="Tap your royal pet">
+            <!-- PET 1: LOYAL PUPPY -->
+            <div id="pet-puppy" class="pet-svg-wrap pet-bounce">
+              <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="74" cy="134" rx="40" ry="9" fill="#6b4b99" opacity="0.16" />
+                <!-- Wagging Tail -->
+                <path class="tail-wag" d="M104 102 C122 92, 130 74, 120 68 C112 64, 108 78, 100 94 Z" fill="url(#pupEar)" />
+                <!-- Plump Sitting Body -->
+                <ellipse cx="76" cy="105" rx="31" ry="27" fill="url(#pupFur)" />
+                <ellipse cx="74" cy="108" rx="18" ry="18" fill="#fff3db" />
+                <!-- Paws -->
+                <ellipse cx="57" cy="127" rx="11" ry="7.5" fill="#ffe6bf" stroke="#d9944c" stroke-width="1.5" />
+                <ellipse cx="92" cy="127" rx="11" ry="7.5" fill="#ffe6bf" stroke="#d9944c" stroke-width="1.5" />
+                <!-- Royal Collar & Heart Tag -->
+                <path d="M51 89 Q75 99 99 89" fill="none" stroke="#9b6ef3" stroke-width="7" stroke-linecap="round" />
+                <path d="M75 96 C72 92, 67 95, 70 99 L75 104 L80 99 C83 95, 78 92, 75 96 Z" fill="#ffd86b" stroke="#c9770b" stroke-width="1" />
+                <!-- Floppy Ears -->
+                <ellipse cx="38" cy="64" rx="13" ry="24" fill="url(#pupEar)" transform="rotate(18 38 64)" />
+                <ellipse cx="110" cy="64" rx="13" ry="24" fill="url(#pupEar)" transform="rotate(-18 110 64)" />
+                <!-- Head -->
+                <ellipse cx="74" cy="60" rx="33" ry="30" fill="url(#pupFur)" />
+                <!-- Cute Eye Patch -->
+                <ellipse cx="59" cy="56" rx="12" ry="10" fill="#c9803c" opacity="0.45" />
+                <!-- Muzzle -->
+                <ellipse cx="74" cy="70" rx="17" ry="12" fill="#fff4e0" />
+                <!-- Big Glossy Eyes -->
+                <circle cx="60" cy="57" r="7.2" fill="#2c1910" />
+                <circle cx="57.8" cy="54.5" r="2.6" fill="#fff" />
+                <circle cx="62.2" cy="59.2" r="1.2" fill="#fff" />
+                <circle cx="88" cy="57" r="7.2" fill="#2c1910" />
+                <circle cx="85.8" cy="54.5" r="2.6" fill="#fff" />
+                <circle cx="90.2" cy="59.2" r="1.2" fill="#fff" />
+                <!-- Rosy Cheeks -->
+                <ellipse cx="49" cy="68" rx="6" ry="3.8" fill="#ff85a8" opacity="0.45" />
+                <ellipse cx="99" cy="68" rx="6" ry="3.8" fill="#ff85a8" opacity="0.45" />
+                <!-- Button Nose & Happy Tongue -->
+                <ellipse cx="74" cy="65" rx="6.2" ry="4.5" fill="#3b2316" />
+                <ellipse cx="72.5" cy="63.8" rx="2" ry="1.1" fill="#fff" opacity="0.55" />
+                <path d="M66 72 Q74 79 82 72" fill="none" stroke="#59321c" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M70 75 Q74 84 78 75 Z" fill="#ff7ca3" />
+              </svg>
+            </div>
+
+            <!-- PET 2: FLUFFY KITTEN -->
+            <div id="pet-kitten" class="pet-svg-wrap pet-bounce">
+              <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="74" cy="134" rx="38" ry="9" fill="#6b4b99" opacity="0.16" />
+                <!-- Fluffy Swishing Tail -->
+                <path class="kitty-tail" d="M100 108 C126 106, 134 78, 118 68 C108 62, 102 74, 110 82 C116 88, 110 98, 98 100 Z" fill="#f7cfa8" stroke="#e6b188" stroke-width="1.5" />
+                <!-- Body -->
+                <ellipse cx="74" cy="106" rx="29" ry="25" fill="url(#kitFur)" />
+                <!-- Fluffy Chest Ruff -->
+                <path d="M55 92 Q64 106 74 98 Q84 106 93 92 Q86 84 74 86 Q62 84 55 92 Z" fill="#ffffff" />
+                <!-- Cute Paws -->
+                <ellipse cx="59" cy="127" rx="10" ry="6.8" fill="#fff9f2" stroke="#ebbfa0" stroke-width="1.4" />
+                <ellipse cx="89" cy="127" rx="10" ry="6.8" fill="#fff9f2" stroke="#ebbfa0" stroke-width="1.4" />
+                <!-- Pink Silk Bow + Gold Bell -->
+                <path d="M74 91 L61 85 L63 97 Z M74 91 L87 85 L85 97 Z" fill="#ff85be" />
+                <circle cx="74" cy="92" r="4.5" fill="#ffd86b" stroke="#c9770b" stroke-width="1.1" />
+                <!-- Pointed Ears -->
+                <path d="M46 56 L42 26 L68 42 Z" fill="#f7cfa8" stroke="#e6b188" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M49 51 L47 33 L62 43 Z" fill="#ffb8d2" />
+                <path d="M102 56 L106 26 L80 42 Z" fill="#f7cfa8" stroke="#e6b188" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M99 51 L101 33 L86 43 Z" fill="#ffb8d2" />
+                <!-- Fluffy Head -->
+                <ellipse cx="74" cy="61" rx="33" ry="28" fill="url(#kitFur)" />
+                <!-- Forehead Tabby Tufts -->
+                <path d="M68 36 L70 43 M74 34 L74 44 M80 36 L78 43" stroke="#e8ad82" stroke-width="2.5" stroke-linecap="round" />
+                <!-- Sparkling Teal-Violet Eyes -->
+                <ellipse cx="60" cy="60" rx="7.6" ry="8.4" fill="#3d9e9b" />
+                <circle cx="60" cy="60.5" r="4.8" fill="#172433" />
+                <circle cx="57.6" cy="57.2" r="2.7" fill="#fff" />
+                <circle cx="62.5" cy="62.8" r="1.3" fill="#fff" />
+                <ellipse cx="88" cy="60" rx="7.6" ry="8.4" fill="#3d9e9b" />
+                <circle cx="88" cy="60.5" r="4.8" fill="#172433" />
+                <circle cx="85.6" cy="57.2" r="2.7" fill="#fff" />
+                <circle cx="90.5" cy="62.8" r="1.3" fill="#fff" />
+                <!-- Rosy Cheeks & Whiskers -->
+                <ellipse cx="48" cy="69" rx="6" ry="3.6" fill="#ff94b8" opacity="0.5" />
+                <ellipse cx="100" cy="69" rx="6" ry="3.6" fill="#ff94b8" opacity="0.5" />
+                <path d="M36 64 L48 66 M35 71 L47 71 M112 64 L100 66 M113 71 L101 71" stroke="#c9a087" stroke-width="1.6" stroke-linecap="round" />
+                <!-- Pink Nose & Kitty Smile -->
+                <polygon points="70,66 78,66 74,71" fill="#ff7ea8" />
+                <path d="M67 74 Q71 78 74 73 Q77 78 81 74" fill="none" stroke="#996556" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- PET 3: BABY DRAGON -->
+            <div id="pet-dragon" class="pet-svg-wrap pet-float">
+              <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="75" cy="136" rx="34" ry="7.5" fill="#6b4b99" opacity="0.16" />
+                <!-- Fluttering Fairy-Dragon Wings -->
+                <path class="dragon-wing-l" d="M60 76 C32 48, 12 62, 22 86 C32 82, 42 94, 58 88 Z" fill="url(#dragWing)" stroke="#fff" stroke-width="1.8" />
+                <path class="dragon-wing-r" d="M90 76 C118 48, 138 62, 128 86 C118 82, 108 94, 92 88 Z" fill="url(#dragWing)" stroke="#fff" stroke-width="1.8" />
+                <!-- Curled Tail with Heart Spade -->
+                <path d="M96 106 C118 112, 130 96, 126 84" fill="none" stroke="#22b59b" stroke-width="9" stroke-linecap="round" />
+                <path d="M126 78 C122 72, 116 77, 121 82 L126 87 L131 82 C136 77, 130 72, 126 78 Z" fill="#ffd86b" />
+                <!-- Chubby Body -->
+                <ellipse cx="75" cy="99" rx="28" ry="26" fill="url(#dragBody)" />
+                <!-- Buttercup Belly Scales -->
+                <ellipse cx="75" cy="103" rx="16" ry="18" fill="#fff2a6" />
+                <path d="M62 96 Q75 101 88 96 M61 105 Q75 110 89 105 M64 114 Q75 118 86 114" stroke="#f0c851" stroke-width="1.8" fill="none" />
+                <!-- Cute Stubby Feet -->
+                <ellipse cx="59" cy="122" rx="10" ry="6.5" fill="#32c9ad" />
+                <ellipse cx="91" cy="122" rx="10" ry="6.5" fill="#32c9ad" />
+                <!-- Tiny Golden Horns & Crest -->
+                <path d="M55 38 Q50 22 61 28 L65 40 Z" fill="#ffd86b" stroke="#d98b16" stroke-width="1.4" />
+                <path d="M95 38 Q100 22 89 28 L85 40 Z" fill="#ffd86b" stroke="#d98b16" stroke-width="1.4" />
+                <!-- Head -->
+                <ellipse cx="75" cy="58" rx="31" ry="26" fill="url(#dragBody)" />
+                <!-- Big Sparkling Eyes -->
+                <circle cx="62" cy="56" r="7.5" fill="#21264a" />
+                <circle cx="59.6" cy="53.4" r="2.7" fill="#fff" />
+                <circle cx="64.5" cy="58.5" r="1.3" fill="#fff" />
+                <circle cx="88" cy="56" r="7.5" fill="#21264a" />
+                <circle cx="85.6" cy="53.4" r="2.7" fill="#fff" />
+                <circle cx="90.5" cy="58.5" r="1.3" fill="#fff" />
+                <!-- Rosy Cheeks, Little Nostrils & Happy Smile -->
+                <ellipse cx="49" cy="65" rx="6" ry="3.8" fill="#ff94b8" opacity="0.55" />
+                <ellipse cx="101" cy="65" rx="6" ry="3.8" fill="#ff94b8" opacity="0.55" />
+                <circle cx="71" cy="63" r="1.7" fill="#137564" />
+                <circle cx="79" cy="63" r="1.7" fill="#137564" />
+                <path d="M66 69 Q75 77 84 69" fill="none" stroke="#137564" stroke-width="2.4" stroke-linecap="round" />
+                <!-- Magic Star Puff -->
+                <path d="M118 46 L120.5 52 L126.5 54 L120.5 56 L118 62 L115.5 56 L109.5 54 L115.5 52 Z" fill="#ffe673" />
+              </svg>
+            </div>
+
+            <!-- PET 4: CLOUD UNICORN -->
+            <div id="pet-unicorn" class="pet-svg-wrap pet-float">
+              <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                <!-- Floating Pastel Cloud Puff -->
+                <g fill="#ffffff" opacity="0.94">
+                  <ellipse cx="75" cy="128" rx="42" ry="13" />
+                  <circle cx="52" cy="124" r="14" />
+                  <circle cx="75" cy="120" r="17" />
+                  <circle cx="98" cy="124" r="14" />
+                </g>
+                <!-- Rainbow Tail -->
+                <path d="M98 96 C120 90, 132 106, 118 118 C108 124, 96 112, 98 96 Z" fill="url(#uniMane)" />
+                <!-- Pearl White Chubby Body -->
+                <ellipse cx="76" cy="98" rx="28" ry="22" fill="#ffffff" stroke="#e9dcf7" stroke-width="1.8" />
+                <!-- Little Pastel Hooves -->
+                <ellipse cx="60" cy="116" rx="8" ry="6" fill="#ffd4ec" />
+                <ellipse cx="90" cy="116" rx="8" ry="6" fill="#ffd4ec" />
+                <!-- Swirling Rainbow Mane -->
+                <path d="M88 46 C112 52, 114 80, 96 92 C92 78, 92 64, 84 56 Z" fill="url(#uniMane)" />
+                <!-- Ears -->
+                <path d="M52 46 L48 26 L66 39 Z" fill="#ffffff" stroke="#e9dcf7" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M54 43 L52 32 L62 40 Z" fill="#ffb8dc" />
+                <path d="M94 46 L98 26 L80 39 Z" fill="#ffffff" stroke="#e9dcf7" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M92 43 L94 32 L84 40 Z" fill="#ffb8dc" />
+                <!-- Spiraled Golden Horn -->
+                <polygon points="67,38 73,10 79,38" fill="url(#uniHorn)" stroke="#cc7e0a" stroke-width="1.3" stroke-linejoin="round" />
+                <path d="M69 31 L77 28 M70 23 L76 21" stroke="#fff8cc" stroke-width="1.6" stroke-linecap="round" />
+                <!-- Head -->
+                <ellipse cx="73" cy="60" rx="30" ry="25" fill="#ffffff" stroke="#e9dcf7" stroke-width="1.8" />
+                <!-- Rainbow Forelock Curl -->
+                <path d="M58 41 C66 32, 84 36, 86 48 C76 46, 66 48, 58 41 Z" fill="url(#uniMane)" />
+                <!-- Dreamy Violet Eyes -->
+                <ellipse cx="60" cy="60" rx="6.8" ry="7.8" fill="#6f4ad4" />
+                <circle cx="60" cy="60.5" r="4.2" fill="#23144a" />
+                <circle cx="57.8" cy="57.4" r="2.5" fill="#fff" />
+                <circle cx="62.2" cy="62.8" r="1.2" fill="#fff" />
+                <ellipse cx="86" cy="60" rx="6.8" ry="7.8" fill="#6f4ad4" />
+                <circle cx="86" cy="60.5" r="4.2" fill="#23144a" />
+                <circle cx="83.8" cy="57.4" r="2.5" fill="#fff" />
+                <circle cx="88.2" cy="62.8" r="1.2" fill="#fff" />
+                <!-- Rosy Cheeks & Sweet Smile -->
+                <ellipse cx="48" cy="68" rx="6" ry="3.6" fill="#ff94c2" opacity="0.52" />
+                <ellipse cx="98" cy="68" rx="6" ry="3.6" fill="#ff94c2" opacity="0.52" />
+                <path d="M66 71 Q73 77 80 71" fill="none" stroke="#a67eb8" stroke-width="2.2" stroke-linecap="round" />
+                <!-- Orbiting Magic Stars -->
+                <path d="M26 42 L28 47 L33 49 L28 51 L26 56 L24 51 L19 49 L24 47 Z" fill="#ffe673" />
+                <path d="M124 38 L125.8 42 L130 43.8 L125.8 45.5 L124 49.5 L122.2 45.5 L118 43.8 L122.2 42 Z" fill="#ff9ec7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer-bar">
+          <div class="outfit-chip" id="outfit-summary">👑 Pink Ballgown &amp; Gold Tiara</div>
+          <div class="streak-chip" id="streak-chip">⭐ 0 Streak</div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Reading Quest Card & Controls -->
+      <section class="quest-panel" aria-label="Reading sentence challenge">
+        <!-- Progress & Reward Strip -->
+        <div class="quest-meta-bar">
+          <div class="quest-progress-wrap">
+            <div class="quest-progress-labels">
+              <span id="meta-level-label">Level 1 • Kindergarten</span>
+              <span id="meta-progress-text">0 of 100 Quests Complete</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+          <div class="reward-tag" id="reward-tag">🪙 +10 Coins</div>
+        </div>
+
+        <!-- Sentence Display Card -->
+        <div id="sentence-card" class="sentence-card">
+          <div class="sentence-card-header">
+            <span class="tap-hint-label" id="card-hint-label">👆 Tap any word to hear it!</span>
+            <button id="btn-listen" class="listen-btn" type="button" aria-label="Listen to full sentence">
+              <span aria-hidden="true">🔊</span>
+              <span>Listen</span>
+            </button>
+          </div>
+
+          <div id="sentence-words" class="sentence-words" aria-live="polite"></div>
+
+          <div id="transcript-strip" class="transcript-strip" aria-live="polite"></div>
+        </div>
+
+        <!-- Tactile Microphone & Controls Dock -->
+        <div class="controls-dock">
+          <button id="btn-skip" class="dock-side-btn" type="button" aria-label="Try a different sentence">
+            <span aria-hidden="true">🔀</span>
+            <span>New</span>
+          </button>
+
+          <button id="btn-mic" class="mic-btn" type="button" aria-label="Tap to read aloud">
+            <span id="mic-icon" aria-hidden="true">🎤</span>
+            <span id="mic-label">Tap to Read</span>
+            <span class="mic-waves" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+          </button>
+
+          <button id="btn-next" class="next-btn" type="button" aria-label="Next reading quest">
+            <span>Next Quest</span>
+            <span aria-hidden="true">✨➔</span>
+          </button>
+
+          <button id="btn-parent-pass" class="parent-pass-btn" type="button" aria-label="Parent pass sentence">
+            <span aria-hidden="true">✅</span>
+            <span>Pass Sentence</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: ROYAL BOUTIQUE (SHOP & CUSTOMIZATION)
+       ====================================================================== -->
+  <div id="modal-shop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shop-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="shop-modal-title" class="modal-title">✨ Royal Boutique</h2>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="coin-bank" style="min-height:42px; font-size:1rem;">
+            <span aria-hidden="true">🪙</span>
+            <span id="shop-coin-count">0</span>
+          </div>
+          <button id="btn-close-shop" class="modal-close-btn" type="button" aria-label="Close Royal Boutique">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="boutique-layout">
+          <div class="boutique-preview-box">
+            <div id="boutique-preview-stage" class="boutique-preview-stage"></div>
+            <div class="boutique-preview-caption" id="boutique-preview-caption">Princess Sparkle looks magical!</div>
+          </div>
+
+          <div>
+            <div class="boutique-tabs" role="tablist">
+              <button class="boutique-tab active" type="button" role="tab" data-tab="dresses" aria-selected="true">👗 Dresses</button>
+              <button class="boutique-tab" type="button" role="tab" data-tab="accessories" aria-selected="false">👑 Accessories</button>
+              <button class="boutique-tab" type="button" role="tab" data-tab="pets" aria-selected="false">🦄 Pets</button>
+            </div>
+
+            <div id="shop-grid" class="shop-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: LEVEL SELECTOR
+       ====================================================================== -->
+  <div id="modal-levels" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="levels-modal-title">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h2 id="levels-modal-title" class="modal-title">📚 Choose Reading Level</h2>
+        <button id="btn-close-levels" class="modal-close-btn" type="button" aria-label="Close level selector">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="level-cards-list" class="level-cards-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: MICROPHONE PERMISSION / FALLBACK HELPER
+       ====================================================================== -->
+  <div id="modal-mic-help" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mic-help-title">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h2 id="mic-help-title" class="modal-title">🎤 Let's Turn On the Microphone!</h2>
+        <button id="btn-close-mic-help" class="modal-close-btn" type="button" aria-label="Close microphone help">✕</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <p id="mic-help-intro" style="margin:0 0 8px; font-size:1.02rem; font-weight:600; color:var(--ink-soft);">
+          Princess Sparkle needs permission to hear your wonderful reading voice!
+        </p>
+        <div class="permission-steps">
+          <div class="permission-step">
+            <span class="step-num">1</span>
+            <span>When Safari asks to use the Microphone, tap <strong>"Allow"</strong>.</span>
+          </div>
+          <div class="permission-step">
+            <span class="step-num">2</span>
+            <span>If you don't see a popup, tap the <strong>aA / Website Settings</strong> icon in Safari's address bar and set Microphone to <strong>Allow</strong>.</span>
+          </div>
+          <div class="permission-step">
+            <span class="step-num">3</span>
+            <span>In a noisy room or playing offline? Turn on <strong>Parent Tap-to-Pass Mode</strong> anytime!</span>
+          </div>
+        </div>
+        <div class="modal-action-row">
+          <button id="btn-mic-retry" class="btn-primary-pill" type="button">🎤 Try Microphone Again</button>
+          <button id="btn-mic-use-parent" class="btn-secondary-pill" type="button">🛡️ Use Parent Mode</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: LEVEL 100-SENTENCE ROYAL TROPHY CELEBRATION
+       ====================================================================== -->
+  <div id="modal-trophy" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="trophy-title">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h2 id="trophy-title" class="modal-title">🏆 Royal Reading Champion!</h2>
+        <button id="btn-close-trophy" class="modal-close-btn" type="button" aria-label="Close trophy celebration">✕</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <div style="font-size:4.2rem; line-height:1.1; margin-bottom:8px;">👑✨🏆</div>
+        <p id="trophy-message" style="font-size:1.12rem; font-weight:600; color:var(--ink-deep); margin:0 0 18px;">
+          You read all 100 sentences in this level! Amazing job!
+        </p>
+        <div class="modal-action-row">
+          <button id="btn-trophy-continue" class="btn-primary-pill" type="button">✨ Keep Playing!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./sentences.js"></script>
+  <script>
+  (() => {
+    'use strict';
+
+    /* ========================================================================
+       1. LEVEL METADATA & EXTERNAL SENTENCE BANK VALIDATION
+       ======================================================================== */
+    const SENTENCE_BANK = window.SENTENCES || (typeof SENTENCES !== 'undefined' ? SENTENCES : null);
+    if (!SENTENCE_BANK || !Array.isArray(SENTENCE_BANK.level1) || !Array.isArray(SENTENCE_BANK.level2) || !Array.isArray(SENTENCE_BANK.level3)) {
+      const card = document.getElementById('sentence-words');
+      if (card) {
+        card.textContent = 'Could not load sentences.js. Please ensure sentences.js is in the same folder as index.html.';
+      }
+      console.error('Princess Sparkle Reading Quest: SENTENCES global missing or invalid.');
+      return;
+    }
+
+    const LEVEL_KEYS = ['level1', 'level2', 'level3'];
+
+    const LEVEL_META = {
+      level1: {
+        key: 'level1',
+        num: 1,
+        name: 'Kindergarten',
+        shortLabel: 'Level 1',
+        desc: 'Short CVC & sight-word sentences (3–5 words)',
+        coins: 10,
+        icon: '🌸',
+        orbClass: 'level-orb-1'
+      },
+      level2: {
+        key: 'level2',
+        num: 2,
+        name: '1st Grade',
+        shortLabel: 'Level 2',
+        desc: 'Blends, digraphs & fun describing words (5–7 words)',
+        coins: 15,
+        icon: '🦋',
+        orbClass: 'level-orb-2'
+      },
+      level3: {
+        key: 'level3',
+        num: 3,
+        name: '2nd Grade',
+        shortLabel: 'Level 3',
+        desc: 'Richer vocabulary & storybook fluency (7–10 words)',
+        coins: 25,
+        icon: '👑',
+        orbClass: 'level-orb-3'
+      }
+    };
+
+    /* ========================================================================
+       2. ROYAL BOUTIQUE CATALOG (DRESSES, ACCESSORIES, PETS)
+       ======================================================================== */
+    const SHOP_CATALOG = {
+      dresses: [
+        {
+          id: 'pink-ballgown',
+          name: 'Pink Ballgown',
+          desc: 'Classic royal rose satin',
+          price: 0,
+          free: true,
+          svgId: 'dress-pink-ballgown',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M34 18 Q50 26 66 18 L63 44 L37 44 Z" fill="#f773b4"/><path d="M37 44 L63 44 C76 62 88 80 86 92 C68 97 32 97 14 92 C12 80 24 62 37 44 Z" fill="#ec4899"/><path d="M37 44 L63 44 C70 54 74 62 72 68 C62 72 56 66 50 72 C44 66 38 72 28 68 C26 62 30 54 37 44 Z" fill="#ffb8dc"/><rect x="36" y="40" width="28" height="6" rx="3" fill="#ffd447"/><circle cx="29" cy="24" r="8" fill="#ffb8dc"/><circle cx="71" cy="24" r="8" fill="#ffb8dc"/></svg>`
+        },
+        {
+          id: 'starry-blue',
+          name: 'Starry Blue Gown',
+          desc: 'Shimmering midnight stardust',
+          price: 40,
+          svgId: 'dress-starry-blue',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M34 18 Q50 26 66 18 L63 44 L37 44 Z" fill="#3b63db"/><path d="M37 44 L63 44 C76 62 88 80 86 92 C68 97 32 97 14 92 C12 80 24 62 37 44 Z" fill="#273ea6"/><rect x="36" y="40" width="28" height="6" rx="3" fill="#ffd86b"/><circle cx="29" cy="24" r="7.5" fill="#9cd3ff"/><circle cx="71" cy="24" r="7.5" fill="#9cd3ff"/><g fill="#fff5b8"><path d="M50 58 L52 64 L58 66 L52 68 L50 74 L48 68 L42 66 L48 64 Z"/><circle cx="34" cy="76" r="2.6"/><circle cx="66" cy="76" r="2.6"/><circle cx="50" cy="84" r="2.4"/></g></svg>`
+        },
+        {
+          id: 'emerald-forest',
+          name: 'Emerald Forest Dress',
+          desc: 'Woodland petals & blooms',
+          price: 75,
+          svgId: 'dress-emerald-forest',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M34 18 Q50 25 66 18 L63 44 L37 44 Z" fill="#189157"/><path d="M37 44 L63 44 C76 62 86 80 84 92 C66 97 34 97 16 92 C14 80 24 62 37 44 Z" fill="#1ea866"/><path d="M37 44 C26 56 22 68 28 74 C38 70 44 58 46 46 Z" fill="#8df5b8"/><path d="M63 44 C74 56 78 68 72 74 C62 70 56 58 54 46 Z" fill="#8df5b8"/><rect x="36" y="40" width="28" height="6" rx="3" fill="#ffd86b"/><circle cx="50" cy="43" r="5" fill="#ff9ec7"/><circle cx="50" cy="43" r="2" fill="#fff294"/><circle cx="36" cy="82" r="4" fill="#ffd9ec"/><circle cx="64" cy="82" r="4" fill="#ffd9ec"/></svg>`
+        },
+        {
+          id: 'rainbow-fairy',
+          name: 'Rainbow Fairy Dress',
+          desc: 'Pastel iridescent magic',
+          price: 120,
+          svgId: 'dress-rainbow-fairy',
+          thumb: `<svg viewBox="0 0 100 100"><defs><linearGradient id="tRb" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff85b3"/><stop offset="25%" stop-color="#ffd966"/><stop offset="50%" stop-color="#7ef0b5"/><stop offset="75%" stop-color="#7ccdff"/><stop offset="100%" stop-color="#c996ff"/></linearGradient></defs><path d="M34 18 Q50 25 66 18 L63 44 L37 44 Z" fill="url(#tRb)"/><path d="M37 44 L63 44 C76 62 88 80 86 92 C68 97 32 97 14 92 C12 80 24 62 37 44 Z" fill="url(#tRb)"/><rect x="36" y="40" width="28" height="6" rx="3" fill="#ffffff"/><path d="M50 24 L52 30 L58 32 L52 34 L50 40 L48 34 L42 32 L48 30 Z" fill="#fff"/></svg>`
+        }
+      ],
+
+      accessories: [
+        {
+          id: 'gold-tiara',
+          name: 'Gold Tiara',
+          desc: 'Gleaming ruby royal crown',
+          price: 0,
+          free: true,
+          slot: 'head',
+          svgId: 'acc-gold-tiara',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M16 70 L12 40 L30 55 L40 28 L50 45 L60 28 L70 55 L88 40 L84 70 Q50 60 16 70 Z" fill="#ffd24c" stroke="#c9770b" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 48 C46 43 40 47 44 52 L50 58 L56 52 C60 47 54 43 50 48 Z" fill="#ff4d94" stroke="#fff" stroke-width="1.4"/><circle cx="32" cy="56" r="3.5" fill="#fff"/><circle cx="68" cy="56" r="3.5" fill="#fff"/></svg>`
+        },
+        {
+          id: 'sparkle-wand',
+          name: 'Sparkle Wand',
+          desc: 'Starry golden wishing wand',
+          price: 35,
+          slot: 'hand',
+          svgId: 'acc-sparkle-wand',
+          thumb: `<svg viewBox="0 0 100 100"><line x1="22" y1="84" x2="62" y2="38" stroke="#f5aa2a" stroke-width="7" stroke-linecap="round"/><path d="M52 50 Q68 62 62 78" fill="none" stroke="#ff7eb8" stroke-width="4" stroke-linecap="round"/><path d="M64 14 L71 30 L88 32 L75 43 L79 60 L64 51 L49 60 L53 43 L40 32 L57 30 Z" fill="#ffd86b" stroke="#d6840a" stroke-width="2" stroke-linejoin="round"/><circle cx="64" cy="38" r="7" fill="#ff6eb4" stroke="#fff" stroke-width="1.8"/></svg>`
+        },
+        {
+          id: 'flower-crown',
+          name: 'Flower Crown',
+          desc: 'Spring meadow blossom wreath',
+          price: 55,
+          slot: 'head',
+          svgId: 'acc-flower-crown',
+          thumb: `<svg viewBox="0 0 100 100"><path d="M16 62 Q50 38 84 62" fill="none" stroke="#3aa865" stroke-width="8" stroke-linecap="round"/><g transform="translate(26 56)"><circle cx="-5" cy="-2" r="7" fill="#ff8ec2"/><circle cx="5" cy="-2" r="7" fill="#ff8ec2"/><circle cx="0" cy="-7" r="7" fill="#ffa8d0"/><circle cx="0" cy="4" r="7" fill="#ff8ec2"/><circle cx="0" cy="-1" r="4.5" fill="#ffe66d"/></g><g transform="translate(50 47)"><circle cx="-6" cy="-2" r="8" fill="#fff185"/><circle cx="6" cy="-2" r="8" fill="#fff185"/><circle cx="0" cy="-8" r="8" fill="#fff7a8"/><circle cx="0" cy="5" r="8" fill="#ffe066"/><circle cx="0" cy="-1" r="5" fill="#ff7eb8"/></g><g transform="translate(74 56)"><circle cx="-5" cy="-2" r="7" fill="#caa6ff"/><circle cx="5" cy="-2" r="7" fill="#caa6ff"/><circle cx="0" cy="-7" r="7" fill="#dec4ff"/><circle cx="0" cy="4" r="7" fill="#caa6ff"/><circle cx="0" cy="-1" r="4.5" fill="#fff294"/></g></svg>`
+        },
+        {
+          id: 'butterfly-wings',
+          name: 'Butterfly Wings',
+          desc: 'Fluttering pearlescent wings',
+          price: 65,
+          slot: 'back',
+          svgId: 'acc-butterfly-wings',
+          thumb: `<svg viewBox="0 0 100 100"><defs><linearGradient id="tWg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff9fd8"/><stop offset="50%" stop-color="#c9a6ff"/><stop offset="100%" stop-color="#8de6ff"/></linearGradient></defs><path d="M48 48 C34 20 8 16 10 42 C12 60 32 64 46 56 Z" fill="url(#tWg)" stroke="#fff" stroke-width="2.2"/><path d="M46 54 C28 58 14 72 20 84 C26 94 42 82 48 64 Z" fill="url(#tWg)" stroke="#fff" stroke-width="2"/><path d="M52 48 C66 20 92 16 90 42 C88 60 68 64 54 56 Z" fill="url(#tWg)" stroke="#fff" stroke-width="2.2"/><path d="M54 54 C72 58 86 72 80 84 C74 94 58 82 52 64 Z" fill="url(#tWg)" stroke="#fff" stroke-width="2"/><ellipse cx="50" cy="54" rx="4" ry="18" fill="#ffd86b"/></svg>`
+        }
+      ],
+
+      pets: [
+        {
+          id: 'puppy',
+          name: 'Loyal Puppy',
+          desc: 'Tail-wagging golden best friend',
+          price: 50,
+          domId: 'pet-puppy',
+          cheer: 'Woof! Woof! 🐾'
+        },
+        {
+          id: 'kitten',
+          name: 'Fluffy Kitten',
+          desc: 'Purring cloud of cozy sweetness',
+          price: 60,
+          domId: 'pet-kitten',
+          cheer: 'Purr~ Meow! 🎀'
+        },
+        {
+          id: 'dragon',
+          name: 'Baby Dragon',
+          desc: 'Playful sparkle-breathing friend',
+          price: 100,
+          domId: 'pet-dragon',
+          cheer: 'Squeak! *sparkle puff* ✨'
+        },
+        {
+          id: 'unicorn',
+          name: 'Cloud Unicorn',
+          desc: 'Rainbow-maned magical companion',
+          price: 150,
+          domId: 'pet-unicorn',
+          cheer: '*Magical rainbow sparkle!* 🌈'
+        }
+      ]
+    };
+
+    /* ========================================================================
+       3. HOMOPHONE & PHONETIC WORD MATCHING ENGINE (KID-FRIENDLY ASR)
+       ======================================================================== */
+    const HOMOPHONE_GROUPS = [
+      ['to', 'too', 'two', '2'],
+      ['for', 'four', 'fore', '4'],
+      ['one', 'won', '1'],
+      ['three', '3'],
+      ['five', '5'],
+      ['six', '6'],
+      ['seven', '7'],
+      ['ate', 'eight', '8'],
+      ['nine', '9'],
+      ['ten', '10'],
+      ['see', 'sea', 'c'],
+      ['be', 'bee', 'b'],
+      ['by', 'buy', 'bye'],
+      ['sun', 'son'],
+      ['red', 'read'],
+      ['blue', 'blew'],
+      ['new', 'knew', 'gnu'],
+      ['no', 'know'],
+      ['here', 'hear'],
+      ['there', 'their', 'theyre'],
+      ['where', 'wear'],
+      ['tail', 'tale'],
+      ['pail', 'pale'],
+      ['sail', 'sale'],
+      ['mail', 'male'],
+      ['flower', 'flour'],
+      ['wood', 'would'],
+      ['deer', 'dear'],
+      ['bear', 'bare'],
+      ['hair', 'hare'],
+      ['pear', 'pair', 'pare'],
+      ['night', 'knight'],
+      ['right', 'write', 'rite'],
+      ['wait', 'weight'],
+      ['way', 'weigh'],
+      ['rain', 'reign', 'rein'],
+      ['plain', 'plane'],
+      ['mane', 'main'],
+      ['made', 'maid'],
+      ['road', 'rode', 'rowed'],
+      ['toad', 'towed'],
+      ['hole', 'whole'],
+      ['pole', 'poll'],
+      ['roll', 'role'],
+      ['knot', 'not'],
+      ['cent', 'sent', 'scent'],
+      ['ant', 'aunt'],
+      ['eye', 'i', 'aye'],
+      ['hi', 'high'],
+      ['our', 'hour', 'are'],
+      ['your', 'youre'],
+      ['its', 'itz'],
+      ['threw', 'through', 'thru'],
+      ['piece', 'peace'],
+      ['sweet', 'suite'],
+      ['week', 'weak'],
+      ['meet', 'meat'],
+      ['feet', 'feat'],
+      ['peek', 'peak'],
+      ['steal', 'steel'],
+      ['heel', 'heal'],
+      ['real', 'reel'],
+      ['flew', 'flu', 'flue'],
+      ['grate', 'great'],
+      ['break', 'brake'],
+      ['grown', 'groan'],
+      ['thrown', 'throne'],
+      ['nose', 'knows'],
+      ['rose', 'rows'],
+      ['clothes', 'close'],
+      ['pause', 'paws'],
+      ['claws', 'clause'],
+      ['caught', 'cot'],
+      ['soar', 'sore'],
+      ['pour', 'poor', 'pore'],
+      ['more', 'moor'],
+      ['board', 'bored'],
+      ['herd', 'heard'],
+      ['fir', 'fur'],
+      ['berry', 'bury'],
+      ['fairy', 'ferry'],
+      ['merry', 'marry'],
+      ['witch', 'which'],
+      ['weather', 'whether'],
+      ['prince', 'prints'],
+      ['mist', 'missed'],
+      ['passed', 'past'],
+      ['guest', 'guessed'],
+      ['aloud', 'allowed'],
+      ['find', 'fined'],
+      ['mind', 'mined'],
+      ['side', 'sighed'],
+      ['tide', 'tied'],
+      ['a', 'uh', 'ay'],
+      ['the', 'thee', 'da'],
+      ['in', 'inn'],
+      ['on', 'awn'],
+      ['or', 'ore', 'oar'],
+      ['we', 'wee'],
+      ['you', 'u', 'ewe', 'yew'],
+      ['oh', 'owe'],
+      ['so', 'sew', 'sow'],
+      ['do', 'due', 'dew'],
+      ['bow', 'bough'],
+      ['sum', 'some'],
+      ['him', 'hymn'],
+      ['rap', 'wrap'],
+      ['ring', 'wring'],
+      ['air', 'heir'],
+      ['stare', 'stair'],
+      ['stairs', 'stares'],
+      ['led', 'lead'],
+      ['bred', 'bread'],
+      ['chews', 'choose'],
+      ['flee', 'flea'],
+      ['key', 'quay'],
+      ['leak', 'leek'],
+      ['lone', 'loan'],
+      ['morning', 'mourning'],
+      ['nun', 'none'],
+      ['patience', 'patients'],
+      ['petal', 'pedal'],
+      ['plum', 'plumb'],
+      ['pray', 'prey'],
+      ['presents', 'presence'],
+      ['root', 'route'],
+      ['scene', 'seen'],
+      ['sees', 'seas', 'seize'],
+      ['shone', 'shown'],
+      ['sole', 'soul'],
+      ['stationary', 'stationery'],
+      ['straight', 'strait'],
+      ['tea', 'tee'],
+      ['toe', 'tow'],
+      ['vane', 'vein', 'vain'],
+      ['wail', 'whale'],
+      ['waist', 'waste'],
+      ['warn', 'worn']
+    ];
+
+    const HOMOPHONE_MAP = new Map();
+    HOMOPHONE_GROUPS.forEach((group, groupIndex) => {
+      group.forEach((word) => {
+        if (!HOMOPHONE_MAP.has(word)) {
+          HOMOPHONE_MAP.set(word, new Set());
+        }
+        HOMOPHONE_MAP.get(word).add(groupIndex);
+      });
+    });
+
+    function normalizeWord(raw) {
+      return String(raw || '')
+        .toLowerCase()
+        .replace(/[’'`]/g, '')
+        .replace(/[^a-z0-9]/g, '')
+        .trim();
+    }
+
+    function phoneticKey(w) {
+      if (!w) return '';
+      return w
+        .replace(/^kn/, 'n')
+        .replace(/^wr/, 'r')
+        .replace(/^wh/, 'w')
+        .replace(/ph/g, 'f')
+        .replace(/ck/g, 'k')
+        .replace(/gh(?=[t]|$)/g, '')
+        .replace(/c(?=[eiy])/g, 's')
+        .replace(/c/g, 'k')
+        .replace(/q/g, 'k')
+        .replace(/dg/g, 'j')
+        .replace(/tion/g, 'shn')
+        .replace(/([a-z])\1+/g, '$1')
+        .replace(/e$/, '');
+    }
+
+    function levenshtein(a, b) {
+      if (a === b) return 0;
+      const m = a.length;
+      const n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      let prev = new Array(n + 1);
+      let curr = new Array(n + 1);
+      for (let j = 0; j <= n; j++) prev[j] = j;
+      for (let i = 1; i <= m; i++) {
+        curr[0] = i;
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+        }
+        const tmp = prev;
+        prev = curr;
+        curr = tmp;
+      }
+      return prev[n];
+    }
+
+    function wordsMatch(targetNorm, spokenNorm) {
+      if (!targetNorm || !spokenNorm) return false;
+      if (targetNorm === spokenNorm) return true;
+
+      // Homophone check
+      const tGroups = HOMOPHONE_MAP.get(targetNorm);
+      const sGroups = HOMOPHONE_MAP.get(spokenNorm);
+      if (tGroups && sGroups) {
+        for (const g of tGroups) {
+          if (sGroups.has(g)) return true;
+        }
+      }
+
+      // Phonetic equality for words of 3+ chars
+      if (targetNorm.length >= 3 && spokenNorm.length >= 3) {
+        const pkT = phoneticKey(targetNorm);
+        const pkS = phoneticKey(spokenNorm);
+        if (pkT.length >= 2 && pkT === pkS) return true;
+      }
+
+      // Gentle ASR leniency for longer words (4+ chars: 1 edit; 7+ chars: up to 2 edits)
+      if (targetNorm.length >= 4 && spokenNorm.length >= 4) {
+        const maxDist = targetNorm.length >= 7 ? 2 : 1;
+        if (Math.abs(targetNorm.length - spokenNorm.length) <= maxDist) {
+          if (levenshtein(targetNorm, spokenNorm) <= maxDist) return true;
+        }
+      }
+
+      // Gentle plural/past-tense ASR drop for kids (e.g., "jumped" heard as "jump", "cats" heard as "cat")
+      if (targetNorm.length >= 4) {
+        if (targetNorm === spokenNorm + 's' || spokenNorm === targetNorm + 's') return true;
+        if (targetNorm === spokenNorm + 'ed' || targetNorm === spokenNorm + 'd') return true;
+      }
+
+      return false;
+    }
+
+    /**
+     * Match an array of spoken transcript alternatives against target sentence tokens.
+     * Supports cumulative progress (alreadyMatched Set), order-aware matching for repeated
+     * words, and compound-word joining (e.g., "rain bow" -> "rainbow").
+     */
+    function matchTranscriptToTargets(alternatives, targetTokens, alreadyMatched) {
+      const newlyMatched = new Set();
+
+      for (const altText of alternatives) {
+        const rawSpoken = String(altText || '')
+          .split(/\s+/)
+          .map(normalizeWord)
+          .filter(Boolean);
+
+        if (rawSpoken.length === 0) continue;
+
+        // Build expanded spoken tokens including adjacent merged pairs for compound words
+        const spokenList = [];
+        for (let i = 0; i < rawSpoken.length; i++) {
+          spokenList.push(rawSpoken[i]);
+          if (i + 1 < rawSpoken.length) {
+            spokenList.push(rawSpoken[i] + rawSpoken[i + 1]);
+          }
+        }
+
+        // Track which target indices have been matched in this alternative pass
+        const usedInAlt = new Set();
+        let searchCursor = 0;
+
+        for (let tIdx = 0; tIdx < targetTokens.length; tIdx++) {
+          if (alreadyMatched.has(tIdx) || newlyMatched.has(tIdx)) continue;
+          const targetNorm = targetTokens[tIdx].norm;
+
+          // First search forward from cursor to keep natural sentence order
+          let foundAt = -1;
+          for (let s = searchCursor; s < spokenList.length; s++) {
+            if (wordsMatch(targetNorm, spokenList[s])) {
+              foundAt = s;
+              break;
+            }
+          }
+
+          // Fallback: check anywhere in the spoken list (helps when kid retries missed word)
+          if (foundAt === -1) {
+            for (let s = 0; s < spokenList.length; s++) {
+              if (!usedInAlt.has(s) && wordsMatch(targetNorm, spokenList[s])) {
+                foundAt = s;
+                break;
+              }
+            }
+          }
+
+          if (foundAt !== -1) {
+            newlyMatched.add(tIdx);
+            usedInAlt.add(foundAt);
+            if (foundAt >= searchCursor) {
+              searchCursor = foundAt + 1;
+            }
+          }
+        }
+      }
+
+      return newlyMatched;
+    }
+
+    /* ========================================================================
+       4. PROCEDURAL WEB AUDIO API SOUND EFFECTS (NO EXTERNAL MP3s)
+       ======================================================================== */
+    const SoundFX = (() => {
+      let ctx = null;
+
+      function ensureContext() {
+        if (!state.soundEnabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function unlock() {
+        ensureContext();
+      }
+
+      function playTone(freq, startOffset, duration, type, peakGain, endFreq) {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime + startOffset;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq) {
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peakGain, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      }
+
+      return {
+        unlock,
+
+        // Soft magical chime on button clicks
+        click() {
+          playTone(698.46, 0, 0.13, 'sine', 0.11);
+          playTone(1046.5, 0.02, 0.14, 'triangle', 0.06);
+        },
+
+        // Bright bouncy bell ping for each correct word (steps up playfully)
+        wordPop(step) {
+          const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+          const freq = pentatonic[step % pentatonic.length];
+          playTone(freq, 0, 0.22, 'sine', 0.14);
+          playTone(freq * 2, 0.015, 0.16, 'triangle', 0.05);
+        },
+
+        // Twinkling ascending fairy arpeggio when sentence is completed
+        celebrate() {
+          const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51, 1567.98];
+          notes.forEach((n, idx) => {
+            const t = idx * 0.068;
+            playTone(n, t, 0.42, 'sine', 0.14);
+            playTone(n * 2, t + 0.01, 0.28, 'triangle', 0.05);
+          });
+          // Final warm royal chord shimmer
+          playTone(1046.5, 0.48, 0.65, 'sine', 0.11);
+          playTone(1318.51, 0.5, 0.65, 'sine', 0.09);
+          playTone(1567.98, 0.52, 0.72, 'triangle', 0.07);
+        },
+
+        // Gentle friendly "boop" when a word needs another try (never harsh!)
+        boop() {
+          playTone(349.23, 0, 0.16, 'sine', 0.13, 293.66);
+          playTone(293.66, 0.14, 0.2, 'triangle', 0.09, 261.63);
+        },
+
+        // Sparkling metallic coin jingle for Royal Shop purchases
+        coinJingle() {
+          playTone(1318.51, 0, 0.16, 'sine', 0.13);
+          playTone(1760.0, 0.065, 0.22, 'sine', 0.14);
+          playTone(2093.0, 0.13, 0.34, 'triangle', 0.1);
+          playTone(2637.02, 0.19, 0.36, 'sine', 0.08);
+        },
+
+        // Subtle single coin clink as a flying coin reaches the coin counter
+        coinClink(idx) {
+          const base = 1567.98 + (idx % 4) * 110;
+          playTone(base, 0, 0.12, 'sine', 0.08);
+          playTone(base * 1.5, 0.01, 0.1, 'triangle', 0.04);
+        },
+
+        // Magical dress-up shimmer
+        equipSparkle() {
+          [659.25, 880.0, 1174.66, 1567.98].forEach((n, i) => {
+            playTone(n, i * 0.045, 0.26, 'triangle', 0.09);
+          });
+        }
+      };
+    })();
+
+    /* ========================================================================
+       5. PARTICLE, SPARKLE & FLYING COIN CANVAS ENGINE
+       ======================================================================== */
+    const FX = (() => {
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let rafId = null;
+
+      const particles = [];
+      const flyingCoins = [];
+      const ambientMotes = [];
+
+      const COLORS = ['#ff7eb8', '#ffd86b', '#7ef0b5', '#8ad8ff', '#cfa6ff', '#ffb36b', '#ffffff'];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initAmbient() {
+        ambientMotes.length = 0;
+        for (let i = 0; i < 16; i++) {
+          ambientMotes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 1.8 + Math.random() * 2.8,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -0.15 - Math.random() * 0.25,
+            phase: Math.random() * Math.PI * 2,
+            color: i % 2 === 0 ? '#fff6bd' : '#ffd9f0'
+          });
+        }
+      }
+
+      function drawFourPointStar(x, y, outerR, color, alpha, rotation) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const innerR = outerR * 0.36;
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i * Math.PI) / 4;
+          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawGoldCoin(x, y, radius, spin) {
+        ctx.save();
+        ctx.translate(x, y);
+        const scaleX = Math.max(0.28, Math.abs(Math.cos(spin)));
+        ctx.scale(scaleX, 1);
+
+        const grad = ctx.createRadialGradient(-radius * 0.3, -radius * 0.3, 1, 0, 0, radius);
+        grad.addColorStop(0, '#fff9c7');
+        grad.addColorStop(0.55, '#ffd447');
+        grad.addColorStop(1, '#de860a');
+
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#b56800';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.68, 0, Math.PI * 2);
+        ctx.strokeStyle = '#fff3ad';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        drawFourPointStar(0, 0, radius * 0.48, '#fff9d6', 0.95, 0);
+        ctx.restore();
+      }
+
+      function burstCelebration(originX, originY, intense) {
+        const count = intense ? 95 : 58;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3.2 + Math.random() * (intense ? 9.5 : 7.5);
+          const kindRoll = Math.random();
+          particles.push({
+            x: originX + (Math.random() - 0.5) * 60,
+            y: originY + (Math.random() - 0.5) * 30,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.6,
+            gravity: 0.14 + Math.random() * 0.08,
+            drag: 0.985,
+            size: 5 + Math.random() * 7,
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            life: 1,
+            decay: 0.011 + Math.random() * 0.01,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            kind: kindRoll < 0.46 ? 'star' : kindRoll < 0.85 ? 'confetti' : 'dot'
+          });
+        }
+      }
+
+      function burstMiniSparkle(x, y, count) {
+        const total = count || 16;
+        for (let i = 0; i < total; i++) {
+          const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.35;
+          const speed = 1.4 + Math.random() * 3.4;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.1,
+            gravity: 0.05,
+            drag: 0.96,
+            size: 4 + Math.random() * 5,
+            rotation: Math.random() * Math.PI,
+            vRot: (Math.random() - 0.5) * 0.18,
+            life: 1,
+            decay: 0.022 + Math.random() * 0.014,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            kind: 'star'
+          });
+        }
+      }
+
+      function flyCoins(fromRect, toRect, visualCount, onEachArrive, onAllDone) {
+        const startBaseX = fromRect.left + fromRect.width / 2;
+        const startBaseY = fromRect.top + fromRect.height / 2;
+        const endX = toRect.left + toRect.width / 2;
+        const endY = toRect.top + toRect.height / 2;
+
+        let arrived = 0;
+        for (let i = 0; i < visualCount; i++) {
+          const sx = startBaseX + (Math.random() - 0.5) * 90;
+          const sy = startBaseY + (Math.random() - 0.5) * 40;
+          const cx = (sx + endX) / 2 + (Math.random() - 0.5) * 160;
+          const cy = Math.min(sy, endY) - 80 - Math.random() * 90;
+
+          flyingCoins.push({
+            sx, sy, cx, cy, ex: endX, ey: endY,
+            t: 0,
+            delay: i * 5,
+            duration: 36 + Math.random() * 12,
+            spin: Math.random() * Math.PI * 2,
+            idx: i,
+            done() {
+              arrived++;
+              if (onEachArrive) onEachArrive(i);
+              if (arrived === visualCount && onAllDone) onAllDone();
+            }
+          });
+        }
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Ambient gentle floating stardust
+        for (let i = 0; i < ambientMotes.length; i++) {
+          const m = ambientMotes[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          m.phase += 0.025;
+          if (m.y < -12) {
+            m.y = height + 12;
+            m.x = Math.random() * width;
+          }
+          if (m.x < -12) m.x = width + 12;
+          if (m.x > width + 12) m.x = -12;
+          const alpha = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(m.phase));
+          drawFourPointStar(m.x, m.y, m.r * 1.9, m.color, alpha, m.phase * 0.4);
+        }
+
+        // Celebration particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.vRot;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          if (p.kind === 'star') {
+            drawFourPointStar(p.x, p.y, p.size, p.color, p.life, p.rotation);
+          } else if (p.kind === 'confetti') {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size * 0.65, -p.size * 0.34, p.size * 1.3, p.size * 0.68);
+            ctx.restore();
+          } else {
+            ctx.save();
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // Flying gold coins along Bezier arcs
+        for (let i = flyingCoins.length - 1; i >= 0; i--) {
+          const c = flyingCoins[i];
+          if (c.delay > 0) {
+            c.delay--;
+            continue;
+          }
+          c.t += 1 / c.duration;
+          c.spin += 0.24;
+
+          if (c.t >= 1) {
+            burstMiniSparkle(c.ex, c.ey, 6);
+            flyingCoins.splice(i, 1);
+            c.done();
+            continue;
+          }
+
+          // Ease in-out cubic
+          const u = c.t < 0.5
+            ? 4 * c.t * c.t * c.t
+            : 1 - Math.pow(-2 * c.t + 2, 3) / 2;
+          const inv = 1 - u;
+          const x = inv * inv * c.sx + 2 * inv * u * c.cx + u * u * c.ex;
+          const y = inv * inv * c.sy + 2 * inv * u * c.cy + u * u * c.ey;
+
+          drawGoldCoin(x, y, 13, c.spin);
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      resize();
+      initAmbient();
+      window.addEventListener('resize', resize);
+      rafId = requestAnimationFrame(tick);
+
+      return { burstCelebration, burstMiniSparkle, flyCoins };
+    })();
+
+    /* ========================================================================
+       6. PERSISTENT GAME STATE & SHUFFLED NON-REPEATING SENTENCE POOLS
+       ======================================================================== */
+    const STORAGE_KEY = 'princessSparkleReadingQuest_v1';
+
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function normalizeLevelKey(rawLevel) {
+      if (LEVEL_KEYS.includes(rawLevel)) return rawLevel;
+      if (rawLevel === 1 || rawLevel === '1') return 'level1';
+      if (rawLevel === 2 || rawLevel === '2') return 'level2';
+      if (rawLevel === 3 || rawLevel === '3') return 'level3';
+      return 'level1';
+    }
+
+    function createFreshLevelState(levelKey) {
+      const count = SENTENCE_BANK[levelKey].length;
+      const indices = Array.from({ length: count }, (_, i) => i);
+      const pool = fisherYatesShuffle(indices);
+      return {
+        pool,
+        completed: [],
+        currentIndex: pool.pop(),
+        cycles: 0
+      };
+    }
+
+    function createDefaultState() {
+      return {
+        coins: 0,
+        unlocked: ['pink-ballgown', 'gold-tiara'],
+        equipped: {
+          dress: 'pink-ballgown',
+          accessories: ['gold-tiara'],
+          pet: null
+        },
+        level: 'level1',
+        levels: {
+          level1: createFreshLevelState('level1'),
+          level2: createFreshLevelState('level2'),
+          level3: createFreshLevelState('level3')
+        },
+        soundEnabled: true,
+        parentMode: false,
+        streak: 0
+      };
+    }
+
+    function loadState() {
+      const fallback = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+
+        const merged = {
+          coins: typeof parsed.coins === 'number' && parsed.coins >= 0 ? Math.floor(parsed.coins) : 0,
+          unlocked: Array.isArray(parsed.unlocked) ? Array.from(new Set(['pink-ballgown', 'gold-tiara', ...parsed.unlocked])) : fallback.unlocked,
+          equipped: {
+            dress: parsed.equipped && typeof parsed.equipped.dress === 'string' ? parsed.equipped.dress : 'pink-ballgown',
+            accessories: parsed.equipped && Array.isArray(parsed.equipped.accessories) ? parsed.equipped.accessories : ['gold-tiara'],
+            pet: parsed.equipped && typeof parsed.equipped.pet === 'string' ? parsed.equipped.pet : null
+          },
+          level: normalizeLevelKey(parsed.level),
+          levels: {},
+          soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
+          parentMode: typeof parsed.parentMode === 'boolean' ? parsed.parentMode : false,
+          streak: typeof parsed.streak === 'number' && parsed.streak >= 0 ? parsed.streak : 0
+        };
+
+        // Validate each level's pool & completed arrays safely (migrating legacy numeric keys if present)
+        LEVEL_KEYS.forEach((lvlKey) => {
+          const total = SENTENCE_BANK[lvlKey].length;
+          const legacyNum = LEVEL_META[lvlKey].num;
+          const savedLvl = parsed.levels && (parsed.levels[lvlKey] || parsed.levels[legacyNum] || parsed.levels[String(legacyNum)]);
+          if (savedLvl && Array.isArray(savedLvl.pool) && Array.isArray(savedLvl.completed)) {
+            const validCompleted = Array.from(new Set(savedLvl.completed.filter((n) => Number.isInteger(n) && n >= 0 && n < total)));
+            const completedSet = new Set(validCompleted);
+            let validPool = savedLvl.pool.filter((n) => Number.isInteger(n) && n >= 0 && n < total && !completedSet.has(n));
+            let currentIdx = Number.isInteger(savedLvl.currentIndex) && savedLvl.currentIndex >= 0 && savedLvl.currentIndex < total && !completedSet.has(savedLvl.currentIndex)
+              ? savedLvl.currentIndex
+              : null;
+
+            if (currentIdx === null) {
+              if (validPool.length === 0) {
+                const fresh = createFreshLevelState(lvlKey);
+                fresh.cycles = typeof savedLvl.cycles === 'number' ? savedLvl.cycles : 0;
+                merged.levels[lvlKey] = fresh;
+                return;
+              }
+              currentIdx = validPool.pop();
+            }
+
+            merged.levels[lvlKey] = {
+              pool: validPool,
+              completed: validCompleted,
+              currentIndex: currentIdx,
+              cycles: typeof savedLvl.cycles === 'number' ? savedLvl.cycles : 0
+            };
+          } else {
+            merged.levels[lvlKey] = createFreshLevelState(lvlKey);
+          }
+        });
+
+        return merged;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {
+        // Ignore private browsing storage restrictions gracefully
+      }
+    }
+
+    /* ========================================================================
+       7. SPEECH SYNTHESIS (FRIENDLY SLOW US FEMALE VOICE FOR IPAD SAFARI)
+       ======================================================================== */
+    const TTS = (() => {
+      const synth = window.speechSynthesis || null;
+      let preferredVoice = null;
+      let fallbackTimers = [];
+      let isSpeaking = false;
+
+      function pickVoice() {
+        if (!synth) return null;
+        const voices = synth.getVoices();
+        if (!voices || voices.length === 0) return null;
+
+        const priorities = [
+          (v) => /samantha/i.test(v.name) && /en[-_]?us/i.test(v.lang),
+          (v) => /samantha/i.test(v.name),
+          (v) => /(ava|allison|nicky|zoe|victoria|karen)/i.test(v.name) && /en[-_]?us/i.test(v.lang),
+          (v) => /google us english/i.test(v.name),
+          (v) => /en[-_]?us/i.test(v.lang) && /female|woman|siri/i.test(v.name),
+          (v) => /en[-_]?us/i.test(v.lang),
+          (v) => /^en/i.test(v.lang)
+        ];
+
+        for (const test of priorities) {
+          const match = voices.find(test);
+          if (match) {
+            preferredVoice = match;
+            return match;
+          }
+        }
+        preferredVoice = voices[0];
+        return preferredVoice;
+      }
+
+      if (synth) {
+        pickVoice();
+        if ('onvoiceschanged' in synth) {
+          synth.onvoiceschanged = pickVoice;
+        }
+      }
+
+      function clearHighlights() {
+        fallbackTimers.forEach((id) => clearTimeout(id));
+        fallbackTimers = [];
+        document.querySelectorAll('.word-token.speaking-now').forEach((el) => {
+          el.classList.remove('speaking-now');
+        });
+        dom.btnListen.classList.remove('speaking');
+        isSpeaking = false;
+      }
+
+      function stop() {
+        clearHighlights();
+        if (synth) {
+          try { synth.cancel(); } catch (_) {}
+        }
+      }
+
+      function speakWord(rawWord, tokenEl) {
+        if (!synth) return;
+        // Pause active mic so the iPad doesn't hear itself
+        if (isListening) stopListening(false);
+        stop();
+
+        const clean = String(rawWord || '').replace(/[.,!?;:"'“”‘’]/g, '').trim();
+        if (!clean) return;
+
+        const utter = new SpeechSynthesisUtterance(clean);
+        const voice = preferredVoice || pickVoice();
+        if (voice) utter.voice = voice;
+        utter.lang = 'en-US';
+        utter.rate = 0.75;
+        utter.pitch = 1.05;
+
+        if (tokenEl) tokenEl.classList.add('speaking-now');
+        isSpeaking = true;
+
+        const clearOne = () => {
+          if (tokenEl) tokenEl.classList.remove('speaking-now');
+          isSpeaking = false;
+        };
+
+        utter.onend = clearOne;
+        utter.onerror = clearOne;
+        fallbackTimers.push(setTimeout(clearOne, 2200));
+
+        try { synth.speak(utter); } catch (_) { clearOne(); }
+      }
+
+      function speakSentence(sentenceText, tokens, wordEls) {
+        if (!synth) {
+          showToast('Voice playback is not supported in this browser.');
+          return;
+        }
+        if (isListening) stopListening(false);
+        stop();
+
+        const utter = new SpeechSynthesisUtterance(sentenceText);
+        const voice = preferredVoice || pickVoice();
+        if (voice) utter.voice = voice;
+        utter.lang = 'en-US';
+        utter.rate = 0.75;
+        utter.pitch = 1.04;
+
+        dom.btnListen.classList.add('speaking');
+        isSpeaking = true;
+
+        // Precompute character start offsets for boundary events
+        const offsets = [];
+        let cursor = 0;
+        tokens.forEach((tok) => {
+          const pos = sentenceText.indexOf(tok.display, cursor);
+          offsets.push(pos >= 0 ? pos : cursor);
+          cursor = (pos >= 0 ? pos : cursor) + tok.display.length;
+        });
+
+        let boundaryFired = false;
+
+        function highlightIdx(idx) {
+          wordEls.forEach((el, i) => {
+            el.classList.toggle('speaking-now', i === idx);
+          });
+        }
+
+        utter.onboundary = (ev) => {
+          if (typeof ev.charIndex !== 'number') return;
+          boundaryFired = true;
+          let active = 0;
+          for (let i = 0; i < offsets.length; i++) {
+            if (ev.charIndex >= offsets[i]) active = i;
+          }
+          highlightIdx(active);
+        };
+
+        // Smooth iOS Safari fallback highlighting in case onboundary doesn't fire
+        const msPerWord = 560;
+        wordEls.forEach((_, idx) => {
+          const timerId = setTimeout(() => {
+            if (!boundaryFired && isSpeaking) {
+              highlightIdx(idx);
+            }
+          }, idx * msPerWord);
+          fallbackTimers.push(timerId);
+        });
+
+        utter.onend = clearHighlights;
+        utter.onerror = clearHighlights;
+
+        try { synth.speak(utter); } catch (_) { clearHighlights(); }
+      }
+
+      return { speakWord, speakSentence, stop };
+    })();
+
+    /* ========================================================================
+       8. DOM REFERENCES & GAMEPLAY RUNTIME VARIABLES
+       ======================================================================== */
+    const dom = {
+      topLevelNum: document.getElementById('top-level-num'),
+      topLevelName: document.getElementById('top-level-name'),
+      topLevelProgress: document.getElementById('top-level-progress'),
+      coinBank: document.getElementById('coin-bank'),
+      coinCount: document.getElementById('coin-count'),
+      shopCoinCount: document.getElementById('shop-coin-count'),
+      btnLevelPicker: document.getElementById('btn-level-picker'),
+      btnOpenShop: document.getElementById('btn-open-shop'),
+      btnParentToggle: document.getElementById('btn-parent-toggle'),
+      btnSoundToggle: document.getElementById('btn-sound-toggle'),
+      soundIcon: document.getElementById('sound-icon'),
+
+      princessBubble: document.getElementById('princess-bubble'),
+      princessWrap: document.getElementById('princess-stage-wrap'),
+      princessSvg: document.getElementById('princess-svg'),
+      petSlot: document.getElementById('pet-slot'),
+      outfitSummary: document.getElementById('outfit-summary'),
+      streakChip: document.getElementById('streak-chip'),
+
+      metaLevelLabel: document.getElementById('meta-level-label'),
+      metaProgressText: document.getElementById('meta-progress-text'),
+      progressFill: document.getElementById('progress-fill'),
+      rewardTag: document.getElementById('reward-tag'),
+
+      sentenceCard: document.getElementById('sentence-card'),
+      cardHintLabel: document.getElementById('card-hint-label'),
+      btnListen: document.getElementById('btn-listen'),
+      sentenceWords: document.getElementById('sentence-words'),
+      transcriptStrip: document.getElementById('transcript-strip'),
+
+      btnSkip: document.getElementById('btn-skip'),
+      btnMic: document.getElementById('btn-mic'),
+      micIcon: document.getElementById('mic-icon'),
+      micLabel: document.getElementById('mic-label'),
+      btnNext: document.getElementById('btn-next'),
+      btnParentPass: document.getElementById('btn-parent-pass'),
+
+      modalShop: document.getElementById('modal-shop'),
+      btnCloseShop: document.getElementById('btn-close-shop'),
+      boutiquePreviewStage: document.getElementById('boutique-preview-stage'),
+      boutiquePreviewCaption: document.getElementById('boutique-preview-caption'),
+      shopGrid: document.getElementById('shop-grid'),
+
+      modalLevels: document.getElementById('modal-levels'),
+      btnCloseLevels: document.getElementById('btn-close-levels'),
+      levelCardsList: document.getElementById('level-cards-list'),
+
+      modalMicHelp: document.getElementById('modal-mic-help'),
+      btnCloseMicHelp: document.getElementById('btn-close-mic-help'),
+      micHelpIntro: document.getElementById('mic-help-intro'),
+      btnMicRetry: document.getElementById('btn-mic-retry'),
+      btnMicUseParent: document.getElementById('btn-mic-use-parent'),
+
+      modalTrophy: document.getElementById('modal-trophy'),
+      btnCloseTrophy: document.getElementById('btn-close-trophy'),
+      btnTrophyContinue: document.getElementById('btn-trophy-continue'),
+      trophyMessage: document.getElementById('trophy-message'),
+
+      toast: document.getElementById('sparkle-toast')
+    };
+
+    const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    let recognition = null;
+    let isListening = false;
+    let heardSpeechInSession = false;
+    let manualStopRequested = false;
+
+    let currentSentenceText = '';
+    let currentTokens = [];
+    let currentWordEls = [];
+    let matchedIndices = new Set();
+    let sentenceCompleted = false;
+    let activeShopTab = 'dresses';
+    let toastTimer = null;
+
+    const PRAISE_LINES = [
+      'Marvelous reading, Princess! ✨👑',
+      'Sparktacular job! You read every word! 🌟',
+      'Hooray! Your reading magic is shining bright! 💖',
+      'Wonderful voice! That was royal perfection! 🎉',
+      'Bravo! You earned shining Gold Coins! 🪙✨',
+      'Way to go, superstar reader! 🦋🌟'
+    ];
+
+    /* ========================================================================
+       9. UI HELPERS: TOAST, SPEECH BUBBLE, PRINCESS & PET LAYERS
+       ======================================================================== */
+    function showToast(msg) {
+      dom.toast.textContent = msg;
+      dom.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom.toast.classList.remove('show');
+      }, 2600);
+    }
+
+    function setPrincessBubble(htmlContent, mood) {
+      dom.princessBubble.className = 'princess-bubble' + (mood ? ' mood-' + mood : '');
+      dom.princessBubble.innerHTML = htmlContent;
+    }
+
+    function hasAffordableShopItem() {
+      const allItems = [...SHOP_CATALOG.dresses, ...SHOP_CATALOG.accessories, ...SHOP_CATALOG.pets];
+      return allItems.some((item) => !state.unlocked.includes(item.id) && state.coins >= item.price);
+    }
+
+    function updateCoinsUI(animateBump) {
+      dom.coinCount.textContent = state.coins;
+      dom.shopCoinCount.textContent = state.coins;
+      dom.btnOpenShop.classList.toggle('has-affordable', hasAffordableShopItem());
+      if (animateBump) {
+        dom.coinBank.classList.remove('coin-bump');
+        void dom.coinBank.offsetWidth;
+        dom.coinBank.classList.add('coin-bump');
+      }
+    }
+
+    function updatePrincessAndPetVisuals() {
+      // Toggle Dresses on main Princess SVG
+      SHOP_CATALOG.dresses.forEach((d) => {
+        const el = dom.princessSvg.querySelector('#' + d.svgId);
+        if (el) el.style.display = state.equipped.dress === d.id ? '' : 'none';
+      });
+
+      // Toggle Accessories on main Princess SVG
+      SHOP_CATALOG.accessories.forEach((a) => {
+        const el = dom.princessSvg.querySelector('#' + a.svgId);
+        if (el) el.style.display = state.equipped.accessories.includes(a.id) ? '' : 'none';
+      });
+
+      // Toggle Pet Companion next to Princess
+      const equippedPet = state.equipped.pet;
+      dom.petSlot.classList.toggle('empty', !equippedPet);
+      SHOP_CATALOG.pets.forEach((p) => {
+        const el = document.getElementById(p.domId);
+        if (el) el.classList.toggle('active', equippedPet === p.id);
+      });
+
+      // Update Outfit Summary Chip
+      const dressObj = SHOP_CATALOG.dresses.find((d) => d.id === state.equipped.dress) || SHOP_CATALOG.dresses[0];
+      const petObj = SHOP_CATALOG.pets.find((p) => p.id === equippedPet);
+      const accNames = state.equipped.accessories
+        .map((id) => {
+          const found = SHOP_CATALOG.accessories.find((a) => a.id === id);
+          return found ? found.name : null;
+        })
+        .filter(Boolean);
+
+      let summary = '👑 ' + dressObj.name;
+      if (petObj) {
+        summary += ' • ' + petObj.name;
+      } else if (accNames.length > 0) {
+        summary += ' & ' + accNames[0];
+      }
+      dom.outfitSummary.textContent = summary;
+      dom.streakChip.textContent = `⭐ ${state.streak} Streak`;
+
+      // Sync boutique live preview if modal is open
+      if (dom.modalShop.classList.contains('open')) {
+        renderBoutiquePreview();
+      }
+    }
+
+    function updateProgressUI() {
+      const lvlKey = state.level;
+      const meta = LEVEL_META[lvlKey];
+      const lvlData = state.levels[lvlKey];
+      const total = SENTENCE_BANK[lvlKey].length;
+      const done = lvlData.completed.length;
+      const pct = Math.min(100, Math.round((done / total) * 100));
+
+      dom.topLevelNum.textContent = meta.num;
+      dom.topLevelName.textContent = meta.name;
+      dom.topLevelProgress.textContent = `${done}/${total}`;
+      dom.metaLevelLabel.textContent = `${meta.shortLabel} • ${meta.name}`;
+      dom.metaProgressText.textContent = `${done} of ${total} Quests Complete`;
+      dom.progressFill.style.width = `${pct}%`;
+      dom.rewardTag.textContent = `🪙 +${meta.coins} Coins`;
+    }
+
+    function updateParentAndSoundUI() {
+      dom.btnParentToggle.classList.toggle('active', state.parentMode);
+      dom.btnParentToggle.setAttribute('aria-pressed', String(state.parentMode));
+      dom.btnParentPass.classList.toggle('visible', state.parentMode && !sentenceCompleted);
+
+      dom.cardHintLabel.textContent = state.parentMode
+        ? '🛡️ Parent Mode: Tap words to pass, or tap Pass Sentence!'
+        : '👆 Tap any word to hear it!';
+
+      dom.btnSoundToggle.setAttribute('aria-pressed', String(state.soundEnabled));
+      dom.soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+    }
+
+    /* ========================================================================
+       10. SENTENCE LOADING & WORD INTERACTIONS
+       ======================================================================== */
+    function loadCurrentSentence() {
+      TTS.stop();
+      if (isListening) stopListening(false);
+
+      const lvlKey = state.level;
+      const lvlData = state.levels[lvlKey];
+      const list = SENTENCE_BANK[lvlKey];
+
+      if (!Number.isInteger(lvlData.currentIndex) || lvlData.currentIndex < 0 || lvlData.currentIndex >= list.length) {
+        if (lvlData.pool.length === 0) {
+          const fresh = createFreshLevelState(lvlKey);
+          lvlData.pool = fresh.pool;
+          lvlData.currentIndex = fresh.currentIndex;
+        } else {
+          lvlData.currentIndex = lvlData.pool.pop();
+        }
+        saveState();
+      }
+
+      currentSentenceText = list[lvlData.currentIndex];
+      matchedIndices = new Set();
+      sentenceCompleted = false;
+
+      const rawWords = currentSentenceText.split(/\s+/).filter(Boolean);
+      currentTokens = rawWords.map((display, idx) => ({
+        index: idx,
+        display,
+        clean: display.replace(/[.,!?;:"'“”‘’]/g, ''),
+        norm: normalizeWord(display)
+      }));
+
+      dom.sentenceWords.innerHTML = '';
+      dom.sentenceWords.classList.toggle('len-long', currentTokens.length >= 7);
+      currentWordEls = [];
+
+      currentTokens.forEach((tok, idx) => {
+        const span = document.createElement('span');
+        span.className = 'word-token';
+        span.textContent = tok.display;
+        span.dataset.index = String(idx);
+        span.setAttribute('role', 'button');
+        span.setAttribute('tabindex', '0');
+        span.setAttribute('aria-label', `Word ${tok.clean}`);
+
+        const handleWordTap = (ev) => {
+          SoundFX.unlock();
+          if (state.parentMode && !sentenceCompleted) {
+            if (!matchedIndices.has(idx)) {
+              matchedIndices.add(idx);
+              span.classList.remove('missed');
+              span.classList.add('correct');
+              SoundFX.wordPop(matchedIndices.size - 1);
+              const rect = span.getBoundingClientRect();
+              FX.burstMiniSparkle(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+              if (matchedIndices.size === currentTokens.length) {
+                completeCurrentSentence();
+              }
+            } else {
+              TTS.speakWord(tok.clean, span);
+            }
+          } else {
+            SoundFX.click();
+            TTS.speakWord(tok.clean, span);
+          }
+        };
+
+        span.addEventListener('click', handleWordTap);
+        span.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleWordTap(e);
+          }
+        });
+
+        dom.sentenceWords.appendChild(span);
+        currentWordEls.push(span);
+      });
+
+      dom.sentenceCard.classList.remove('card-listening', 'card-complete');
+      dom.transcriptStrip.innerHTML = '';
+      dom.btnMic.style.display = 'inline-flex';
+      dom.btnMic.classList.remove('listening');
+      dom.micIcon.textContent = '🎤';
+      dom.micLabel.textContent = 'Tap to Read';
+      dom.btnNext.classList.remove('visible');
+      dom.btnSkip.style.display = 'inline-flex';
+
+      updateProgressUI();
+      updateParentAndSoundUI();
+
+      if (state.parentMode) {
+        setPrincessBubble('Parent Mode is on! Tap words as she reads or tap <strong>Pass Sentence</strong>! 🛡️✨');
+      } else {
+        setPrincessBubble('Tap the pink microphone and read this sentence aloud! ✨');
+      }
+    }
+
+    function markMissedWordsAndCoach() {
+      const missedTokens = currentTokens.filter((t) => !matchedIndices.has(t.index));
+      if (missedTokens.length === 0) return;
+
+      missedTokens.forEach((t) => {
+        const el = currentWordEls[t.index];
+        if (el) {
+          el.classList.remove('missed');
+          void el.offsetWidth;
+          el.classList.add('missed');
+        }
+      });
+
+      SoundFX.boop();
+      const firstMissed = missedTokens[0];
+      setPrincessBubble(
+        `Almost! Let's try the word <span class="bubble-highlight-word" data-speak-word="${firstMissed.clean}">🔊 ${firstMissed.clean}</span> again!`,
+        'encourage'
+      );
+
+      // Make the highlighted coaching word clickable inside Princess's speech bubble
+      const coachWordEl = dom.princessBubble.querySelector('[data-speak-word]');
+      if (coachWordEl) {
+        coachWordEl.addEventListener('click', () => {
+          SoundFX.unlock();
+          TTS.speakWord(firstMissed.clean, currentWordEls[firstMissed.index]);
+        });
+      }
+    }
+
+    /* ========================================================================
+       11. SENTENCE COMPLETION, REWARDS & FLYING COINS
+       ======================================================================== */
+    function completeCurrentSentence() {
+      if (sentenceCompleted) return;
+      sentenceCompleted = true;
+
+      if (isListening) stopListening(false);
+      TTS.stop();
+
+      // Ensure every word glows bright green
+      currentWordEls.forEach((el) => {
+        el.classList.remove('missed', 'speaking-now');
+        el.classList.add('correct');
+      });
+
+      dom.sentenceCard.classList.remove('card-listening');
+      dom.sentenceCard.classList.add('card-complete');
+      dom.btnMic.style.display = 'none';
+      dom.btnSkip.style.display = 'none';
+      dom.btnParentPass.classList.remove('visible');
+      dom.btnNext.classList.add('visible');
+
+      // Record progress in current level
+      const lvlKey = state.level;
+      const lvlData = state.levels[lvlKey];
+      const rewardCoins = LEVEL_META[lvlKey].coins;
+      let completedFullLevel = false;
+
+      if (!lvlData.completed.includes(lvlData.currentIndex)) {
+        lvlData.completed.push(lvlData.currentIndex);
+      }
+
+      state.streak += 1;
+
+      if (lvlData.completed.length >= SENTENCE_BANK[lvlKey].length) {
+        completedFullLevel = true;
+        lvlData.cycles = (lvlData.cycles || 0) + 1;
+      }
+
+      // Celebratory audio & character animations
+      SoundFX.celebrate();
+      dom.princessWrap.classList.remove('celebrating');
+      void dom.princessWrap.offsetWidth;
+      dom.princessWrap.classList.add('celebrating');
+
+      if (state.equipped.pet) {
+        dom.petSlot.classList.remove('celebrating');
+        void dom.petSlot.offsetWidth;
+        dom.petSlot.classList.add('celebrating');
+      }
+
+      const praise = PRAISE_LINES[Math.floor(Math.random() * PRAISE_LINES.length)];
+      setPrincessBubble(`${praise} <strong>+${rewardCoins} Gold Coins!</strong>`, 'celebrate');
+      dom.transcriptStrip.innerHTML = `<span class="transcript-heard">✨ Every word read! +${rewardCoins} Gold Coins!</span>`;
+
+      // Particle burst from sentence card & princess
+      const cardRect = dom.sentenceCard.getBoundingClientRect();
+      const bankRect = dom.coinBank.getBoundingClientRect();
+      FX.burstCelebration(cardRect.left + cardRect.width / 2, cardRect.top + cardRect.height * 0.45, completedFullLevel);
+
+      // Animate flying coins into the Gold Coin counter and increment balance smoothly
+      const visualCoins = Math.min(12, Math.max(6, Math.round(rewardCoins / 2)));
+      const coinsPerVisual = Math.floor(rewardCoins / visualCoins);
+      let remainder = rewardCoins - coinsPerVisual * visualCoins;
+
+      // Save final balance immediately so refreshing mid-animation never loses coins
+      const startBalance = state.coins;
+      const finalBalance = startBalance + rewardCoins;
+      state.coins = finalBalance;
+      saveState();
+
+      // Visually tick up as coins arrive
+      let displayedCoins = startBalance;
+      dom.coinCount.textContent = displayedCoins;
+
+      FX.flyCoins(
+        cardRect,
+        bankRect,
+        visualCoins,
+        (idx) => {
+          const add = coinsPerVisual + (remainder > 0 ? (remainder--, 1) : 0);
+          displayedCoins = Math.min(finalBalance, displayedCoins + add);
+          // Only tick visually if player hasn't already spent coins in the shop mid-flight
+          if (state.coins === finalBalance) {
+            dom.coinCount.textContent = displayedCoins;
+            dom.shopCoinCount.textContent = displayedCoins;
+          }
+          dom.coinBank.classList.remove('coin-bump');
+          void dom.coinBank.offsetWidth;
+          dom.coinBank.classList.add('coin-bump');
+          SoundFX.coinClink(idx);
+        },
+        () => {
+          updateCoinsUI(true);
+          updateProgressUI();
+          dom.streakChip.textContent = `⭐ ${state.streak} Streak`;
+
+          if (completedFullLevel) {
+            showLevelTrophyModal(lvlKey);
+          }
+        }
+      );
+
+      updateProgressUI();
+      dom.streakChip.textContent = `⭐ ${state.streak} Streak`;
+    }
+
+    function advanceToNextSentence() {
+      const lvlKey = state.level;
+      const lvlData = state.levels[lvlKey];
+
+      if (lvlData.completed.length >= SENTENCE_BANK[lvlKey].length || lvlData.pool.length === 0) {
+        // Fresh reshuffle once all 100 are completed
+        const cycles = lvlData.cycles || 0;
+        const fresh = createFreshLevelState(lvlKey);
+        fresh.cycles = cycles;
+        state.levels[lvlKey] = fresh;
+      } else {
+        lvlData.currentIndex = lvlData.pool.pop();
+      }
+      saveState();
+      loadCurrentSentence();
+    }
+
+    function skipToDifferentSentence() {
+      const lvl = state.level;
+      const lvlData = state.levels[lvl];
+      if (lvlData.pool.length > 0) {
+        // Put current sentence back at the start of the pool so it won't be lost
+        lvlData.pool.unshift(lvlData.currentIndex);
+        lvlData.currentIndex = lvlData.pool.pop();
+        saveState();
+      }
+      loadCurrentSentence();
+      showToast('✨ Fresh sentence ready!');
+    }
+
+    /* ========================================================================
+       12. SPEECH RECOGNITION ENGINE (IPAD SAFARI OPTIMIZED)
+       ======================================================================== */
+    function setListeningUI(active) {
+      dom.btnMic.classList.toggle('listening', active);
+      dom.sentenceCard.classList.toggle('card-listening', active);
+      dom.micIcon.textContent = active ? '⏹️' : '🎤';
+      dom.micLabel.textContent = active ? 'Listening... Tap to Stop' : 'Tap to Read';
+    }
+
+    function startListening() {
+      SoundFX.unlock();
+      TTS.stop();
+
+      if (sentenceCompleted) return;
+
+      if (!SpeechRecognitionAPI) {
+        dom.micHelpIntro.textContent = 'This browser does not support built-in voice recognition. No worries — you can play right away with Parent Tap-to-Pass Mode!';
+        openModal(dom.modalMicHelp);
+        return;
+      }
+
+      // Cleanly clear any previous missed amber highlights when retrying
+      currentWordEls.forEach((el, idx) => {
+        if (!matchedIndices.has(idx)) {
+          el.classList.remove('missed');
+        }
+      });
+
+      try {
+        if (recognition) {
+          try { recognition.abort(); } catch (_) {}
+          recognition = null;
+        }
+
+        recognition = new SpeechRecognitionAPI();
+        recognition.lang = 'en-US';
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 5;
+        // Single-utterance or continuous: continuous=true works smoothly across pauses
+        // and our onend handler cleanly coaches missed words if Safari ends after silence.
+        recognition.continuous = true;
+
+        heardSpeechInSession = false;
+        manualStopRequested = false;
+
+        recognition.onstart = () => {
+          isListening = true;
+          setListeningUI(true);
+          setPrincessBubble('I\'m listening! Read aloud nice and clearly! 🎧✨', 'listen');
+          dom.transcriptStrip.innerHTML = '<span class="transcript-heard">🎤 Listening...</span>';
+        };
+
+        recognition.onresult = (event) => {
+          if (sentenceCompleted) return;
+          heardSpeechInSession = true;
+
+          // Collect all alternatives across all results in this session
+          const combinedAlts = new Set();
+          let displayTranscript = '';
+
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            if (res[0] && res[0].transcript) {
+              displayTranscript += (displayTranscript ? ' ' : '') + res[0].transcript.trim();
+            }
+            for (let a = 0; a < res.length; a++) {
+              if (res[a] && res[a].transcript) {
+                combinedAlts.add(res[a].transcript.trim());
+              }
+            }
+          }
+
+          if (displayTranscript) {
+            combinedAlts.add(displayTranscript);
+            dom.transcriptStrip.innerHTML = `<span class="transcript-heard">🗣️ "${escapeHtml(displayTranscript)}"</span>`;
+          }
+
+          const newlyMatched = matchTranscriptToTargets(
+            Array.from(combinedAlts),
+            currentTokens,
+            matchedIndices
+          );
+
+          if (newlyMatched.size > 0) {
+            newlyMatched.forEach((idx) => {
+              matchedIndices.add(idx);
+              const el = currentWordEls[idx];
+              if (el) {
+                el.classList.remove('missed');
+                el.classList.add('correct');
+                const rect = el.getBoundingClientRect();
+                FX.burstMiniSparkle(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+              }
+              SoundFX.wordPop(matchedIndices.size - 1);
+            });
+
+            if (matchedIndices.size >= currentTokens.length) {
+              // Every single word matched! Celebrate immediately!
+              stopListening(false);
+              setTimeout(() => completeCurrentSentence(), 220);
+            }
+          }
+        };
+
+        recognition.onerror = (event) => {
+          const err = event.error;
+          isListening = false;
+          setListeningUI(false);
+
+          if (err === 'not-allowed' || err === 'service-not-allowed') {
+            dom.micHelpIntro.textContent = 'Microphone access is blocked right now. Follow these quick steps so Princess Sparkle can hear you!';
+            openModal(dom.modalMicHelp);
+            return;
+          }
+
+          if (err === 'audio-capture') {
+            setPrincessBubble('Hmm, I couldn\'t find a microphone! Check your iPad mic or use Parent Mode. 🛡️', 'encourage');
+            return;
+          }
+
+          if (err === 'network') {
+            setPrincessBubble('Safari needs Wi-Fi for voice listening — or switch on <strong>Parent Mode</strong> anytime! 🛡️', 'encourage');
+            return;
+          }
+
+          if (err === 'no-speech') {
+            setPrincessBubble('I didn\'t hear anything yet! Tap the pink mic and read loud and clear! 🎤✨', 'encourage');
+            return;
+          }
+
+          if (err !== 'aborted') {
+            setPrincessBubble('Oops, the mic paused! Tap the pink button to try again! ✨', 'encourage');
+          }
+        };
+
+        recognition.onend = () => {
+          const wasListening = isListening;
+          isListening = false;
+          setListeningUI(false);
+
+          if (sentenceCompleted || !wasListening) return;
+
+          if (matchedIndices.size >= currentTokens.length) {
+            completeCurrentSentence();
+          } else if (heardSpeechInSession) {
+            markMissedWordsAndCoach();
+          } else if (!manualStopRequested) {
+            setPrincessBubble('Ready when you are! Tap the pink microphone and read aloud! ✨');
+          } else {
+            setPrincessBubble('Tap the pink microphone whenever you\'re ready to read! ✨');
+          }
+        };
+
+        recognition.start();
+      } catch (e) {
+        isListening = false;
+        setListeningUI(false);
+        dom.micHelpIntro.textContent = 'Let\'s make sure Safari has permission to use your microphone!';
+        openModal(dom.modalMicHelp);
+      }
+    }
+
+    function stopListening(userInitiated) {
+      manualStopRequested = Boolean(userInitiated);
+      if (recognition) {
+        try {
+          if (userInitiated) {
+            recognition.stop();
+          } else {
+            isListening = false;
+            setListeningUI(false);
+            recognition.abort();
+          }
+        } catch (_) {
+          isListening = false;
+          setListeningUI(false);
+        }
+      } else {
+        isListening = false;
+        setListeningUI(false);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ========================================================================
+       13. ROYAL BOUTIQUE (SHOP & LIVE PREVIEW)
+       ======================================================================== */
+    function renderBoutiquePreview() {
+      dom.boutiquePreviewStage.innerHTML = '';
+
+      // Clone Princess SVG without duplicate IDs
+      const pClone = dom.princessSvg.cloneNode(true);
+      pClone.removeAttribute('id');
+      pClone.classList.add('preview-princess');
+      // Remove <defs> from clone so url(#...) resolves cleanly to the single main <defs>
+      const defs = pClone.querySelector('defs');
+      if (defs) defs.remove();
+      pClone.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+      dom.boutiquePreviewStage.appendChild(pClone);
+
+      // Clone equipped Pet if present
+      if (state.equipped.pet) {
+        const petDef = SHOP_CATALOG.pets.find((p) => p.id === state.equipped.pet);
+        if (petDef) {
+          const petSource = document.getElementById(petDef.domId);
+          if (petSource) {
+            const petClone = petSource.querySelector('svg').cloneNode(true);
+            petClone.classList.add('preview-pet');
+            const petDefs = petClone.querySelector('defs');
+            if (petDefs) petDefs.remove();
+            dom.boutiquePreviewStage.appendChild(petClone);
+          }
+        }
+      }
+
+      const dressObj = SHOP_CATALOG.dresses.find((d) => d.id === state.equipped.dress);
+      dom.boutiquePreviewCaption.textContent = dressObj
+        ? `Wearing ${dressObj.name}! ✨`
+        : 'Princess Sparkle looks magical!';
+    }
+
+    function getPetThumbHtml(pet) {
+      const src = document.getElementById(pet.domId);
+      if (!src) return '';
+      const svg = src.querySelector('svg');
+      if (!svg) return '';
+      const clone = svg.cloneNode(true);
+      const defs = clone.querySelector('defs');
+      if (defs) defs.remove();
+      return clone.outerHTML;
+    }
+
+    function isItemEquipped(category, itemId) {
+      if (category === 'dresses') return state.equipped.dress === itemId;
+      if (category === 'accessories') return state.equipped.accessories.includes(itemId);
+      if (category === 'pets') return state.equipped.pet === itemId;
+      return false;
+    }
+
+    function handleShopItemAction(category, item, cardEl) {
+      SoundFX.unlock();
+      const owned = state.unlocked.includes(item.id);
+      const equipped = isItemEquipped(category, item.id);
+
+      if (!owned) {
+        if (state.coins < item.price) {
+          SoundFX.boop();
+          const need = item.price - state.coins;
+          showToast(`🪙 Read a little more! Need ${need} more coins!`);
+          return;
+        }
+        // Purchase & immediately equip!
+        state.coins -= item.price;
+        state.unlocked.push(item.id);
+        equipItem(category, item, true);
+        SoundFX.coinJingle();
+
+        const rect = cardEl.getBoundingClientRect();
+        FX.burstCelebration(rect.left + rect.width / 2, rect.top + rect.height / 2, false);
+        showToast(`✨ Unlocked & wearing ${item.name}!`);
+      } else {
+        equipItem(category, item, !equipped);
+        SoundFX.equipSparkle();
+        const rect = cardEl.getBoundingClientRect();
+        FX.burstMiniSparkle(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+      }
+
+      saveState();
+      updateCoinsUI(false);
+      updatePrincessAndPetVisuals();
+      renderShopGrid();
+    }
+
+    function equipItem(category, item, wear) {
+      if (category === 'dresses') {
+        state.equipped.dress = item.id;
+      } else if (category === 'pets') {
+        state.equipped.pet = wear ? item.id : null;
+      } else if (category === 'accessories') {
+        if (wear) {
+          // If this accessory shares a slot (e.g., head: tiara vs flower crown), swap cleanly
+          if (item.slot === 'head') {
+            state.equipped.accessories = state.equipped.accessories.filter((id) => {
+              const other = SHOP_CATALOG.accessories.find((a) => a.id === id);
+              return !other || other.slot !== 'head';
+            });
+          }
+          if (!state.equipped.accessories.includes(item.id)) {
+            state.equipped.accessories.push(item.id);
+          }
+        } else {
+          state.equipped.accessories = state.equipped.accessories.filter((id) => id !== item.id);
+        }
+      }
+    }
+
+    function renderShopGrid() {
+      const items = SHOP_CATALOG[activeShopTab] || [];
+      dom.shopGrid.innerHTML = '';
+
+      items.forEach((item) => {
+        const owned = state.unlocked.includes(item.id);
+        const equipped = isItemEquipped(activeShopTab, item.id);
+        const canAfford = state.coins >= item.price;
+
+        const card = document.createElement('div');
+        card.className = 'shop-item-card' + (equipped ? ' equipped' : '');
+
+        const thumbHtml = activeShopTab === 'pets' ? getPetThumbHtml(item) : item.thumb;
+
+        let btnClass = 'shop-action-btn ';
+        let btnText = '';
+        if (equipped) {
+          btnClass += 'wearing';
+          btnText = activeShopTab === 'dresses' ? '✓ Wearing' : '✓ Wearing (Tap to Remove)';
+        } else if (owned) {
+          btnClass += 'wear';
+          btnText = activeShopTab === 'pets' ? '🐾 Bring Along' : '✨ Wear';
+        } else {
+          btnClass += canAfford ? 'buy' : 'buy locked';
+          btnText = canAfford ? `🪙 Buy (${item.price})` : `🔒 🪙 ${item.price}`;
+        }
+
+        card.innerHTML = `
+          ${equipped ? '<span class="shop-badge-pill">Equipped</span>' : ''}
+          <div class="shop-item-art">${thumbHtml}</div>
+          <div>
+            <div class="shop-item-name">${item.name}</div>
+            <div class="shop-item-desc">${item.desc}</div>
+          </div>
+          <button type="button" class="${btnClass}">${btnText}</button>
+        `;
+
+        const btn = card.querySelector('button');
+        btn.addEventListener('click', () => handleShopItemAction(activeShopTab, item, card));
+        dom.shopGrid.appendChild(card);
+      });
+    }
+
+    /* ========================================================================
+       14. LEVEL SELECTOR & MODALS
+       ======================================================================== */
+    function renderLevelCards() {
+      dom.levelCardsList.innerHTML = '';
+      LEVEL_KEYS.forEach((lvlKey) => {
+        const meta = LEVEL_META[lvlKey];
+        const lvlData = state.levels[lvlKey];
+        const total = SENTENCE_BANK[lvlKey].length;
+        const done = lvlData.completed.length;
+        const pct = Math.round((done / total) * 100);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'level-select-card' + (state.level === lvlKey ? ' active' : '');
+        card.innerHTML = `
+          <div class="level-icon-orb ${meta.orbClass}" aria-hidden="true">${meta.icon}</div>
+          <div class="level-card-info">
+            <div class="level-card-title">${meta.shortLabel}: ${meta.name} ${state.level === lvlKey ? '✨' : ''}</div>
+            <div class="level-card-desc">${meta.desc}</div>
+            <div class="progress-track" style="height:9px;">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+          <div class="level-card-right">
+            <span class="level-coin-pill">🪙 +${meta.coins}</span>
+            <span class="level-done-count">${done}/${total}${lvlData.cycles > 0 ? ` • 🏆${lvlData.cycles}` : ''}</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          SoundFX.unlock();
+          SoundFX.click();
+          state.level = lvlKey;
+          saveState();
+          closeModal(dom.modalLevels);
+          loadCurrentSentence();
+          showToast(`${meta.icon} Switched to ${meta.shortLabel}: ${meta.name}!`);
+        });
+
+        dom.levelCardsList.appendChild(card);
+      });
+    }
+
+    function openModal(modalEl) {
+      if (isListening) stopListening(false);
+      TTS.stop();
+      modalEl.classList.add('open');
+    }
+
+    function closeModal(modalEl) {
+      modalEl.classList.remove('open');
+    }
+
+    function showLevelTrophyModal(lvl) {
+      const meta = LEVEL_META[lvl];
+      dom.trophyMessage.innerHTML = `You completed all <strong>100 sentences</strong> in <strong>${meta.shortLabel}: ${meta.name}</strong>! Princess Sparkle is so proud of you! We've shuffled a brand-new set whenever you want to play again!`;
+      openModal(dom.modalTrophy);
+      FX.burstCelebration(window.innerWidth / 2, window.innerHeight * 0.35, true);
+    }
+
+    /* ========================================================================
+       15. EVENT WIRING & CHARACTER INTERACTIVITY
+       ======================================================================== */
+    // Unlock Web Audio on first user interaction anywhere
+    ['pointerdown', 'touchstart', 'click'].forEach((evName) => {
+      window.addEventListener(evName, () => SoundFX.unlock(), { once: true, passive: true });
+    });
+
+    // Microphone Tap-to-Read / Tap-to-Stop
+    dom.btnMic.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      if (isListening) {
+        stopListening(true);
+      } else {
+        startListening();
+      }
+    });
+
+    // Listen to full sentence
+    dom.btnListen.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      TTS.speakSentence(currentSentenceText, currentTokens, currentWordEls);
+    });
+
+    // Next Quest after completion
+    dom.btnNext.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      advanceToNextSentence();
+    });
+
+    // Skip / New Sentence
+    dom.btnSkip.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      skipToDifferentSentence();
+    });
+
+    // Parent Mode Toggle
+    dom.btnParentToggle.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      state.parentMode = !state.parentMode;
+      saveState();
+      updateParentAndSoundUI();
+      if (state.parentMode) {
+        showToast('🛡️ Parent Tap-to-Pass Mode ON');
+        if (!sentenceCompleted) {
+          setPrincessBubble('Parent Mode is on! Tap words as she reads or tap <strong>Pass Sentence</strong>! 🛡️✨');
+        }
+      } else {
+        showToast('🎤 Voice Reading Mode ON');
+        if (!sentenceCompleted) {
+          setPrincessBubble('Tap the pink microphone and read this sentence aloud! ✨');
+        }
+      }
+    });
+
+    // Parent Pass Sentence Button
+    dom.btnParentPass.addEventListener('click', () => {
+      SoundFX.unlock();
+      if (!sentenceCompleted) {
+        completeCurrentSentence();
+      }
+    });
+
+    // Sound Mute Toggle
+    dom.btnSoundToggle.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateParentAndSoundUI();
+      if (state.soundEnabled) {
+        SoundFX.unlock();
+        SoundFX.click();
+        showToast('🔊 Sound Effects ON');
+      } else {
+        showToast('🔇 Sound Effects Muted');
+      }
+    });
+
+    // Royal Boutique Modal
+    dom.btnOpenShop.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      updateCoinsUI(false);
+      renderShopGrid();
+      openModal(dom.modalShop);
+      renderBoutiquePreview();
+    });
+
+    dom.btnCloseShop.addEventListener('click', () => {
+      SoundFX.click();
+      closeModal(dom.modalShop);
+    });
+
+    document.querySelectorAll('.boutique-tab').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        SoundFX.click();
+        activeShopTab = tabBtn.dataset.tab;
+        document.querySelectorAll('.boutique-tab').forEach((b) => {
+          const isAct = b === tabBtn;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        renderShopGrid();
+      });
+    });
+
+    // Level Selector Modal
+    dom.btnLevelPicker.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      renderLevelCards();
+      openModal(dom.modalLevels);
+    });
+
+    dom.btnCloseLevels.addEventListener('click', () => {
+      SoundFX.click();
+      closeModal(dom.modalLevels);
+    });
+
+    // Mic Help Modal
+    dom.btnCloseMicHelp.addEventListener('click', () => {
+      SoundFX.click();
+      closeModal(dom.modalMicHelp);
+    });
+
+    dom.btnMicRetry.addEventListener('click', () => {
+      SoundFX.click();
+      closeModal(dom.modalMicHelp);
+      startListening();
+    });
+
+    dom.btnMicUseParent.addEventListener('click', () => {
+      SoundFX.click();
+      closeModal(dom.modalMicHelp);
+      state.parentMode = true;
+      saveState();
+      updateParentAndSoundUI();
+      setPrincessBubble('Parent Mode is ready! Tap words or tap <strong>Pass Sentence</strong>! 🛡️✨');
+    });
+
+    // Trophy Modal
+    dom.btnCloseTrophy.addEventListener('click', () => {
+      SoundFX.click();
+      closeModal(dom.modalTrophy);
+    });
+
+    dom.btnTrophyContinue.addEventListener('click', () => {
+      SoundFX.click();
+      closeModal(dom.modalTrophy);
+      advanceToNextSentence();
+    });
+
+    // Tap backdrop outside modal card to close
+    [dom.modalShop, dom.modalLevels, dom.modalMicHelp, dom.modalTrophy].forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          SoundFX.click();
+          closeModal(backdrop);
+        }
+      });
+    });
+
+    // Playful Princess & Pet Tap Interactions
+    const PRINCESS_CHEERS = [
+      'You are such a wonderful reader! 💖✨',
+      'Let\'s go on a magical reading adventure! 👑',
+      'Every word you read makes my castle sparkle! 🌟',
+      'You\'ve got this! Tap any word if you want a hint! 🦋'
+    ];
+
+    const triggerPrincessCheer = () => {
+      SoundFX.unlock();
+      SoundFX.equipSparkle();
+      dom.princessWrap.classList.remove('giggle');
+      void dom.princessWrap.offsetWidth;
+      dom.princessWrap.classList.add('giggle');
+      const rect = dom.princessWrap.getBoundingClientRect();
+      FX.burstMiniSparkle(rect.left + rect.width * 0.5, rect.top + rect.height * 0.35, 18);
+      if (!isListening && !sentenceCompleted) {
+        const line = PRINCESS_CHEERS[Math.floor(Math.random() * PRINCESS_CHEERS.length)];
+        setPrincessBubble(line);
+      }
+    };
+
+    dom.princessWrap.addEventListener('click', triggerPrincessCheer);
+    dom.princessWrap.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerPrincessCheer();
+      }
+    });
+
+    const triggerPetCheer = () => {
+      SoundFX.unlock();
+      SoundFX.wordPop(3);
+      dom.petSlot.classList.remove('celebrating');
+      void dom.petSlot.offsetWidth;
+      dom.petSlot.classList.add('celebrating');
+      const rect = dom.petSlot.getBoundingClientRect();
+      FX.burstMiniSparkle(rect.left + rect.width * 0.5, rect.top + rect.height * 0.4, 16);
+      const petObj = SHOP_CATALOG.pets.find((p) => p.id === state.equipped.pet);
+      if (petObj && !isListening && !sentenceCompleted) {
+        setPrincessBubble(`${petObj.name} says: <strong>"${petObj.cheer}"</strong>`);
+      }
+    };
+
+    dom.petSlot.addEventListener('click', triggerPetCheer);
+    dom.petSlot.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerPetCheer();
+      }
+    });
+
+    /* ========================================================================
+       16. INITIALIZATION
+       ======================================================================== */
+    updateCoinsUI(false);
+    updatePrincessAndPetVisuals();
+    updateProgressUI();
+    updateParentAndSoundUI();
+    loadCurrentSentence();
+  })();
+  </script>
+</body>
+</html>
